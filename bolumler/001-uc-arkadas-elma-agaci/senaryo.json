@@ -1,0 +1,1146 @@
+{
+  "baslik": "Üç Arkadaş ve Elma Ağacı",
+  "bolum_no": 1,
+  "ders": "Birlikte çalışınca en zor işler bile kolaylaşır.",
+  "muzik": "neseli",
+  "kapak_sahne": 7,
+  "kapak_an": 0.6,
+  "kapak_yazisi": "Hep birlikte!",
+  "karakterler": {
+    "findik": {
+      "tur": "sincap",
+      "ad": "Fındık",
+      "renk": "#c8732e",
+      "aksesuar": "atki",
+      "aksesuar_renk": "#43a047"
+    },
+    "dikencik": {
+      "tur": "kirpi",
+      "ad": "Dikencik",
+      "aksesuar": "gozluk",
+      "aksesuar_renk": "#1e88e5"
+    },
+    "bal": {
+      "tur": "ayi",
+      "ad": "Bal",
+      "renk": "#8d5524",
+      "aksesuar": "sapka",
+      "aksesuar_renk": "#fbc02d"
+    }
+  },
+  "sahneler": [
+    {
+      "anlatim": "Sonbahar gelmişti. Bahçedeki büyük elma ağacının dalları kıpkırmızı elmalarla doluydu. Küçük sincap Fındık, kabarık kuyruğunu sallayarak geldi. \"Ne güzel elmalar!\" dedi.",
+      "arkaplan": "bahce",
+      "zaman": "sabah",
+      "hava": "yaprak",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.08,
+        "odak_x": 0.5,
+        "odak_y": 0.55
+      },
+      "nesneler": [
+        {
+          "tur": "elma_agaci",
+          "x": 0.55,
+          "derinlik": 0.35,
+          "olcek": 1.2
+        },
+        {
+          "tur": "cicek",
+          "x": 0.15,
+          "derinlik": 0.1,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cit",
+          "x": 0.88,
+          "derinlik": 0.45
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": -0.15,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.35,
+              "bas": 0.0,
+              "bit": 0.5
+            },
+            {
+              "tip": "zipla",
+              "bas": 0.55,
+              "bit": 0.7,
+              "kez": 1
+            },
+            {
+              "tip": "konus",
+              "bas": 0.75,
+              "bit": 0.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anlatim": "Arkasından minik kirpi Dikencik geldi. Ayaklarının ucunda yükseldi. Uzandı, uzandı ama elmalara yetişemedi. \"Off, ben çok küçüğüm,\" dedi Dikencik üzgün üzgün.",
+      "arkaplan": "bahce",
+      "zaman": "sabah",
+      "hava": "yaprak",
+      "nesneler": [
+        {
+          "tur": "elma_agaci",
+          "x": 0.55,
+          "derinlik": 0.35,
+          "olcek": 1.2
+        },
+        {
+          "tur": "cicek",
+          "x": 0.15,
+          "derinlik": 0.1,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cit",
+          "x": 0.88,
+          "derinlik": 0.45
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": 0.3,
+          "derinlik": 0.1,
+          "yon": "sag",
+          "ifade": "normal"
+        },
+        {
+          "karakter": "dikencik",
+          "x": 1.15,
+          "derinlik": 0.1,
+          "yon": "sol",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.55,
+              "bas": 0.0,
+              "bit": 0.35
+            },
+            {
+              "tip": "zipla",
+              "bas": 0.4,
+              "bit": 0.65,
+              "kez": 2,
+              "yukseklik": 50
+            },
+            {
+              "tip": "ifade",
+              "ifade": "uzgun",
+              "bas": 0.68
+            },
+            {
+              "tip": "konus",
+              "bas": 0.72,
+              "bit": 0.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anlatim": "Sonra iri ayı Bal geldi. Bal güçlü ve uzundu. Hop hop hop diye zıpladı. Ama en güzel elmalar en yüksek dallardaydı. \"Ben de yetişemiyorum,\" dedi Bal.",
+      "arkaplan": "bahce",
+      "zaman": "sabah",
+      "hava": "yaprak",
+      "nesneler": [
+        {
+          "tur": "elma_agaci",
+          "x": 0.55,
+          "derinlik": 0.35,
+          "olcek": 1.2
+        },
+        {
+          "tur": "cicek",
+          "x": 0.15,
+          "derinlik": 0.1,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cit",
+          "x": 0.88,
+          "derinlik": 0.45
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": 0.2,
+          "derinlik": 0.1,
+          "yon": "sag",
+          "ifade": "normal"
+        },
+        {
+          "karakter": "dikencik",
+          "x": 0.38,
+          "derinlik": 0.1,
+          "yon": "sag",
+          "ifade": "uzgun"
+        },
+        {
+          "karakter": "bal",
+          "x": 1.15,
+          "derinlik": 0.15,
+          "yon": "sol",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.65,
+              "bas": 0.0,
+              "bit": 0.3
+            },
+            {
+              "tip": "zipla",
+              "bas": 0.35,
+              "bit": 0.65,
+              "kez": 3
+            },
+            {
+              "tip": "ifade",
+              "ifade": "uzgun",
+              "bas": 0.68
+            },
+            {
+              "tip": "konus",
+              "bas": 0.72,
+              "bit": 0.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anlatim": "Fındık, \"Ben tırmanırım!\" dedi ve hızla dala çıktı. Bir elma kopardı, kucağına aldı. Ama elma kocamandı, Fındık ise minicik. Elmayı bir türlü taşıyamadı.",
+      "arkaplan": "bahce",
+      "zaman": "sabah",
+      "hava": "yaprak",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.15,
+        "odak_x": 0.5,
+        "odak_y": 0.45
+      },
+      "nesneler": [
+        {
+          "tur": "elma_agaci",
+          "x": 0.55,
+          "derinlik": 0.35,
+          "olcek": 1.2
+        },
+        {
+          "tur": "cit",
+          "x": 0.88,
+          "derinlik": 0.45
+        },
+        {
+          "tur": "elma",
+          "x": 0.53,
+          "derinlik": 0.1,
+          "y": 0.36,
+          "olcek": 1.8,
+          "katman": "on",
+          "gorun": 0.47
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": 0.2,
+          "derinlik": 0.1,
+          "yon": "sag",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "konus",
+              "bas": 0.0,
+              "bit": 0.2
+            },
+            {
+              "tip": "yuru",
+              "x": 0.53,
+              "y": 0.38,
+              "bas": 0.22,
+              "bit": 0.5
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.7
+            },
+            {
+              "tip": "titre",
+              "bas": 0.75,
+              "bit": 0.95
+            }
+          ]
+        },
+        {
+          "karakter": "dikencik",
+          "x": 0.33,
+          "derinlik": 0.05,
+          "yon": "sag",
+          "ifade": "saskin"
+        },
+        {
+          "karakter": "bal",
+          "x": 0.75,
+          "derinlik": 0.15,
+          "yon": "sol",
+          "ifade": "saskin"
+        }
+      ]
+    },
+    {
+      "anlatim": "Fındık yavaşça aşağı indi. Üç arkadaş ağacın altına oturdu. Hepsi biraz üzgündü. Biri küçüktü, biri yetişemiyordu, biri de taşıyamıyordu.",
+      "arkaplan": "bahce",
+      "zaman": "gunduz",
+      "hava": "yaprak",
+      "nesneler": [
+        {
+          "tur": "elma_agaci",
+          "x": 0.55,
+          "derinlik": 0.35,
+          "olcek": 1.2
+        },
+        {
+          "tur": "cit",
+          "x": 0.88,
+          "derinlik": 0.45
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": 0.53,
+          "yukseklik": 0.38,
+          "derinlik": 0.1,
+          "ifade": "uzgun",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.48,
+              "y": 0,
+              "bas": 0.0,
+              "bit": 0.3
+            }
+          ]
+        },
+        {
+          "karakter": "dikencik",
+          "x": 0.3,
+          "derinlik": 0.05,
+          "yon": "sag",
+          "ifade": "uzgun"
+        },
+        {
+          "karakter": "bal",
+          "x": 0.72,
+          "derinlik": 0.15,
+          "yon": "sol",
+          "ifade": "uzgun",
+          "hareketler": [
+            {
+              "tip": "gozyasi",
+              "bas": 0.6,
+              "bit": 0.95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anlatim": "Birden Dikencik'in aklına parlak bir fikir geldi. Hemen ayağa fırladı. \"Her birimiz bir şey yapabiliriz! Haydi, hep birlikte deneyelim!\" dedi.",
+      "arkaplan": "bahce",
+      "zaman": "gunduz",
+      "hava": "",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.12,
+        "odak_x": 0.35,
+        "odak_y": 0.65
+      },
+      "nesneler": [
+        {
+          "tur": "elma_agaci",
+          "x": 0.55,
+          "derinlik": 0.35,
+          "olcek": 1.2
+        },
+        {
+          "tur": "cit",
+          "x": 0.88,
+          "derinlik": 0.45
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": 0.5,
+          "derinlik": 0.1,
+          "yon": "sol",
+          "ifade": "uzgun",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.3
+            }
+          ]
+        },
+        {
+          "karakter": "dikencik",
+          "x": 0.3,
+          "derinlik": 0.05,
+          "yon": "sag",
+          "ifade": "saskin",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.15
+            },
+            {
+              "tip": "zipla",
+              "bas": 0.2,
+              "bit": 0.4,
+              "kez": 1
+            },
+            {
+              "tip": "konus",
+              "bas": 0.4,
+              "bit": 0.98
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.75,
+              "bit": 0.98
+            }
+          ]
+        },
+        {
+          "karakter": "bal",
+          "x": 0.72,
+          "derinlik": 0.15,
+          "yon": "sol",
+          "ifade": "uzgun",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anlatim": "Fındık dala tırmanıp elmaları koparacaktı. Dikencik aşağıda elmaları toplayacaktı. Bal da sepeti taşıyacaktı. Üç arkadaş el ele verdi ve hep bir ağızdan bağırdı: \"Bir, iki, hep birlikte!\"",
+      "arkaplan": "bahce",
+      "zaman": "gunduz",
+      "hava": "",
+      "nesneler": [
+        {
+          "tur": "elma_agaci",
+          "x": 0.55,
+          "derinlik": 0.35,
+          "olcek": 1.2
+        },
+        {
+          "tur": "sepet",
+          "x": 0.85,
+          "derinlik": 0.12
+        },
+        {
+          "tur": "cit",
+          "x": 0.88,
+          "derinlik": 0.45
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": 0.5,
+          "derinlik": 0.1,
+          "yon": "sol",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "konus",
+              "bas": 0.7,
+              "bit": 0.98
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.7,
+              "bit": 0.98
+            }
+          ]
+        },
+        {
+          "karakter": "dikencik",
+          "x": 0.3,
+          "derinlik": 0.05,
+          "yon": "sag",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "konus",
+              "bas": 0.7,
+              "bit": 0.98
+            },
+            {
+              "tip": "zipla",
+              "bas": 0.72,
+              "bit": 0.95,
+              "kez": 2
+            }
+          ]
+        },
+        {
+          "karakter": "bal",
+          "x": 0.7,
+          "derinlik": 0.15,
+          "yon": "sol",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "konus",
+              "bas": 0.7,
+              "bit": 0.98
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.7,
+              "bit": 0.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anlatim": "Fındık dala çıktı ve elmaları tek tek bıraktı. Pat! Pat! Elmalar yumuşak çimenlere düştü. Dikencik onları sepete doğru yuvarladı. Yuvarla, yuvarla, hop!",
+      "arkaplan": "bahce",
+      "zaman": "gunduz",
+      "hava": "",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.1,
+        "odak_x": 0.55,
+        "odak_y": 0.55
+      },
+      "nesneler": [
+        {
+          "tur": "elma_agaci",
+          "x": 0.55,
+          "derinlik": 0.35,
+          "olcek": 1.2
+        },
+        {
+          "tur": "elma",
+          "x": 0.42,
+          "derinlik": 0.08
+        },
+        {
+          "tur": "elma",
+          "x": 0.6,
+          "derinlik": 0.1
+        },
+        {
+          "tur": "sepet",
+          "x": 0.82,
+          "derinlik": 0.12
+        },
+        {
+          "tur": "cit",
+          "x": 0.88,
+          "derinlik": 0.45
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": 0.48,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.53,
+              "y": 0.38,
+              "bas": 0.0,
+              "bit": 0.3
+            },
+            {
+              "tip": "el_salla",
+              "bas": 0.35,
+              "bit": 0.6
+            }
+          ]
+        },
+        {
+          "karakter": "dikencik",
+          "x": 0.25,
+          "derinlik": 0.05,
+          "yon": "sag",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.68,
+              "bas": 0.55,
+              "bit": 0.9
+            },
+            {
+              "tip": "zipla",
+              "bas": 0.9,
+              "bit": 1.0,
+              "kez": 1
+            }
+          ]
+        },
+        {
+          "karakter": "bal",
+          "x": 0.89,
+          "derinlik": 0.15,
+          "yon": "sol",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "dans",
+              "bas": 0.4,
+              "bit": 0.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anlatim": "Bir elma Dikencik'in dikenlerine takıldı. Sonra bir tane daha! Dikencik sırtında iki elmayla döndü durdu. \"Bakın, ben yürüyen bir elma ağacıyım!\" dedi. Herkes kahkahalarla güldü.",
+      "arkaplan": "bahce",
+      "zaman": "gunduz",
+      "hava": "",
+      "kamera": {
+        "zoom_bas": 1.05,
+        "zoom_bit": 1.2,
+        "odak_x": 0.45,
+        "odak_y": 0.7
+      },
+      "nesneler": [
+        {
+          "tur": "elma_agaci",
+          "x": 0.55,
+          "derinlik": 0.35,
+          "olcek": 1.2
+        },
+        {
+          "tur": "elma",
+          "x": 0.345,
+          "derinlik": 0.05,
+          "y": 0.36,
+          "olcek": 0.75,
+          "katman": "on",
+          "gorun": 0.08
+        },
+        {
+          "tur": "elma",
+          "x": 0.42,
+          "derinlik": 0.05,
+          "y": 0.43,
+          "olcek": 0.75,
+          "katman": "on",
+          "gorun": 0.25
+        },
+        {
+          "tur": "sepet",
+          "x": 0.85,
+          "derinlik": 0.12
+        },
+        {
+          "tur": "cit",
+          "x": 0.88,
+          "derinlik": 0.45
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": 0.53,
+          "yukseklik": 0.38,
+          "derinlik": 0.1,
+          "yon": "sol",
+          "ifade": "saskin",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.8
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.82,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "dikencik",
+          "x": 0.4,
+          "derinlik": 0.05,
+          "yon": "sag",
+          "ifade": "saskin",
+          "hareketler": [
+            {
+              "tip": "don",
+              "yon": "sol",
+              "bas": 0.3
+            },
+            {
+              "tip": "don",
+              "yon": "sag",
+              "bas": 0.4
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.45
+            },
+            {
+              "tip": "konus",
+              "bas": 0.5,
+              "bit": 0.8
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.8,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "bal",
+          "x": 0.72,
+          "derinlik": 0.15,
+          "yon": "sol",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "zipla",
+              "bas": 0.82,
+              "bit": 1.0,
+              "kez": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anlatim": "Kısa sürede sepet elmayla doldu. Sepet çok ağırdı ama güçlü Bal için hiç de zor değildi. Bal sepeti kucakladı. \"Hop hop hop, eve gidiyoruz!\" dedi.",
+      "arkaplan": "bahce",
+      "zaman": "aksam",
+      "hava": "yaprak",
+      "nesneler": [
+        {
+          "tur": "elma_agaci",
+          "x": 0.5,
+          "derinlik": 0.45,
+          "olcek": 1.1
+        },
+        {
+          "tur": "sepet",
+          "x": 0.62,
+          "derinlik": 0.12
+        },
+        {
+          "tur": "elma",
+          "x": 0.6,
+          "derinlik": 0.11,
+          "y": 0.04,
+          "katman": "on"
+        },
+        {
+          "tur": "elma",
+          "x": 0.64,
+          "derinlik": 0.11,
+          "y": 0.04,
+          "katman": "on"
+        },
+        {
+          "tur": "elma",
+          "x": 0.58,
+          "derinlik": 0.11,
+          "y": 0.07,
+          "katman": "on"
+        },
+        {
+          "tur": "elma",
+          "x": 0.62,
+          "derinlik": 0.11,
+          "y": 0.08,
+          "katman": "on"
+        },
+        {
+          "tur": "elma",
+          "x": 0.66,
+          "derinlik": 0.11,
+          "y": 0.07,
+          "katman": "on"
+        },
+        {
+          "tur": "elma",
+          "x": 0.62,
+          "derinlik": 0.11,
+          "y": 0.11,
+          "katman": "on"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": 0.2,
+          "derinlik": 0.1,
+          "yon": "sag",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "zipla",
+              "bas": 0.75,
+              "bit": 0.98,
+              "kez": 3
+            }
+          ]
+        },
+        {
+          "karakter": "dikencik",
+          "x": 0.38,
+          "derinlik": 0.05,
+          "yon": "sag",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "zipla",
+              "bas": 0.78,
+              "bit": 0.98,
+              "kez": 2
+            }
+          ]
+        },
+        {
+          "karakter": "bal",
+          "x": 0.8,
+          "derinlik": 0.15,
+          "yon": "sol",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.66,
+              "bas": 0.3,
+              "bit": 0.45
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.47,
+              "bit": 0.65
+            },
+            {
+              "tip": "konus",
+              "bas": 0.68,
+              "bit": 0.98
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anlatim": "Akşam olunca üç arkadaş Bal'ın sıcacık evinde masanın etrafına toplandı. Elmaları güzelce paylaştılar. Her birine kocaman, kıpkırmızı bir elma düştü.",
+      "arkaplan": "ev_ici",
+      "zaman": "aksam",
+      "hava": "",
+      "nesneler": [
+        {
+          "tur": "masa",
+          "x": 0.5,
+          "derinlik": 0.2
+        },
+        {
+          "tur": "elma",
+          "x": 0.45,
+          "derinlik": 0.2,
+          "y": 0.12,
+          "katman": "on"
+        },
+        {
+          "tur": "elma",
+          "x": 0.55,
+          "derinlik": 0.2,
+          "y": 0.12,
+          "katman": "on"
+        },
+        {
+          "tur": "sepet",
+          "x": 0.85,
+          "derinlik": 0.15
+        },
+        {
+          "tur": "fener",
+          "x": 0.12,
+          "derinlik": 0.3
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": -0.15,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.28,
+              "bas": 0.0,
+              "bit": 0.4
+            }
+          ]
+        },
+        {
+          "karakter": "dikencik",
+          "x": 1.15,
+          "derinlik": 0.05,
+          "yon": "sol",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.68,
+              "bas": 0.05,
+              "bit": 0.45
+            }
+          ]
+        },
+        {
+          "karakter": "bal",
+          "x": 0.5,
+          "derinlik": 0.35,
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "el_salla",
+              "bas": 0.5,
+              "bit": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anlatim": "Fındık, \"Tek başıma bir elma bile taşıyamadım,\" dedi. Bal, \"Ben de dallara yetişemedim,\" dedi. Dikencik gülümsedi. \"Ama birlikte koca bir sepet elma topladık!\"",
+      "arkaplan": "ev_ici",
+      "zaman": "aksam",
+      "hava": "",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.1,
+        "odak_x": 0.5,
+        "odak_y": 0.6
+      },
+      "nesneler": [
+        {
+          "tur": "masa",
+          "x": 0.5,
+          "derinlik": 0.2
+        },
+        {
+          "tur": "elma",
+          "x": 0.45,
+          "derinlik": 0.2,
+          "y": 0.12,
+          "katman": "on"
+        },
+        {
+          "tur": "elma",
+          "x": 0.55,
+          "derinlik": 0.2,
+          "y": 0.12,
+          "katman": "on"
+        },
+        {
+          "tur": "sepet",
+          "x": 0.85,
+          "derinlik": 0.15
+        },
+        {
+          "tur": "fener",
+          "x": 0.12,
+          "derinlik": 0.3
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": 0.28,
+          "derinlik": 0.1,
+          "yon": "sag",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "konus",
+              "bas": 0.0,
+              "bit": 0.33
+            }
+          ]
+        },
+        {
+          "karakter": "dikencik",
+          "x": 0.68,
+          "derinlik": 0.05,
+          "yon": "sol",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "konus",
+              "bas": 0.68,
+              "bit": 0.98
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.8,
+              "bit": 0.98
+            }
+          ]
+        },
+        {
+          "karakter": "bal",
+          "x": 0.5,
+          "derinlik": 0.35,
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "konus",
+              "bas": 0.35,
+              "bit": 0.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anlatim": "Üç arkadaş elmalarını kıtır kıtır yedi. Sonra sevinçle dans ettiler. O günden sonra ne zaman bir işleri zorlaşsa, hep aynı şeyi söylediler: \"Bir, iki, hep birlikte!\"",
+      "arkaplan": "ev_ici",
+      "zaman": "gece",
+      "hava": "",
+      "kamera": {
+        "zoom_bas": 1.1,
+        "zoom_bit": 1.0,
+        "odak_x": 0.5,
+        "odak_y": 0.6
+      },
+      "nesneler": [
+        {
+          "tur": "masa",
+          "x": 0.5,
+          "derinlik": 0.35
+        },
+        {
+          "tur": "sepet",
+          "x": 0.85,
+          "derinlik": 0.15
+        },
+        {
+          "tur": "fener",
+          "x": 0.12,
+          "derinlik": 0.3
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": 0.28,
+          "derinlik": 0.1,
+          "yon": "sag",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "dans",
+              "bas": 0.2,
+              "bit": 0.6
+            },
+            {
+              "tip": "konus",
+              "bas": 0.75,
+              "bit": 0.98
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.8,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "dikencik",
+          "x": 0.5,
+          "derinlik": 0.05,
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "dans",
+              "bas": 0.2,
+              "bit": 0.6
+            },
+            {
+              "tip": "konus",
+              "bas": 0.75,
+              "bit": 0.98
+            },
+            {
+              "tip": "zipla",
+              "bas": 0.8,
+              "bit": 1.0,
+              "kez": 2
+            }
+          ]
+        },
+        {
+          "karakter": "bal",
+          "x": 0.72,
+          "derinlik": 0.15,
+          "yon": "sol",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "dans",
+              "bas": 0.2,
+              "bit": 0.6
+            },
+            {
+              "tip": "konus",
+              "bas": 0.75,
+              "bit": 0.98
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.8,
+              "bit": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

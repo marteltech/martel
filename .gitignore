@@ -1,0 +1,7 @@
+sesler/*.onnx
+bolumler/*/cikti/
+bolumler/*/ses/
+bolumler/*/onizleme/
+bolumler/*/kontrol/
+__pycache__/
+node_modules/
