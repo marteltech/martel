@@ -1,0 +1,192 @@
+{
+ "baslik": "Kanal",
+ "baslik_en": "Channel",
+ "bolum_no": 0,
+ "karakterler": {
+  "findik": {
+   "tur": "sincap",
+   "ad": "Fındık",
+   "ad_en": "Hazel",
+   "renk": "#c8732e",
+   "aksesuar": "atki",
+   "aksesuar_renk": "#43a047"
+  },
+  "dikencik": {
+   "tur": "kirpi",
+   "ad": "Dikencik",
+   "ad_en": "Prickles",
+   "aksesuar": "gozluk",
+   "aksesuar_renk": "#1e88e5"
+  },
+  "bal": {
+   "tur": "ayi",
+   "ad": "Bal",
+   "ad_en": "Honey",
+   "renk": "#8d5524",
+   "aksesuar": "sapka",
+   "aksesuar_renk": "#fbc02d"
+  }
+ },
+ "sahneler": [
+  {
+   "aciklama": "Banner",
+   "sure": 8,
+   "muzik": "neseli",
+   "arkaplan": "bahce",
+   "zaman": "gunduz",
+   "hava": "acik",
+   "kamera": {
+    "zoom_bas": 1.58,
+    "zoom_bit": 1.58,
+    "odak_x": 0.5,
+    "odak_y": 1.0
+   },
+   "nesneler": [
+    {
+     "tur": "gokkusagi",
+     "x": 0.5,
+     "derinlik": 0.9,
+     "olcek": 0.45
+    },
+    {
+     "tur": "elma_agaci",
+     "x": 0.36,
+     "derinlik": 0.35,
+     "olcek": 0.55
+    },
+    {
+     "tur": "agac",
+     "x": 0.65,
+     "derinlik": 0.35,
+     "olcek": 0.5
+    },
+    {
+     "tur": "cicek",
+     "x": 0.42,
+     "derinlik": 0.35,
+     "olcek": 0.5
+    },
+    {
+     "tur": "cicek",
+     "x": 0.585,
+     "derinlik": 0.35,
+     "olcek": 0.5
+    },
+    {
+     "tur": "mantar",
+     "x": 0.6,
+     "derinlik": 0.35,
+     "olcek": 0.5
+    },
+    {
+     "tur": "sepet",
+     "x": 0.405,
+     "derinlik": 0.35,
+     "dolu": true,
+     "olcek": 0.5
+    }
+   ],
+   "oyuncular": [
+    {
+     "karakter": "findik",
+     "x": 0.455,
+     "derinlik": 0.3,
+     "yon": "sag",
+     "ifade": "mutlu",
+     "hareketler": [
+      {
+       "tip": "el_salla",
+       "bas": 0,
+       "bit": 1
+      }
+     ],
+     "olcek": 0.46
+    },
+    {
+     "karakter": "dikencik",
+     "x": 0.5,
+     "derinlik": 0.3,
+     "yon": "sag",
+     "ifade": "mutlu",
+     "hareketler": [
+      {
+       "tip": "el_salla",
+       "bas": 0,
+       "bit": 1
+      }
+     ],
+     "olcek": 0.46
+    },
+    {
+     "karakter": "bal",
+     "x": 0.548,
+     "derinlik": 0.3,
+     "yon": "sol",
+     "ifade": "mutlu",
+     "hareketler": [
+      {
+       "tip": "el_salla",
+       "bas": 0,
+       "bit": 1
+      }
+     ],
+     "olcek": 0.46
+    }
+   ]
+  },
+  {
+   "aciklama": "Profil",
+   "sure": 8,
+   "muzik": "neseli",
+   "arkaplan": "bahce",
+   "zaman": "gunduz",
+   "hava": "acik",
+   "kamera": {
+    "zoom_bas": 1.0,
+    "zoom_bit": 1.0,
+    "odak_x": 0.5,
+    "odak_y": 0.6
+   },
+   "nesneler": [
+    {
+     "tur": "gokkusagi",
+     "x": 0.5,
+     "derinlik": 0.6,
+     "olcek": 0.9
+    }
+   ],
+   "oyuncular": [
+    {
+     "karakter": "findik",
+     "x": 0.405,
+     "derinlik": 0.1,
+     "yon": "sag",
+     "ifade": "mutlu",
+     "hareketler": []
+    },
+    {
+     "karakter": "dikencik",
+     "x": 0.5,
+     "derinlik": 0.0,
+     "yon": "sag",
+     "ifade": "mutlu",
+     "hareketler": []
+    },
+    {
+     "karakter": "bal",
+     "x": 0.595,
+     "derinlik": 0.1,
+     "yon": "sol",
+     "ifade": "mutlu",
+     "hareketler": [
+      {
+       "tip": "el_salla",
+       "bas": 0,
+       "bit": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
