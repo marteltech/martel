@@ -1,22 +1,33 @@
 # Bölüm arşivi
 
-| No | Başlık | Ana karakterler | Ders | Arka planlar | Tarih | Durum |
+| No | Başlık (TR / EN) | Ana karakterler | Ders | Mekânlar | Tarih | Durum |
 |---|---|---|---|---|---|---|
-| 001 | Üç Arkadaş ve Elma Ağacı | Fındık (sincap), Dikencik (kirpi), Bal (ayı) | Birlikte çalışınca en zor işler bile kolaylaşır. (yardımlaşma) | bahce (sabah, gündüz, akşam), ev_ici (akşam, gece) | 2026-12-14 | Hazır (yükleme bekliyor) |
+| 001 | Üç Arkadaş ve Elma Ağacı / Three Friends and the Apple Tree | Fındık / Hazel (sincap), Dikencik / Prickles (kirpi), Bal / Honey (ayı) | Birlikte çalışınca en zor işler bile kolaylaşır. (yardımlaşma) | bahce (sabah, gündüz, akşam), ev_ici (akşam); vektör dekor, yapay zekâ görseli yok | 2026-12-14 | Onaylandı, konuşmasız sürüm (yükleme bekliyor) |
 
 ## Kalıcı karakterler
 
 Birden fazla bölümde kullanılabilecek karakterler. Yeniden kullanırken `karakterler` tanımını aynen kopyalayın.
 
-- **Fındık** (sincap, ilk: 001): Hevesli, çevik, tırmanmayı sever; minicik olduğu için ağır şey taşıyamaz. Turuncu-kahve gövde, yeşil atkı.
+- **Fındık / Hazel** (sincap, ilk: 001): Hevesli, çevik, tırmanmayı sever; minicik olduğu için ağır şey taşıyamaz. Turuncu-kahve gövde, yeşil atkı.
   ```json
-  "findik": { "tur": "sincap", "ad": "Fındık", "renk": "#c8732e", "aksesuar": "atki", "aksesuar_renk": "#43a047" }
+  "findik": { "tur": "sincap", "ad": "Fındık", "ad_en": "Hazel", "renk": "#c8732e", "aksesuar": "atki", "aksesuar_renk": "#43a047" }
   ```
-- **Dikencik** (kirpi, ilk: 001): Küçük ama zeki ve neşeli; fikir bulan, gülmeyi seven arkadaş. Mavi gözlük.
+- **Dikencik / Prickles** (kirpi, ilk: 001): Küçük ama zeki ve neşeli; fikir bulan, gülmeyi seven arkadaş. Mavi gözlük.
   ```json
-  "dikencik": { "tur": "kirpi", "ad": "Dikencik", "aksesuar": "gozluk", "aksesuar_renk": "#1e88e5" }
+  "dikencik": { "tur": "kirpi", "ad": "Dikencik", "ad_en": "Prickles", "aksesuar": "gozluk", "aksesuar_renk": "#1e88e5" }
   ```
-- **Bal** (ayı, ilk: 001): İri, güçlü, yumuşak kalpli, biraz duygusal; ağır işleri kolayca kaldırır. Koyu kahve gövde, sarı şapka. Tekrarlanan sözü: "Hop hop hop!"
+- **Bal / Honey** (ayı, ilk: 001): İri, güçlü, yumuşak kalpli, biraz duygusal; ağır işleri kolayca kaldırır. Koyu kahve gövde, sarı şapka. Tekrarlanan hareketi: "hop hop hop" üçlü zıplama.
   ```json
-  "bal": { "tur": "ayi", "ad": "Bal", "renk": "#8d5524", "aksesuar": "sapka", "aksesuar_renk": "#fbc02d" }
+  "bal": { "tur": "ayi", "ad": "Bal", "ad_en": "Honey", "renk": "#8d5524", "aksesuar": "sapka", "aksesuar_renk": "#fbc02d" }
   ```
+
+## Mekân kütüphanesi
+
+Yapay zekâ ile üretilmiş mekânlar (`varliklar/arkaplanlar/`). Yeniden kullanırken kodu ve tarifi aynen kopyalayın.
+
+Henüz yapay zekâ mekânı üretilmedi (001 anahtarsız, vektör dekorla çıktı). 001'de kullanılan vektör dekorlar ve ileride Imagen ile üretilecek tarifler:
+
+- **bahce** (elma bahçesi; zaman: sabah, gündüz, akşam; kullanıldığı bölüm: 001). Büyük elma ağacı ayrı vektör nesne (`elma_agaci`).
+  Tarif: "a sunny autumn orchard meadow with soft green grass, a small wooden fence, a few distant apple trees and gentle rolling hills, open grassy space in the middle foreground"
+- **ev_ici** (Bal'ın evi; zaman: akşam; kullanıldığı bölüm: 001).
+  Tarif: "a cozy wooden cottage interior with a round window, wooden floor, shelves with clay jars and a warm glowing fireplace, open floor space in the foreground"

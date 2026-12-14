@@ -341,7 +341,7 @@
     },
     havuc: (o, c) => `<g transform="translate(${f1(o.px)} ${f1(o.py)}) scale(${f1(o.s * 100) / 100})"><path d="M-6 -20 Q -20 -60 -30 -70 M0 -20 Q 0 -65 4 -80 M6 -20 Q 20 -60 32 -66" stroke="${ton('#43a047', c.isik)}" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M-18 -22 Q 0 -30 18 -22 L 4 40 Q 0 48 -4 40 Z" fill="${ton('#fb8c00', c.isik)}"/><ellipse cx="0" cy="-4" rx="34" ry="8" fill="${ton('#795548', c.isik)}" opacity="0.6"/></g>`,
     elma: (o, c) => `<g transform="translate(${f1(o.px)} ${f1(o.py)}) scale(${f1(o.s * 100) / 100})"><ellipse cx="0" cy="2" rx="26" ry="6" fill="#000" opacity="0.15"/><path d="M0 -46 C -30 -62 -48 -30 -36 -10 C -28 4 -10 4 0 -4 C 10 4 28 4 36 -10 C 48 -30 30 -62 0 -46 Z" fill="${ton(o.renk || '#e53935', c.isik)}"/><path d="M0 -46 L4 -62" stroke="#6d4c41" stroke-width="5" stroke-linecap="round"/><ellipse cx="14" cy="-62" rx="12" ry="6" fill="#66bb6a" transform="rotate(-20 14 -62)"/><ellipse cx="-16" cy="-32" rx="6" ry="10" fill="#fff" opacity="0.45"/></g>`,
-    sepet: (o, c) => `<g transform="translate(${f1(o.px)} ${f1(o.py)}) scale(${f1(o.s * 100) / 100})"><ellipse cx="0" cy="2" rx="70" ry="10" fill="#000" opacity="0.15"/><path d="M-50 -70 Q 0 -150 50 -70" stroke="${ton('#a1662f', c.isik)}" stroke-width="10" fill="none"/><path d="M-62 -70 L62 -70 L48 0 L-48 0 Z" fill="${ton('#c8893f', c.isik)}"/><path d="M-58 -50 H58 M-54 -28 H54 M-30 -70 L-26 0 M0 -70 V0 M30 -70 L26 0" stroke="${ton('#a1662f', c.isik)}" stroke-width="4"/></g>`,
+    sepet: (o, c) => `<g transform="translate(${f1(o.px)} ${f1(o.py)}) scale(${f1(o.s * 100) / 100})"><ellipse cx="0" cy="2" rx="70" ry="10" fill="#000" opacity="0.15"/>${o.dolu ? [[-36, -74], [0, -80], [36, -74], [-18, -96], [18, -96]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20" fill="${ton(o.dolu === true ? '#e53935' : o.dolu, c.isik)}"/><ellipse cx="${x - 6}" cy="${y - 7}" rx="6" ry="4" fill="#fff" opacity="0.5"/>`).join('') : ''}<path d="M-50 -70 Q 0 -150 50 -70" stroke="${ton('#a1662f', c.isik)}" stroke-width="10" fill="none"/><path d="M-62 -70 L62 -70 L48 0 L-48 0 Z" fill="${ton('#c8893f', c.isik)}"/><path d="M-58 -50 H58 M-54 -28 H54 M-30 -70 L-26 0 M0 -70 V0 M30 -70 L26 0" stroke="${ton('#a1662f', c.isik)}" stroke-width="4"/></g>`,
     bal: (o, c) => `<g transform="translate(${f1(o.px)} ${f1(o.py)}) scale(${f1(o.s * 100) / 100})"><ellipse cx="0" cy="2" rx="44" ry="8" fill="#000" opacity="0.15"/><path d="M-40 -90 Q -50 -40 -38 0 L38 0 Q 50 -40 40 -90 Z" fill="${ton('#ffb300', c.isik)}"/><rect x="-44" y="-108" width="88" height="22" rx="6" fill="${ton('#d84315', c.isik)}"/><path d="M-40 -86 Q -20 -70 0 -86 Q 20 -70 40 -86" fill="${ton('#ffca28', c.isik)}"/><g transform="translate(0 -42)"><ellipse cx="-12" cy="0" rx="10" ry="7" fill="#fff" opacity="0.85" transform="rotate(-25 -12 0)"/><ellipse cx="12" cy="0" rx="10" ry="7" fill="#fff" opacity="0.85" transform="rotate(25 12 0)"/><ellipse cx="0" cy="8" rx="11" ry="9" fill="#ffd54f" stroke="#3e2723" stroke-width="3"/><path d="M-6 3 V13 M2 2 V14" stroke="#3e2723" stroke-width="3"/></g></g>`,
     fener: (o, c) => {
       const yan = c.zaman === 'gece' || c.zaman === 'aksam';
@@ -556,7 +556,7 @@
     const kolSag = kol(bak > 0 ? 50 : -50, bak > 0 ? sagKol : -sagKol);
     const kolSol = kol(bak > 0 ? -50 : 50, bak > 0 ? solKol : -solKol);
     s += kolSol;
-    const tasinan = st.tasi && NESNELER[st.tasi.nesne] ? NESNELER[st.tasi.nesne]({ px: bak * 40, py: -62, s: st.tasi.olcek, renk: st.tasi.renk }, st.ctx || { t, isik: 0, r: rng(1), zaman: 'gunduz', ap: 'cayir' }) : '';
+    const tasinan = st.tasi && NESNELER[st.tasi.nesne] ? NESNELER[st.tasi.nesne]({ px: bak * 40, py: -62, s: st.tasi.olcek, renk: st.tasi.renk, dolu: st.tasi.dolu }, st.ctx || { t, isik: 0, r: rng(1), zaman: 'gunduz', ap: 'cayir' }) : '';
     s += aksesuar(tp, { aksesuar: (Array.isArray(d.aksesuar) ? d.aksesuar : [d.aksesuar]).filter((a) => a === 'atki' || a === 'canta'), aksesuar_renk: d.aksesuar_renk }, t, bak);
     s += `<ellipse cx="0" cy="-150" rx="56" ry="22" fill="url(#aoG)"/>`;
     // baş
@@ -596,7 +596,7 @@
     if (tp.biyik) s += `<path d="M${fx - 18} -186 L${fx - 56} -194 M${fx - 18} -180 L${fx - 56} -178 M${fx + 18} -186 L${fx + 56} -194 M${fx + 18} -180 L${fx + 56} -178" stroke="#8d8d8d" stroke-width="2.5" stroke-linecap="round"/>`;
     if (!tp.hortum) s += agiz(fx * 1.2 + (tp.hortum ? bak * 30 : 0), ay, durum, st.konus_acik, d.tur);
     s += aksesuar(tp, { aksesuar: (Array.isArray(d.aksesuar) ? d.aksesuar : [d.aksesuar]).filter((a) => a === 'fiyonk' || a === 'sapka' || a === 'gozluk'), aksesuar_renk: d.aksesuar_renk }, t, bak);
-    if (durum === 'uyuyor') s += uykuZ(t);
+    if (durum === 'uyuyor' && st.uzan < 0.3) s += uykuZ(t);
     if (durum === 'uzgun' && st.gozyasi) s += `<path d="M${-26 + fx} -195 q -6 14 0 20 q 6 -6 0 -20" fill="#64b5f6"/>`;
     s += `</g>`; // baş
     s += tasinan;
@@ -639,12 +639,12 @@
     s += `<path d="M${fx - 16} -150 L${fx + bak * 26} ${f1(-144)} L${fx + 16} -150 Z" fill="${G(tp.burun)}"/>`;
     s += `<path d="M${fx - 14} ${f1(-148 + ac * 0.2)} L${fx + bak * 18} ${f1(-140 + ac)} L${fx + 14} ${f1(-148 + ac * 0.2)} Z" fill="${ton(tp.burun, -0.15)}"/>`;
     s += aksesuar(tp, { aksesuar: (Array.isArray(d.aksesuar) ? d.aksesuar : [d.aksesuar]).filter((a) => a === 'fiyonk' || a === 'sapka' || a === 'gozluk'), aksesuar_renk: d.aksesuar_renk }, t, bak).replace(/-262/g, '-232').replace(/-205/g, '-178');
-    if (durum === 'uyuyor') s += uykuZ(t);
+    if (durum === 'uyuyor' && !(st.uzan > 0.3)) s += uykuZ(t);
     return s + '</g>';
   }
 
   // ---------- hareket çözümleme ----------
-  const HAREKETLER = ['yuru', 'kos', 'zipla', 'el_salla', 'ifade', 'konus', 'don', 'dans', 'titre', 'uc', 'kollar_yukari', 'gozyasi', 'kaybol', 'gorun', 'balon', 'tasi', 'isaret_et', 'saril', 'evet', 'hayir', 'gul', 'agla'];
+  const HAREKETLER = ['uzan', 'kalk', 'yuru', 'kos', 'zipla', 'el_salla', 'ifade', 'konus', 'don', 'dans', 'titre', 'uc', 'kollar_yukari', 'gozyasi', 'kaybol', 'gorun', 'balon', 'tasi', 'isaret_et', 'saril', 'evet', 'hayir', 'gul', 'agla'];
 
   function oyuncuDurumu(o, karakterler, p, t, dur, sahneNo) {
     const kar = karakterler[o.karakter] || { tur: 'tavsan' };
@@ -655,7 +655,8 @@
     let konus = !!o.konusuyor;
     let yuruyor = false, adimHiz = 0, yZip = 0, el = false, dans = false, titre = false, ucuyor = !!o.ucuyor, kollar = false, gozyasi = false, gorunurluk = 1;
     let yukseklik = o.yukseklik || 0;
-    let balon = null, tasi = o.tasiyor ? { nesne: o.tasiyor.nesne || o.tasiyor, olcek: o.tasiyor.olcek || 0.7, renk: o.tasiyor.renk } : null;
+    let balon = null, tasi = o.tasiyor ? { nesne: o.tasiyor.nesne || o.tasiyor, olcek: o.tasiyor.olcek || 0.7, renk: o.tasiyor.renk, dolu: o.tasiyor.dolu } : null;
+    let uzan = o.uzanmis ? 1 : 0;
     let isaret = false, saril = false, evet = false, hayir = false, gul = false, agla = false;
     const hs = (o.hareketler || []).slice().sort((a, b) => (a.bas || 0) - (b.bas || 0));
     for (const h of hs) {
@@ -687,13 +688,15 @@
         case 'kaybol': if (p >= bas) gorunurluk = Math.min(gorunurluk, 1 - ilerleme); break;
         case 'gorun': gorunurluk = p < bas ? 0 : Math.min(gorunurluk, ilerleme); break;
         case 'balon': if (aktif) balon = { icerik: h.icerik || 'kalp', tur: h.tur || 'dusunce', ilerleme, sure: (bit - bas) * dur }; break;
-        case 'tasi': if (p >= bas && p <= (h.bit != null ? h.bit : 1)) tasi = { nesne: h.nesne || 'elma', olcek: h.olcek || 0.7, renk: h.renk }; else if (p > bit && h.bit != null && tasi && tasi.nesne === h.nesne) tasi = null; break;
+        case 'tasi': if (p >= bas && p <= (h.bit != null ? h.bit : 1)) tasi = { nesne: h.nesne || 'elma', olcek: h.olcek || 0.7, renk: h.renk, dolu: h.dolu }; else if (p > bit && h.bit != null && tasi && tasi.nesne === h.nesne) tasi = null; break;
         case 'isaret_et': if (aktif) isaret = true; break;
         case 'saril': if (aktif) saril = true; break;
         case 'evet': if (aktif) evet = true; break;
         case 'hayir': if (aktif) hayir = true; break;
         case 'gul': if (aktif) { gul = true; ifade = 'mutlu'; } break;
         case 'agla': if (aktif) { agla = true; ifade = 'uzgun'; gozyasi = true; } break;
+        case 'uzan': if (p >= bas) uzan = Math.max(uzan, h.bit != null ? ease(ilerleme) : clamp((p - bas) * dur / 0.8, 0, 1)); break;
+        case 'kalk': if (p >= bas) uzan = Math.min(uzan, 1 - (h.bit != null ? ease(ilerleme) : clamp((p - bas) * dur / 0.8, 0, 1))); break;
       }
     }
     if (ucuyor && !yukseklik) yukseklik = 0.25;
@@ -704,28 +707,35 @@
       const v = Math.sin(t * 13 + faz) * 0.5 + Math.sin(t * 7.3 + faz * 2) * 0.5;
       konus_acik = clamp(v * 0.8 + 0.25, 0, 1);
     }
-    return { kar, tp, x, yon, ifade, konus_acik, yuruyor, adim: t * adimHiz + faz, yZip, el_salla: el, dans, titre, ucuyor, kollar_yukari: kollar, gozyasi, gorunurluk, yukseklik, faz, t, balon, tasi, isaret, saril, evet, hayir, gul, agla };
+    return { kar, tp, x, yon, ifade, konus_acik, yuruyor, adim: t * adimHiz + faz, yZip, el_salla: el, dans, titre, ucuyor, kollar_yukari: kollar, gozyasi, gorunurluk, yukseklik, faz, t, uzan, balon, tasi, isaret, saril, evet, hayir, gul, agla };
   }
 
   function karakterCiz(o, karakterler, p, t, dur, isik, ctx) {
     const st = oyuncuDurumu(o, karakterler, p, t, dur);
     if (st.gorunurluk <= 0.001) return '';
+    st.uzan = st.uzan || 0;
     const derinlik = clamp(o.derinlik || 0, 0, 1);
     const tabanY = ZEMIN - derinlik * 130;
     const olcek = (st.kar.olcek || 1) * st.tp.olcek * (1 - derinlik * 0.35) * (o.olcek || 1) * 1.15;
     const px = st.x * W;
     const yukari = st.yZip + st.yukseklik * 600 + (st.ucuyor ? Math.sin(t * 3) * 12 : 0);
-    st.golge = clamp(1 - yukari / 400, 0.3, 1);
+    st.golge = clamp(1 - yukari / 400, 0.3, 1) * (1 - st.uzan * 0.98);
     // gölge yerde kalsın, gövde yukarı çıksın
     st.ctx = ctx;
     const govde = karakterGovde(st.kar, st);
     const filtre = isik < -0.2 ? ` filter="url(#gecef)"` : '';
     const kurk = st.tp.insan || st.kar.kurk === false ? '' : ` filter="url(#kurk)"`;
     let out = `<g opacity="${f1(st.gorunurluk * 100) / 100}" transform="translate(${f1(px)} ${f1(tabanY)}) scale(${f1(olcek * 1000) / 1000})"${filtre}>
-      <g transform="translate(0 ${f1(-yukari / olcek)})"><g${kurk}>${govde}</g></g></g>`;
+      <g transform="translate(0 ${f1(-yukari / olcek)})"><g transform="translate(${f1(-st.yon * st.uzan * 40)} ${f1(st.uzan * -46)}) rotate(${f1(-st.yon * st.uzan * 82)} 0 -60)"><g${kurk}>${govde}</g></g></g></g>`;
+    if (st.uzan > 0.01) {
+      // yatarken yere düşen gölge ve dik duran uyku Z'leri
+      out = `<ellipse cx="${f1(px - st.yon * 120 * olcek * st.uzan)}" cy="${f1(tabanY + 2)}" rx="${f1(170 * olcek * st.uzan)}" ry="${f1(20 * olcek)}" fill="url(#golgeG)" opacity="${f1(st.uzan * 100) / 100}"/>` + out;
+      if (st.ifade === 'uyuyor' && st.uzan >= 0.3) out += `<g transform="translate(${f1(px - st.yon * 240 * olcek - 40 * olcek)} ${f1(tabanY + 70 * olcek)}) scale(${f1(olcek * 100) / 100})">${uykuZ(t)}</g>`;
+    }
     if (st.balon && st.gorunurluk > 0.5) {
       const basUst = st.tp.gaga ? 250 : (st.tp.kulak === 'uzun' ? 390 : 310);
-      out += balonCiz(st.balon, px + st.yon * 60 * olcek, tabanY - basUst * olcek - yukari - 40, st.yon, t, ctx);
+      const bx = lerp(px + st.yon * 60 * olcek, px - st.yon * 200 * olcek, st.uzan), by = lerp(tabanY - basUst * olcek - yukari - 40, tabanY - 230 * olcek, st.uzan);
+      out += balonCiz(st.balon, bx, by, st.yon, t, ctx);
     }
     return out;
   }

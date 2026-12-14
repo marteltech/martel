@@ -1,15 +1,26 @@
 {
   "baslik": "Üç Arkadaş ve Elma Ağacı",
+  "baslik_en": "Three Friends and the Apple Tree",
   "bolum_no": 1,
   "ders": "Birlikte çalışınca en zor işler bile kolaylaşır.",
-  "muzik": "neseli",
-  "kapak_sahne": 7,
-  "kapak_an": 0.6,
-  "kapak_yazisi": "Hep birlikte!",
+  "son_muzik": "kutlama",
+  "kapak_sahne": 9,
+  "kapak_an": 0.7,
+  "klipler": {
+    "acilis": {
+      "istek": "slow cinematic dolly-in across the autumn orchard at sunrise, golden morning light, a few leaves drifting down, soft mist over the distant hills",
+      "kaynak_sahne": 0
+    },
+    "kapanis": {
+      "istek": "slow crane shot rising up and away from the orchard into a warm golden sunset sky, leaves drifting gently in the breeze",
+      "kaynak_sahne": 11
+    }
+  },
   "karakterler": {
     "findik": {
       "tur": "sincap",
       "ad": "Fındık",
+      "ad_en": "Hazel",
       "renk": "#c8732e",
       "aksesuar": "atki",
       "aksesuar_renk": "#43a047"
@@ -17,12 +28,14 @@
     "dikencik": {
       "tur": "kirpi",
       "ad": "Dikencik",
+      "ad_en": "Prickles",
       "aksesuar": "gozluk",
       "aksesuar_renk": "#1e88e5"
     },
     "bal": {
       "tur": "ayi",
       "ad": "Bal",
+      "ad_en": "Honey",
       "renk": "#8d5524",
       "aksesuar": "sapka",
       "aksesuar_renk": "#fbc02d"
@@ -30,14 +43,17 @@
   },
   "sahneler": [
     {
-      "anlatim": "Sonbahar gelmişti. Bahçedeki büyük elma ağacının dalları kıpkırmızı elmalarla doluydu. Küçük sincap Fındık, kabarık kuyruğunu sallayarak geldi. \"Ne güzel elmalar!\" dedi.",
+      "aciklama": "Sonbahar sabahı. Fındık bahçeye yürüyerek gelir, kıpkırmızı elmalarla dolu ağacı görür, elmayı düşler ve sevinçle zıplar.",
+      "sure": 10,
+      "muzik": "neseli",
       "arkaplan": "bahce",
       "zaman": "sabah",
       "hava": "yaprak",
+      "yz_arkaplan": "a sunny autumn orchard meadow with soft green grass, a small wooden fence, a few distant apple trees and gentle rolling hills, open grassy space in the middle foreground",
       "kamera": {
         "zoom_bas": 1.0,
         "zoom_bit": 1.08,
-        "odak_x": 0.5,
+        "odak_x": 0.45,
         "odak_y": 0.55
       },
       "nesneler": [
@@ -45,18 +61,13 @@
           "tur": "elma_agaci",
           "x": 0.55,
           "derinlik": 0.35,
-          "olcek": 1.2
+          "olcek": 1.6
         },
         {
           "tur": "cicek",
-          "x": 0.15,
-          "derinlik": 0.1,
+          "x": 0.12,
+          "derinlik": 0.08,
           "renk": "#f06292"
-        },
-        {
-          "tur": "cit",
-          "x": 0.88,
-          "derinlik": 0.45
         }
       ],
       "oyuncular": [
@@ -68,85 +79,184 @@
           "hareketler": [
             {
               "tip": "yuru",
-              "x": 0.35,
+              "x": 0.25,
               "bas": 0.0,
-              "bit": 0.5
+              "bit": 0.4
+            },
+            {
+              "tip": "balon",
+              "icerik": "elma",
+              "bas": 0.42,
+              "bit": 0.72
             },
             {
               "tip": "zipla",
-              "bas": 0.55,
-              "bit": 0.7,
-              "kez": 1
-            },
-            {
-              "tip": "konus",
+              "kez": 2,
               "bas": 0.75,
-              "bit": 0.98
+              "bit": 0.95
             }
           ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "parilti",
+          "an": 0.42
         }
       ]
     },
     {
-      "anlatim": "Arkasından minik kirpi Dikencik geldi. Ayaklarının ucunda yükseldi. Uzandı, uzandı ama elmalara yetişemedi. \"Off, ben çok küçüğüm,\" dedi Dikencik üzgün üzgün.",
+      "aciklama": "Dikencik gelir, iki arkadaş el sallaşır; Dikencik ağaca döner, elmaları gösterir ve elmayı düşler.",
+      "sure": 10,
+      "muzik": "neseli",
       "arkaplan": "bahce",
       "zaman": "sabah",
       "hava": "yaprak",
+      "yz_arkaplan": "a sunny autumn orchard meadow with soft green grass, a small wooden fence, a few distant apple trees and gentle rolling hills, open grassy space in the middle foreground",
       "nesneler": [
         {
           "tur": "elma_agaci",
           "x": 0.55,
           "derinlik": 0.35,
-          "olcek": 1.2
+          "olcek": 1.6
         },
         {
           "tur": "cicek",
-          "x": 0.15,
-          "derinlik": 0.1,
+          "x": 0.12,
+          "derinlik": 0.08,
           "renk": "#f06292"
-        },
-        {
-          "tur": "cit",
-          "x": 0.88,
-          "derinlik": 0.45
         }
       ],
       "oyuncular": [
         {
           "karakter": "findik",
-          "x": 0.3,
+          "x": 0.25,
           "derinlik": 0.1,
           "yon": "sag",
-          "ifade": "normal"
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "el_salla",
+              "bas": 0.3,
+              "bit": 0.5
+            }
+          ]
         },
         {
           "karakter": "dikencik",
           "x": 1.15,
-          "derinlik": 0.1,
+          "derinlik": 0.05,
           "yon": "sol",
           "ifade": "mutlu",
           "hareketler": [
             {
               "tip": "yuru",
-              "x": 0.55,
+              "x": 0.42,
               "bas": 0.0,
-              "bit": 0.35
+              "bit": 0.32
+            },
+            {
+              "tip": "el_salla",
+              "bas": 0.34,
+              "bit": 0.5
+            },
+            {
+              "tip": "don",
+              "yon": "sag",
+              "bas": 0.54
+            },
+            {
+              "tip": "isaret_et",
+              "bas": 0.58,
+              "bit": 0.8
+            },
+            {
+              "tip": "balon",
+              "icerik": "elma",
+              "bas": 0.6,
+              "bit": 0.95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "aciklama": "Dikencik ağacın altına gider, üç kez zıplar ama minicik olduğu için elmalara yetişemez; başını sallar, üzülür.",
+      "sure": 9,
+      "muzik": "komik",
+      "arkaplan": "bahce",
+      "zaman": "sabah",
+      "hava": "yaprak",
+      "yz_arkaplan": "a sunny autumn orchard meadow with soft green grass, a small wooden fence, a few distant apple trees and gentle rolling hills, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.12,
+        "odak_x": 0.5,
+        "odak_y": 0.6
+      },
+      "nesneler": [
+        {
+          "tur": "elma_agaci",
+          "x": 0.55,
+          "derinlik": 0.35,
+          "olcek": 1.6
+        },
+        {
+          "tur": "cicek",
+          "x": 0.12,
+          "derinlik": 0.08,
+          "renk": "#f06292"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": 0.25,
+          "derinlik": 0.1,
+          "yon": "sag",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.62
+            }
+          ]
+        },
+        {
+          "karakter": "dikencik",
+          "x": 0.42,
+          "derinlik": 0.05,
+          "yon": "sag",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.5,
+              "bas": 0.0,
+              "bit": 0.15
             },
             {
               "tip": "zipla",
-              "bas": 0.4,
-              "bit": 0.65,
-              "kez": 2,
-              "yukseklik": 50
+              "kez": 3,
+              "yukseklik": 50,
+              "bas": 0.18,
+              "bit": 0.58
             },
             {
               "tip": "ifade",
               "ifade": "uzgun",
-              "bas": 0.68
+              "bas": 0.6
             },
             {
-              "tip": "konus",
-              "bas": 0.72,
+              "tip": "hayir",
+              "bas": 0.62,
+              "bit": 0.78
+            },
+            {
+              "tip": "balon",
+              "icerik": "uzgun",
+              "bas": 0.7,
               "bit": 0.98
             }
           ]
@@ -154,43 +264,60 @@
       ]
     },
     {
-      "anlatim": "Sonra iri ayı Bal geldi. Bal güçlü ve uzundu. Hop hop hop diye zıpladı. Ama en güzel elmalar en yüksek dallardaydı. \"Ben de yetişemiyorum,\" dedi Bal.",
+      "aciklama": "Bal gelir, el sallar, elmayı düşler ve 'hop hop hop' üç kez zıplar; yine de en güzel elmalar çok yüksektedir, Bal şaşırır.",
+      "sure": 11,
+      "muzik": "komik",
       "arkaplan": "bahce",
       "zaman": "sabah",
       "hava": "yaprak",
+      "yz_arkaplan": "a sunny autumn orchard meadow with soft green grass, a small wooden fence, a few distant apple trees and gentle rolling hills, open grassy space in the middle foreground",
       "nesneler": [
         {
           "tur": "elma_agaci",
           "x": 0.55,
           "derinlik": 0.35,
-          "olcek": 1.2
+          "olcek": 1.6
         },
         {
           "tur": "cicek",
-          "x": 0.15,
-          "derinlik": 0.1,
+          "x": 0.12,
+          "derinlik": 0.08,
           "renk": "#f06292"
-        },
-        {
-          "tur": "cit",
-          "x": 0.88,
-          "derinlik": 0.45
         }
       ],
       "oyuncular": [
         {
           "karakter": "findik",
-          "x": 0.2,
+          "x": 0.25,
           "derinlik": 0.1,
           "yon": "sag",
-          "ifade": "normal"
+          "ifade": "normal",
+          "hareketler": [
+            {
+              "tip": "el_salla",
+              "bas": 0.28,
+              "bit": 0.42
+            }
+          ]
         },
         {
           "karakter": "dikencik",
-          "x": 0.38,
-          "derinlik": 0.1,
+          "x": 0.5,
+          "derinlik": 0.05,
           "yon": "sag",
-          "ifade": "uzgun"
+          "ifade": "uzgun",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.28
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.72
+            }
+          ]
         },
         {
           "karakter": "bal",
@@ -201,24 +328,36 @@
           "hareketler": [
             {
               "tip": "yuru",
-              "x": 0.65,
+              "x": 0.75,
               "bas": 0.0,
-              "bit": 0.3
+              "bit": 0.26
+            },
+            {
+              "tip": "el_salla",
+              "bas": 0.28,
+              "bit": 0.4
+            },
+            {
+              "tip": "balon",
+              "icerik": "elma",
+              "bas": 0.3,
+              "bit": 0.46
             },
             {
               "tip": "zipla",
-              "bas": 0.35,
-              "bit": 0.65,
-              "kez": 3
+              "kez": 3,
+              "bas": 0.48,
+              "bit": 0.7
             },
             {
               "tip": "ifade",
-              "ifade": "uzgun",
-              "bas": 0.68
+              "ifade": "saskin",
+              "bas": 0.72
             },
             {
-              "tip": "konus",
-              "bas": 0.72,
+              "tip": "balon",
+              "icerik": "soru",
+              "bas": 0.75,
               "bit": 0.98
             }
           ]
@@ -226,10 +365,13 @@
       ]
     },
     {
-      "anlatim": "Fındık, \"Ben tırmanırım!\" dedi ve hızla dala çıktı. Bir elma kopardı, kucağına aldı. Ama elma kocamandı, Fındık ise minicik. Elmayı bir türlü taşıyamadı.",
+      "aciklama": "Fındık'ın aklına tırmanmak gelir; dala çıkar, kocaman bir elma koparır ama elma kendisinden büyüktür, taşıyamaz ve titrer.",
+      "sure": 11,
+      "muzik": "heyecanli",
       "arkaplan": "bahce",
       "zaman": "sabah",
       "hava": "yaprak",
+      "yz_arkaplan": "a sunny autumn orchard meadow with soft green grass, a small wooden fence, a few distant apple trees and gentle rolling hills, open grassy space in the middle foreground",
       "kamera": {
         "zoom_bas": 1.0,
         "zoom_bit": 1.15,
@@ -241,103 +383,150 @@
           "tur": "elma_agaci",
           "x": 0.55,
           "derinlik": 0.35,
-          "olcek": 1.2
-        },
-        {
-          "tur": "cit",
-          "x": 0.88,
-          "derinlik": 0.45
+          "olcek": 1.6
         },
         {
           "tur": "elma",
           "x": 0.53,
           "derinlik": 0.1,
-          "y": 0.36,
+          "y": 0.44,
           "olcek": 1.8,
           "katman": "on",
-          "gorun": 0.47
+          "gorun": 0.52
         }
       ],
       "oyuncular": [
         {
           "karakter": "findik",
-          "x": 0.2,
+          "x": 0.25,
           "derinlik": 0.1,
           "yon": "sag",
           "ifade": "mutlu",
           "hareketler": [
             {
-              "tip": "konus",
+              "tip": "balon",
+              "icerik": "ampul",
               "bas": 0.0,
+              "bit": 0.2
+            },
+            {
+              "tip": "zipla",
+              "kez": 1,
+              "bas": 0.08,
               "bit": 0.2
             },
             {
               "tip": "yuru",
               "x": 0.53,
-              "y": 0.38,
+              "y": 0.46,
               "bas": 0.22,
-              "bit": 0.5
+              "bit": 0.48
             },
             {
               "tip": "ifade",
               "ifade": "saskin",
-              "bas": 0.7
+              "bas": 0.62
             },
             {
               "tip": "titre",
-              "bas": 0.75,
-              "bit": 0.95
+              "bas": 0.66,
+              "bit": 0.96
             }
           ]
         },
         {
           "karakter": "dikencik",
-          "x": 0.33,
+          "x": 0.5,
           "derinlik": 0.05,
           "yon": "sag",
-          "ifade": "saskin"
+          "ifade": "saskin",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.36,
+              "bas": 0.0,
+              "bit": 0.2
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.5
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.66
+            }
+          ]
         },
         {
           "karakter": "bal",
           "x": 0.75,
           "derinlik": 0.15,
           "yon": "sol",
-          "ifade": "saskin"
+          "ifade": "saskin",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.5
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.66
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "davul",
+          "an": 0.02
+        },
+        {
+          "tip": "pop",
+          "an": 0.52
         }
       ]
     },
     {
-      "anlatim": "Fındık yavaşça aşağı indi. Üç arkadaş ağacın altına oturdu. Hepsi biraz üzgündü. Biri küçüktü, biri yetişemiyordu, biri de taşıyamıyordu.",
+      "aciklama": "Fındık eli boş, yavaşça aşağı iner; üç arkadaş ağacın altında üzgündür: biri küçük, biri yetişemiyor, biri taşıyamıyor. Bal'ın gözünden yaş süzülür.",
+      "sure": 10,
+      "muzik": "uzgun",
       "arkaplan": "bahce",
       "zaman": "gunduz",
       "hava": "yaprak",
+      "yz_arkaplan": "a sunny autumn orchard meadow with soft green grass, a small wooden fence, a few distant apple trees and gentle rolling hills, open grassy space in the middle foreground",
       "nesneler": [
         {
           "tur": "elma_agaci",
           "x": 0.55,
           "derinlik": 0.35,
-          "olcek": 1.2
-        },
-        {
-          "tur": "cit",
-          "x": 0.88,
-          "derinlik": 0.45
+          "olcek": 1.6
         }
       ],
       "oyuncular": [
         {
           "karakter": "findik",
           "x": 0.53,
-          "yukseklik": 0.38,
+          "yukseklik": 0.46,
           "derinlik": 0.1,
+          "yon": "sol",
           "ifade": "uzgun",
           "hareketler": [
             {
               "tip": "yuru",
-              "x": 0.48,
+              "x": 0.52,
               "y": 0,
               "bas": 0.0,
               "bit": 0.3
+            },
+            {
+              "tip": "balon",
+              "icerik": "uzgun",
+              "bas": 0.35,
+              "bit": 0.65
             }
           ]
         },
@@ -346,18 +535,25 @@
           "x": 0.3,
           "derinlik": 0.05,
           "yon": "sag",
-          "ifade": "uzgun"
+          "ifade": "uzgun",
+          "hareketler": [
+            {
+              "tip": "hayir",
+              "bas": 0.4,
+              "bit": 0.55
+            }
+          ]
         },
         {
           "karakter": "bal",
-          "x": 0.72,
+          "x": 0.75,
           "derinlik": 0.15,
           "yon": "sol",
           "ifade": "uzgun",
           "hareketler": [
             {
               "tip": "gozyasi",
-              "bas": 0.6,
+              "bas": 0.55,
               "bit": 0.95
             }
           ]
@@ -365,13 +561,16 @@
       ]
     },
     {
-      "anlatim": "Birden Dikencik'in aklına parlak bir fikir geldi. Hemen ayağa fırladı. \"Her birimiz bir şey yapabiliriz! Haydi, hep birlikte deneyelim!\" dedi.",
+      "aciklama": "Birden Dikencik'in aklına parlak bir fikir gelir: ampul balonu yanar, zıplar ve kollarını kaldırır; Fındık ile Bal şaşkınlıkla ona döner.",
+      "sure": 9,
+      "muzik": "heyecanli",
       "arkaplan": "bahce",
       "zaman": "gunduz",
-      "hava": "",
+      "hava": "yaprak",
+      "yz_arkaplan": "a sunny autumn orchard meadow with soft green grass, a small wooden fence, a few distant apple trees and gentle rolling hills, open grassy space in the middle foreground",
       "kamera": {
         "zoom_bas": 1.0,
-        "zoom_bit": 1.12,
+        "zoom_bit": 1.14,
         "odak_x": 0.35,
         "odak_y": 0.65
       },
@@ -380,18 +579,13 @@
           "tur": "elma_agaci",
           "x": 0.55,
           "derinlik": 0.35,
-          "olcek": 1.2
-        },
-        {
-          "tur": "cit",
-          "x": 0.88,
-          "derinlik": 0.45
+          "olcek": 1.6
         }
       ],
       "oyuncular": [
         {
           "karakter": "findik",
-          "x": 0.5,
+          "x": 0.52,
           "derinlik": 0.1,
           "yon": "sol",
           "ifade": "uzgun",
@@ -408,34 +602,35 @@
           "x": 0.3,
           "derinlik": 0.05,
           "yon": "sag",
-          "ifade": "saskin",
+          "ifade": "uzgun",
           "hareketler": [
+            {
+              "tip": "balon",
+              "icerik": "ampul",
+              "bas": 0.18,
+              "bit": 0.55
+            },
             {
               "tip": "ifade",
               "ifade": "mutlu",
-              "bas": 0.15
+              "bas": 0.2
             },
             {
               "tip": "zipla",
-              "bas": 0.2,
-              "bit": 0.4,
-              "kez": 1
-            },
-            {
-              "tip": "konus",
-              "bas": 0.4,
-              "bit": 0.98
+              "kez": 1,
+              "bas": 0.22,
+              "bit": 0.42
             },
             {
               "tip": "kollar_yukari",
-              "bas": 0.75,
-              "bit": 0.98
+              "bas": 0.6,
+              "bit": 0.95
             }
           ]
         },
         {
           "karakter": "bal",
-          "x": 0.72,
+          "x": 0.75,
           "derinlik": 0.15,
           "yon": "sol",
           "ifade": "uzgun",
@@ -443,52 +638,67 @@
             {
               "tip": "ifade",
               "ifade": "saskin",
-              "bas": 0.3
+              "bas": 0.32
             }
           ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "vurgu",
+          "an": 0.2
         }
       ]
     },
     {
-      "anlatim": "Fındık dala tırmanıp elmaları koparacaktı. Dikencik aşağıda elmaları toplayacaktı. Bal da sepeti taşıyacaktı. Üç arkadaş el ele verdi ve hep bir ağızdan bağırdı: \"Bir, iki, hep birlikte!\"",
+      "aciklama": "Dikencik planı gösterir: Fındık'ı gösterir, Fındık ağaca tırmanmayı düşünüp başını sallar; kendisi elmaları toplayacaktır; Bal'ı gösterir, Bal sepeti düşünüp başını sallar. Üçü birlikte kollarını kaldırır.",
+      "sure": 13,
+      "muzik": "heyecanli",
       "arkaplan": "bahce",
       "zaman": "gunduz",
-      "hava": "",
+      "hava": "yaprak",
+      "yz_arkaplan": "a sunny autumn orchard meadow with soft green grass, a small wooden fence, a few distant apple trees and gentle rolling hills, open grassy space in the middle foreground",
       "nesneler": [
         {
           "tur": "elma_agaci",
           "x": 0.55,
           "derinlik": 0.35,
-          "olcek": 1.2
+          "olcek": 1.6
         },
         {
           "tur": "sepet",
-          "x": 0.85,
+          "x": 0.92,
           "derinlik": 0.12
-        },
-        {
-          "tur": "cit",
-          "x": 0.88,
-          "derinlik": 0.45
         }
       ],
       "oyuncular": [
         {
           "karakter": "findik",
-          "x": 0.5,
+          "x": 0.52,
           "derinlik": 0.1,
           "yon": "sol",
-          "ifade": "mutlu",
+          "ifade": "saskin",
           "hareketler": [
             {
-              "tip": "konus",
-              "bas": 0.7,
-              "bit": 0.98
+              "tip": "balon",
+              "icerik": "elma_agaci",
+              "bas": 0.06,
+              "bit": 0.3
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.18
+            },
+            {
+              "tip": "evet",
+              "bas": 0.2,
+              "bit": 0.32
             },
             {
               "tip": "kollar_yukari",
-              "bas": 0.7,
-              "bit": 0.98
+              "bas": 0.86,
+              "bit": 1.0
             }
           ]
         },
@@ -500,44 +710,81 @@
           "ifade": "mutlu",
           "hareketler": [
             {
-              "tip": "konus",
-              "bas": 0.7,
-              "bit": 0.98
+              "tip": "isaret_et",
+              "bas": 0.0,
+              "bit": 0.22
+            },
+            {
+              "tip": "balon",
+              "icerik": "elma",
+              "bas": 0.36,
+              "bit": 0.58
+            },
+            {
+              "tip": "evet",
+              "bas": 0.42,
+              "bit": 0.56
+            },
+            {
+              "tip": "isaret_et",
+              "bas": 0.6,
+              "bit": 0.8
             },
             {
               "tip": "zipla",
-              "bas": 0.72,
-              "bit": 0.95,
-              "kez": 2
+              "kez": 2,
+              "yukseklik": 60,
+              "bas": 0.86,
+              "bit": 1.0
             }
           ]
         },
         {
           "karakter": "bal",
-          "x": 0.7,
+          "x": 0.75,
           "derinlik": 0.15,
           "yon": "sol",
-          "ifade": "mutlu",
+          "ifade": "saskin",
           "hareketler": [
             {
-              "tip": "konus",
-              "bas": 0.7,
-              "bit": 0.98
+              "tip": "balon",
+              "icerik": "sepet",
+              "bas": 0.64,
+              "bit": 0.84
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.7
+            },
+            {
+              "tip": "evet",
+              "bas": 0.72,
+              "bit": 0.84
             },
             {
               "tip": "kollar_yukari",
-              "bas": 0.7,
-              "bit": 0.98
+              "bas": 0.86,
+              "bit": 1.0
             }
           ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "zil",
+          "an": 0.86
         }
       ]
     },
     {
-      "anlatim": "Fındık dala çıktı ve elmaları tek tek bıraktı. Pat! Pat! Elmalar yumuşak çimenlere düştü. Dikencik onları sepete doğru yuvarladı. Yuvarla, yuvarla, hop!",
+      "aciklama": "İş başlar: Fındık dala çıkar, elmalar pat pat çimene düşer; Dikencik koşup bir elmayı Bal'ın yanındaki sepete taşır, Bal sevinçle dans eder.",
+      "sure": 12,
+      "muzik": "heyecanli",
       "arkaplan": "bahce",
       "zaman": "gunduz",
-      "hava": "",
+      "hava": "yaprak",
+      "yz_arkaplan": "a sunny autumn orchard meadow with soft green grass, a small wooden fence, a few distant apple trees and gentle rolling hills, open grassy space in the middle foreground",
       "kamera": {
         "zoom_bas": 1.0,
         "zoom_bit": 1.1,
@@ -549,104 +796,141 @@
           "tur": "elma_agaci",
           "x": 0.55,
           "derinlik": 0.35,
-          "olcek": 1.2
+          "olcek": 1.6
         },
         {
           "tur": "elma",
-          "x": 0.42,
-          "derinlik": 0.08
+          "x": 0.44,
+          "derinlik": 0.08,
+          "gorun": 0.3
         },
         {
           "tur": "elma",
-          "x": 0.6,
-          "derinlik": 0.1
+          "x": 0.58,
+          "derinlik": 0.1,
+          "gorun": 0.4
+        },
+        {
+          "tur": "elma",
+          "x": 0.5,
+          "derinlik": 0.06,
+          "gorun": 0.5
         },
         {
           "tur": "sepet",
-          "x": 0.82,
+          "x": 0.76,
           "derinlik": 0.12
-        },
-        {
-          "tur": "cit",
-          "x": 0.88,
-          "derinlik": 0.45
         }
       ],
       "oyuncular": [
         {
           "karakter": "findik",
-          "x": 0.48,
+          "x": 0.52,
           "derinlik": 0.1,
           "ifade": "mutlu",
           "hareketler": [
             {
               "tip": "yuru",
               "x": 0.53,
-              "y": 0.38,
+              "y": 0.46,
               "bas": 0.0,
-              "bit": 0.3
+              "bit": 0.25
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.3,
+              "bit": 0.55
             },
             {
               "tip": "el_salla",
-              "bas": 0.35,
-              "bit": 0.6
+              "bas": 0.7,
+              "bit": 0.9
             }
           ]
         },
         {
           "karakter": "dikencik",
-          "x": 0.25,
+          "x": 0.3,
           "derinlik": 0.05,
           "yon": "sag",
           "ifade": "mutlu",
           "hareketler": [
             {
-              "tip": "yuru",
-              "x": 0.68,
+              "tip": "kos",
+              "x": 0.42,
               "bas": 0.55,
-              "bit": 0.9
+              "bit": 0.65
             },
             {
-              "tip": "zipla",
-              "bas": 0.9,
-              "bit": 1.0,
-              "kez": 1
+              "tip": "tasi",
+              "nesne": "elma",
+              "olcek": 0.6,
+              "bas": 0.67,
+              "bit": 1.0
+            },
+            {
+              "tip": "yuru",
+              "x": 0.66,
+              "bas": 0.7,
+              "bit": 0.95
             }
           ]
         },
         {
           "karakter": "bal",
-          "x": 0.89,
+          "x": 0.9,
           "derinlik": 0.15,
           "yon": "sol",
           "ifade": "mutlu",
           "hareketler": [
             {
               "tip": "dans",
-              "bas": 0.4,
-              "bit": 0.7
+              "bas": 0.32,
+              "bit": 0.6
+            },
+            {
+              "tip": "evet",
+              "bas": 0.85,
+              "bit": 0.98
             }
           ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "pop",
+          "an": 0.3
+        },
+        {
+          "tip": "pop",
+          "an": 0.4
+        },
+        {
+          "tip": "pop",
+          "an": 0.5
         }
       ]
     },
     {
-      "anlatim": "Bir elma Dikencik'in dikenlerine takıldı. Sonra bir tane daha! Dikencik sırtında iki elmayla döndü durdu. \"Bakın, ben yürüyen bir elma ağacıyım!\" dedi. Herkes kahkahalarla güldü.",
+      "aciklama": "Komik an: düşen iki elma Dikencik'in dikenlerine takılır; Dikencik şaşırır, sonra kendini elma ağacı gibi düşünüp kollarını açar; Fındık ve Bal kahkahayla güler.",
+      "sure": 11,
+      "muzik": "komik",
       "arkaplan": "bahce",
       "zaman": "gunduz",
-      "hava": "",
+      "hava": "yaprak",
+      "yz_arkaplan": "a sunny autumn orchard meadow with soft green grass, a small wooden fence, a few distant apple trees and gentle rolling hills, open grassy space in the middle foreground",
       "kamera": {
         "zoom_bas": 1.05,
         "zoom_bit": 1.2,
         "odak_x": 0.45,
-        "odak_y": 0.7
+        "odak_y": 0.68
       },
       "nesneler": [
         {
           "tur": "elma_agaci",
           "x": 0.55,
           "derinlik": 0.35,
-          "olcek": 1.2
+          "olcek": 1.6
         },
         {
           "tur": "elma",
@@ -668,20 +952,15 @@
         },
         {
           "tur": "sepet",
-          "x": 0.85,
+          "x": 0.9,
           "derinlik": 0.12
-        },
-        {
-          "tur": "cit",
-          "x": 0.88,
-          "derinlik": 0.45
         }
       ],
       "oyuncular": [
         {
           "karakter": "findik",
           "x": 0.53,
-          "yukseklik": 0.38,
+          "yukseklik": 0.46,
           "derinlik": 0.1,
           "yon": "sol",
           "ifade": "saskin",
@@ -689,12 +968,12 @@
             {
               "tip": "ifade",
               "ifade": "mutlu",
-              "bas": 0.8
+              "bas": 0.6
             },
             {
-              "tip": "kollar_yukari",
-              "bas": 0.82,
-              "bit": 1.0
+              "tip": "gul",
+              "bas": 0.62,
+              "bit": 0.95
             }
           ]
         },
@@ -703,32 +982,34 @@
           "x": 0.4,
           "derinlik": 0.05,
           "yon": "sag",
-          "ifade": "saskin",
+          "ifade": "mutlu",
           "hareketler": [
             {
-              "tip": "don",
-              "yon": "sol",
-              "bas": 0.3
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.08
             },
             {
-              "tip": "don",
-              "yon": "sag",
-              "bas": 0.4
+              "tip": "balon",
+              "icerik": "unlem",
+              "bas": 0.27,
+              "bit": 0.45
             },
             {
               "tip": "ifade",
               "ifade": "mutlu",
-              "bas": 0.45
+              "bas": 0.48
             },
             {
-              "tip": "konus",
+              "tip": "balon",
+              "icerik": "elma_agaci",
               "bas": 0.5,
               "bit": 0.8
             },
             {
               "tip": "kollar_yukari",
-              "bas": 0.8,
-              "bit": 1.0
+              "bas": 0.52,
+              "bit": 0.98
             }
           ]
         },
@@ -737,29 +1018,46 @@
           "x": 0.72,
           "derinlik": 0.15,
           "yon": "sol",
-          "ifade": "mutlu",
+          "ifade": "saskin",
           "hareketler": [
             {
-              "tip": "zipla",
-              "bas": 0.82,
-              "bit": 1.0,
-              "kez": 2
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.6
+            },
+            {
+              "tip": "gul",
+              "bas": 0.62,
+              "bit": 0.95
             }
           ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "boing",
+          "an": 0.08
+        },
+        {
+          "tip": "boing",
+          "an": 0.25
         }
       ]
     },
     {
-      "anlatim": "Kısa sürede sepet elmayla doldu. Sepet çok ağırdı ama güçlü Bal için hiç de zor değildi. Bal sepeti kucakladı. \"Hop hop hop, eve gidiyoruz!\" dedi.",
+      "aciklama": "Akşam olur, sepet ağzına kadar elmayla dolmuştur; üç arkadaş sevinçle zıplar, kollarını kaldırır, Bal 'hop hop hop' üç kez zıplar.",
+      "sure": 10,
+      "muzik": "kutlama",
       "arkaplan": "bahce",
       "zaman": "aksam",
       "hava": "yaprak",
+      "yz_arkaplan": "a sunny autumn orchard meadow with soft green grass, a small wooden fence, a few distant apple trees and gentle rolling hills, open grassy space in the middle foreground",
       "nesneler": [
         {
           "tur": "elma_agaci",
           "x": 0.5,
           "derinlik": 0.45,
-          "olcek": 1.1
+          "olcek": 1.35
         },
         {
           "tur": "sepet",
@@ -819,9 +1117,14 @@
           "hareketler": [
             {
               "tip": "zipla",
-              "bas": 0.75,
-              "bit": 0.98,
-              "kez": 3
+              "kez": 3,
+              "bas": 0.15,
+              "bit": 0.45
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.5,
+              "bit": 0.72
             }
           ]
         },
@@ -834,44 +1137,143 @@
           "hareketler": [
             {
               "tip": "zipla",
-              "bas": 0.78,
-              "bit": 0.98,
-              "kez": 2
+              "kez": 2,
+              "yukseklik": 60,
+              "bas": 0.2,
+              "bit": 0.45
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.5,
+              "bit": 0.72
             }
           ]
         },
         {
           "karakter": "bal",
-          "x": 0.8,
+          "x": 0.82,
           "derinlik": 0.15,
           "yon": "sol",
           "ifade": "mutlu",
           "hareketler": [
             {
-              "tip": "yuru",
-              "x": 0.66,
-              "bas": 0.3,
-              "bit": 0.45
-            },
-            {
               "tip": "kollar_yukari",
-              "bas": 0.47,
-              "bit": 0.65
+              "bas": 0.5,
+              "bit": 0.72
             },
             {
-              "tip": "konus",
-              "bas": 0.68,
+              "tip": "zipla",
+              "kez": 3,
+              "bas": 0.74,
               "bit": 0.98
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "alkis",
+          "an": 0.5
+        }
+      ]
+    },
+    {
+      "aciklama": "Fındık eve gitmeyi düşünür, Bal başını sallar; Bal ağır sepeti kolayca taşır ve üç arkadaş neşeyle sağa doğru eve yürür.",
+      "sure": 10,
+      "muzik": "neseli",
+      "arkaplan": "bahce",
+      "zaman": "aksam",
+      "hava": "yaprak",
+      "yz_arkaplan": "a sunny autumn orchard meadow with soft green grass, a small wooden fence, a few distant apple trees and gentle rolling hills, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.08,
+        "zoom_bit": 1.0,
+        "odak_x": 0.55,
+        "odak_y": 0.6
+      },
+      "nesneler": [
+        {
+          "tur": "elma_agaci",
+          "x": 0.3,
+          "derinlik": 0.45,
+          "olcek": 1.35
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "findik",
+          "x": 0.35,
+          "derinlik": 0.1,
+          "yon": "sag",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "balon",
+              "icerik": "ev",
+              "bas": 0.0,
+              "bit": 0.25
+            },
+            {
+              "tip": "yuru",
+              "x": 1.1,
+              "bas": 0.35,
+              "bit": 0.98
+            }
+          ]
+        },
+        {
+          "karakter": "dikencik",
+          "x": 0.15,
+          "derinlik": 0.05,
+          "yon": "sag",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.95,
+              "bas": 0.38,
+              "bit": 0.98
+            }
+          ]
+        },
+        {
+          "karakter": "bal",
+          "x": 0.58,
+          "derinlik": 0.15,
+          "yon": "sag",
+          "ifade": "mutlu",
+          "hareketler": [
+            {
+              "tip": "tasi",
+              "nesne": "sepet",
+              "olcek": 0.9,
+              "bas": 0.0,
+              "bit": 1.0,
+              "dolu": true
+            },
+            {
+              "tip": "evet",
+              "bas": 0.1,
+              "bit": 0.25
+            },
+            {
+              "tip": "yuru",
+              "x": 1.25,
+              "bas": 0.3,
+              "bit": 0.95
             }
           ]
         }
       ]
     },
     {
-      "anlatim": "Akşam olunca üç arkadaş Bal'ın sıcacık evinde masanın etrafına toplandı. Elmaları güzelce paylaştılar. Her birine kocaman, kıpkırmızı bir elma düştü.",
+      "aciklama": "Bal'ın sıcak evi. Fındık ve Dikencik içeri girer; Bal masaya elmaları tek tek koyar, herkese birer elma düşer.",
+      "sure": 10,
+      "muzik": "sakin",
       "arkaplan": "ev_ici",
       "zaman": "aksam",
       "hava": "",
+      "yz_arkaplan": "a cozy wooden cottage interior with a round window, wooden floor, shelves with clay jars and a warm glowing fireplace, open floor space in the foreground",
       "nesneler": [
         {
           "tur": "masa",
@@ -880,21 +1282,31 @@
         },
         {
           "tur": "elma",
-          "x": 0.45,
+          "x": 0.43,
           "derinlik": 0.2,
           "y": 0.12,
-          "katman": "on"
+          "katman": "on",
+          "gorun": 0.5
         },
         {
           "tur": "elma",
-          "x": 0.55,
+          "x": 0.5,
           "derinlik": 0.2,
           "y": 0.12,
-          "katman": "on"
+          "katman": "on",
+          "gorun": 0.6
+        },
+        {
+          "tur": "elma",
+          "x": 0.57,
+          "derinlik": 0.2,
+          "y": 0.12,
+          "katman": "on",
+          "gorun": 0.7
         },
         {
           "tur": "sepet",
-          "x": 0.85,
+          "x": 0.88,
           "derinlik": 0.15
         },
         {
@@ -912,9 +1324,14 @@
           "hareketler": [
             {
               "tip": "yuru",
-              "x": 0.28,
+              "x": 0.25,
               "bas": 0.0,
               "bit": 0.4
+            },
+            {
+              "tip": "evet",
+              "bas": 0.8,
+              "bit": 0.95
             }
           ]
         },
@@ -927,9 +1344,14 @@
           "hareketler": [
             {
               "tip": "yuru",
-              "x": 0.68,
+              "x": 0.72,
               "bas": 0.05,
               "bit": 0.45
+            },
+            {
+              "tip": "evet",
+              "bas": 0.8,
+              "bit": 0.95
             }
           ]
         },
@@ -940,53 +1362,56 @@
           "ifade": "mutlu",
           "hareketler": [
             {
-              "tip": "el_salla",
-              "bas": 0.5,
-              "bit": 0.8
+              "tip": "kollar_yukari",
+              "bas": 0.48,
+              "bit": 0.75
             }
           ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "pop",
+          "an": 0.5
+        },
+        {
+          "tip": "pop",
+          "an": 0.6
+        },
+        {
+          "tip": "pop",
+          "an": 0.7
         }
       ]
     },
     {
-      "anlatim": "Fındık, \"Tek başıma bir elma bile taşıyamadım,\" dedi. Bal, \"Ben de dallara yetişemedim,\" dedi. Dikencik gülümsedi. \"Ama birlikte koca bir sepet elma topladık!\"",
+      "aciklama": "Elmalar yenmiştir; üç arkadaş sırayla kalp balonlarıyla birbirlerine teşekkür eder, sonra yan yana gelip kocaman sarılır.",
+      "sure": 10,
+      "muzik": "sakin",
       "arkaplan": "ev_ici",
       "zaman": "aksam",
       "hava": "",
+      "yz_arkaplan": "a cozy wooden cottage interior with a round window, wooden floor, shelves with clay jars and a warm glowing fireplace, open floor space in the foreground",
       "kamera": {
         "zoom_bas": 1.0,
-        "zoom_bit": 1.1,
+        "zoom_bit": 1.12,
         "odak_x": 0.5,
-        "odak_y": 0.6
+        "odak_y": 0.62
       },
       "nesneler": [
         {
           "tur": "masa",
-          "x": 0.5,
-          "derinlik": 0.2
-        },
-        {
-          "tur": "elma",
-          "x": 0.45,
-          "derinlik": 0.2,
-          "y": 0.12,
-          "katman": "on"
-        },
-        {
-          "tur": "elma",
-          "x": 0.55,
-          "derinlik": 0.2,
-          "y": 0.12,
-          "katman": "on"
+          "x": 0.2,
+          "derinlik": 0.25
         },
         {
           "tur": "sepet",
-          "x": 0.85,
+          "x": 0.88,
           "derinlik": 0.15
         },
         {
           "tur": "fener",
-          "x": 0.12,
+          "x": 0.05,
           "derinlik": 0.3
         }
       ],
@@ -999,53 +1424,87 @@
           "ifade": "mutlu",
           "hareketler": [
             {
-              "tip": "konus",
-              "bas": 0.0,
-              "bit": 0.33
+              "tip": "balon",
+              "icerik": "kalp",
+              "bas": 0.05,
+              "bit": 0.3
+            },
+            {
+              "tip": "yuru",
+              "x": 0.36,
+              "bas": 0.55,
+              "bit": 0.68
+            },
+            {
+              "tip": "saril",
+              "bas": 0.7,
+              "bit": 0.98
             }
           ]
         },
         {
           "karakter": "dikencik",
-          "x": 0.68,
+          "x": 0.5,
           "derinlik": 0.05,
-          "yon": "sol",
           "ifade": "mutlu",
           "hareketler": [
             {
-              "tip": "konus",
-              "bas": 0.68,
-              "bit": 0.98
+              "tip": "balon",
+              "icerik": "kalp",
+              "bas": 0.18,
+              "bit": 0.42
             },
             {
-              "tip": "kollar_yukari",
-              "bas": 0.8,
+              "tip": "saril",
+              "bas": 0.7,
               "bit": 0.98
             }
           ]
         },
         {
           "karakter": "bal",
-          "x": 0.5,
-          "derinlik": 0.35,
+          "x": 0.74,
+          "derinlik": 0.15,
+          "yon": "sol",
           "ifade": "mutlu",
           "hareketler": [
             {
-              "tip": "konus",
-              "bas": 0.35,
-              "bit": 0.6
+              "tip": "balon",
+              "icerik": "kalp",
+              "bas": 0.3,
+              "bit": 0.54
+            },
+            {
+              "tip": "yuru",
+              "x": 0.66,
+              "bas": 0.55,
+              "bit": 0.68
+            },
+            {
+              "tip": "saril",
+              "bas": 0.7,
+              "bit": 0.98
             }
           ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "parilti",
+          "an": 0.7
         }
       ]
     },
     {
-      "anlatim": "Üç arkadaş elmalarını kıtır kıtır yedi. Sonra sevinçle dans ettiler. O günden sonra ne zaman bir işleri zorlaşsa, hep aynı şeyi söylediler: \"Bir, iki, hep birlikte!\"",
+      "aciklama": "Gün biter; üç arkadaş esner ve tatlı tatlı uyur. Dikencik rüyasında elma ağacını, Bal ise kalbi görür.",
+      "sure": 10,
+      "muzik": "sakin",
       "arkaplan": "ev_ici",
-      "zaman": "gece",
+      "zaman": "aksam",
       "hava": "",
+      "yz_arkaplan": "a cozy wooden cottage interior with a round window, wooden floor, shelves with clay jars and a warm glowing fireplace, open floor space in the foreground",
       "kamera": {
-        "zoom_bas": 1.1,
+        "zoom_bas": 1.12,
         "zoom_bit": 1.0,
         "odak_x": 0.5,
         "odak_y": 0.6
@@ -1053,42 +1512,43 @@
       "nesneler": [
         {
           "tur": "masa",
-          "x": 0.5,
-          "derinlik": 0.35
+          "x": 0.2,
+          "derinlik": 0.25
         },
         {
           "tur": "sepet",
-          "x": 0.85,
+          "x": 0.88,
           "derinlik": 0.15
         },
         {
           "tur": "fener",
-          "x": 0.12,
+          "x": 0.05,
           "derinlik": 0.3
         }
       ],
       "oyuncular": [
         {
           "karakter": "findik",
-          "x": 0.28,
+          "x": 0.33,
           "derinlik": 0.1,
           "yon": "sag",
           "ifade": "mutlu",
           "hareketler": [
             {
-              "tip": "dans",
-              "bas": 0.2,
-              "bit": 0.6
+              "tip": "balon",
+              "icerik": "uyku",
+              "bas": 0.08,
+              "bit": 0.4
             },
             {
-              "tip": "konus",
-              "bas": 0.75,
-              "bit": 0.98
+              "tip": "ifade",
+              "ifade": "uyuyor",
+              "bas": 0.42
             },
             {
-              "tip": "kollar_yukari",
-              "bas": 0.8,
-              "bit": 1.0
+              "tip": "uzan",
+              "bas": 0.38,
+              "bit": 0.5
             }
           ]
         },
@@ -1099,44 +1559,51 @@
           "ifade": "mutlu",
           "hareketler": [
             {
-              "tip": "dans",
-              "bas": 0.2,
-              "bit": 0.6
+              "tip": "ifade",
+              "ifade": "uyuyor",
+              "bas": 0.45
             },
             {
-              "tip": "konus",
-              "bas": 0.75,
-              "bit": 0.98
+              "tip": "balon",
+              "icerik": "elma_agaci",
+              "bas": 0.55,
+              "bit": 0.95
             },
             {
-              "tip": "zipla",
-              "bas": 0.8,
-              "bit": 1.0,
-              "kez": 2
+              "tip": "uzan",
+              "bas": 0.41,
+              "bit": 0.53
             }
           ]
         },
         {
           "karakter": "bal",
-          "x": 0.72,
+          "x": 0.69,
           "derinlik": 0.15,
           "yon": "sol",
           "ifade": "mutlu",
           "hareketler": [
             {
-              "tip": "dans",
-              "bas": 0.2,
-              "bit": 0.6
+              "tip": "balon",
+              "icerik": "uyku",
+              "bas": 0.15,
+              "bit": 0.42
             },
             {
-              "tip": "konus",
-              "bas": 0.75,
-              "bit": 0.98
+              "tip": "ifade",
+              "ifade": "uyuyor",
+              "bas": 0.45
             },
             {
-              "tip": "kollar_yukari",
-              "bas": 0.8,
-              "bit": 1.0
+              "tip": "balon",
+              "icerik": "kalp",
+              "bas": 0.6,
+              "bit": 0.95
+            },
+            {
+              "tip": "uzan",
+              "bas": 0.41,
+              "bit": 0.53
             }
           ]
         }

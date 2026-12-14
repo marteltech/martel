@@ -79,7 +79,7 @@ Her bölüm `bolumler/NNN-kisa-ad/senaryo.json` dosyasıyla tanımlanır. `node 
 - `derinlik`: 0 = ön (büyük), 1 = en arka. Karakterler 0-0.3, ağaçlar 0.3-0.7.
 - Aynı derinlikteki karakterler arasında en az **0.15** x farkı (fil/ayı için 0.2).
 - `yukseklik` (oyuncu): yerden yükseklik 0-0.6 (dal, uçuş).
-- Nesnelerde `y` (yükseltme), `olcek`, `katman: "on"` (karakterin önünde), `bulanik: true` (ön planda odak dışı), `gorun` (0-1, belirme anı).
+- Nesnelerde `y` (yükseltme), `olcek`, `dolu` (sepet için), `katman: "on"` (karakterin önünde), `bulanik: true` (ön planda odak dışı), `gorun` (0-1, belirme anı).
 
 ### Nesneler
 
@@ -92,7 +92,7 @@ Her bölüm `bolumler/NNN-kisa-ad/senaryo.json` dosyasıyla tanımlanır. `node 
 | `karakter`, `x`, `derinlik`, `yukseklik`, `olcek`, `yon` (`sag`/`sol`) | konum |
 | `ifade` | `normal, mutlu, uzgun, saskin, korkmus, kizgin, uyuyor` |
 | `konusuyor` | `true`: ağız oynar ve karakter dil içermeyen sevimli bir **mırıltı** çıkarır |
-| `tasiyor` | `{ "nesne": "elma", "olcek": 0.7 }`: sahne boyunca elinde taşır |
+| `tasiyor` | `{ "nesne": "elma", "olcek": 0.7 }`: sahne boyunca elinde taşır (`sepet` için `"dolu": true` elmalı sepet) |
 | `ucuyor` | kuşlar için kanat çırpma |
 
 `hareketler` zaman çizelgesidir; `bas`/`bit` sahne süresinin oranıdır (0-1).
@@ -103,12 +103,13 @@ Her bölüm `bolumler/NNN-kisa-ad/senaryo.json` dosyasıyla tanımlanır. `node 
 | `uc` | `x`, `y` | uçarak gider |
 | `zipla` | `kez`, `yukseklik` | zıplar ("boing") |
 | `balon` | `icerik`, `tur` (`dusunce`/`konusma`) | başının üstünde resimli balon ("pop") |
-| `tasi` | `nesne`, `olcek` | bu aralıkta elinde nesne taşır |
+| `tasi` | `nesne`, `olcek`, `dolu` | bu aralıkta elinde nesne taşır (`dolu: true` → dolu sepet) |
 | `isaret_et` | | bakış yönünü kolla gösterir |
 | `saril` | | iki kolunu öne uzatır (sarılma; iki karakteri yan yana getirin) |
 | `evet` / `hayir` | | başını sallar ("mm-hm" / "ıh-ıh" mırıltısı) |
 | `gul` | | kahkaha (zıplayarak güler, "hihi") |
 | `agla` | | ağlar (gözyaşı, titreme, hıçkırık) |
+| `uzan` / `kalk` | | yere uzanır (uyku, dinlenme) / kalkar; `uzanmis: true` oyuncu alanı sahneye uzanmış başlatır |
 | `el_salla`, `dans`, `kollar_yukari`, `titre`, `gozyasi` | | beden dili |
 | `konus` | | bu aralıkta mırıltıyla "konuşur" |
 | `ifade` | `ifade` | `bas` anından itibaren ifade değişir (`saskin` → "oo!") |

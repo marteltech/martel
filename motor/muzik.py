@@ -380,7 +380,7 @@ def main():
     segler = []
     def klip_ekle(ad):
         k = klipler.get(ad)
-        if k and (bolum / k['dosya']).exists():
+        if k and k.get('dosya') and (bolum / k['dosya']).exists():
             segler.append({'tip': 'klip', 'ad': ad, 'dosya': k['dosya'], 'sure': float(k.get('sure', 8)), 'kirp': float(k.get('kirp', 0)), 'muzik': k.get('muzik', 'sakin')})
     klip_ekle('acilis')
     ilk_stil = sahneler[0].get('muzik', 'neseli') if sahneler else 'neseli'
