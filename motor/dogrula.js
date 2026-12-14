@@ -15,8 +15,18 @@ catch (e) { console.error('senaryo.json okunamadı: ' + e.message); process.exit
 const bilinmeyen = (deger, liste, yer) => { if (deger != null && deger !== '' && !liste.includes(deger)) hatalar.push(`${yer}: "${deger}" bilinmiyor. Seçenekler: ${liste.filter(Boolean).join(', ')}`); };
 const aralik = (v, a, b, yer) => { if (v != null && (typeof v !== 'number' || v < a || v > b)) hatalar.push(`${yer}: ${v} değeri ${a}..${b} aralığında olmalı`); };
 
+const MUZIKLER = ['neseli', 'sakin', 'gizemli', 'uzgun', 'heyecanli', 'kutlama', 'komik'];
+const ORTAMLAR = ['kuslar', 'circir', 'yagmur', 'ruzgar', 'dalga', 'yok'];
+const EFEKTLER = ['pop', 'boing', 'parilti', 'vuus', 'zil', 'vurgu', 'davul', 'alkis'];
+const BPM = { neseli: 104, sakin: 72, gizemli: 80, uzgun: 64, heyecanli: 132, kutlama: 116, komik: 112 };
 for (const alan of ['baslik', 'ders', 'karakterler', 'sahneler']) if (!s[alan]) hatalar.push(`"${alan}" alanı eksik`);
-if (s.baslik && s.baslik.length > 40) uyarilar.push(`Başlık uzun (${s.baslik.length} karakter); ekranda 2 satıra bölünür. 30 karakter altı önerilir.`);
+bilinmeyen(s.son_muzik, MUZIKLER, 'son_muzik');
+for (const [ad, k] of Object.entries(s.klipler || {})) {
+  if (!['acilis', 'kapanis'].includes(ad)) hatalar.push(`klipler.${ad}: yalnızca "acilis" ve "kapanis" desteklenir`);
+  if (!k.istek) hatalar.push(`klipler.${ad}: "istek" (İngilizce kamera/atmosfer tarifi) gerekli`);
+  if (k.kaynak_sahne != null && !(s.sahneler || [])[k.kaynak_sahne]) hatalar.push(`klipler.${ad}.kaynak_sahne: ${k.kaynak_sahne} numaralı sahne yok`);
+  else if (k.kaynak_sahne != null && !(s.sahneler[k.kaynak_sahne].yz_arkaplan)) uyarilar.push(`klipler.${ad}: kaynak sahnenin "yz_arkaplan" alanı yok; klip görselden değil yalnızca metinden üretilir (stil tutarlılığı düşer)`);
+}
 
 const karakterler = s.karakterler || {};
 for (const [id, k] of Object.entries(karakterler)) {
@@ -28,15 +38,23 @@ for (const [id, k] of Object.entries(karakterler)) {
 
 const sahneler = s.sahneler || [];
 if (sahneler.length < 6 || sahneler.length > 16) uyarilar.push(`Sahne sayısı ${sahneler.length}; 8-14 arası önerilir.`);
-let kelime = 0;
+let toplamSure = 0;
 const kullanilan = new Set();
 sahneler.forEach((sh, i) => {
   const yer = `sahneler[${i}] (sahne ${i + 1})`;
-  if (!sh.anlatim || !sh.anlatim.trim()) hatalar.push(`${yer}: "anlatim" boş`);
-  const k = (sh.anlatim || '').split(/\s+/).filter(Boolean).length;
-  kelime += k;
-  if (k > 75) uyarilar.push(`${yer}: anlatım ${k} kelime; sahne çok uzun kalır, ikiye bölün (en fazla ~60 kelime).`);
-  if (/\d/.test(sh.anlatim || '')) uyarilar.push(`${yer}: anlatımda rakam var; seslendirme için sayıları yazıyla yazın.`);
+  if (sh.anlatim) hatalar.push(`${yer}: "anlatim" alanı kaldırıldı (konuşma yok). Olayı "aciklama" alanına yaz, ekranda hareketlerle anlat.`);
+  if (!sh.aciklama) uyarilar.push(`${yer}: "aciklama" yok (sahnede ne olduğunu animatör ve kontrol için tek cümleyle yaz)`);
+  if (sh.sure == null) hatalar.push(`${yer}: "sure" (saniye) gerekli`);
+  aralik(sh.sure, 3, 24, `${yer}.sure`);
+  bilinmeyen(sh.muzik, MUZIKLER, `${yer}.muzik`);
+  if (!sh.muzik) uyarilar.push(`${yer}: "muzik" yok (varsayılan neseli)`);
+  bilinmeyen(sh.ortam, ORTAMLAR, `${yer}.ortam`);
+  (sh.efektler || []).forEach((e, j) => { bilinmeyen(e.tip, EFEKTLER, `${yer}.efektler[${j}].tip`); aralik(e.an, 0, 1, `${yer}.efektler[${j}].an`); });
+  if (sh.yz_arkaplan && /[ğüşıöçĞÜŞİÖÇ]/.test(sh.yz_arkaplan)) uyarilar.push(`${yer}: yz_arkaplan İngilizce yazılmalı`);
+  const olcu = 240 / (BPM[sh.muzik] || 104);
+  toplamSure += Math.max(1, Math.round((sh.sure || 8) / olcu)) * olcu;
+  const hareketSayisi = (sh.oyuncular || []).reduce((n, o) => n + (o.hareketler || []).length + (o.konusuyor ? 1 : 0), 0);
+  if ((sh.oyuncular || []).length && hareketSayisi === 0) uyarilar.push(`${yer}: hiçbir hareket yok; konuşma olmadığı için sahne ancak hareketle anlaşılır`);
   bilinmeyen(sh.arkaplan, KATALOG.arkaplanlar, `${yer}.arkaplan`);
   bilinmeyen(sh.zaman, KATALOG.zamanlar, `${yer}.zaman`);
   bilinmeyen(sh.hava, KATALOG.havalar, `${yer}.hava`);
@@ -68,6 +86,8 @@ sahneler.forEach((sh, i) => {
       if (['yuru', 'kos', 'uc'].includes(h.tip) && h.x == null) hatalar.push(`${hy}: "${h.tip}" için hedef "x" gerekli`);
       if (h.tip === 'ifade') bilinmeyen(h.ifade, KATALOG.ifadeler, `${hy}.ifade`);
       if (h.tip === 'don' && !['sag', 'sol'].includes(h.yon)) hatalar.push(`${hy}: "don" için yon "sag"/"sol" gerekli`);
+      if (h.tip === 'balon') { bilinmeyen(h.icerik, KATALOG.balon_icerikleri, `${hy}.icerik`); if (h.tur && !['dusunce', 'konusma'].includes(h.tur)) hatalar.push(`${hy}.tur: "dusunce" ya da "konusma"`); }
+      if (h.tip === 'tasi') bilinmeyen(h.nesne, KATALOG.nesneler, `${hy}.nesne`);
     });
     const sonX = (o.hareketler || []).filter((h) => h.x != null).reduce((x, h) => h.x, o.x != null ? o.x : 0.5);
     xler.push({ id: o.karakter, x: o.x != null ? o.x : 0.5, sonX, d: o.derinlik || 0 });
@@ -76,17 +96,18 @@ sahneler.forEach((sh, i) => {
     if (Math.abs(xler[a].d - xler[b].d) < 0.2 && Math.abs(xler[a].x - xler[b].x) < 0.08) uyarilar.push(`${yer}: "${xler[a].id}" ile "${xler[b].id}" başlangıçta üst üste (x farkı < 0.08)`);
     if (Math.abs(xler[a].d - xler[b].d) < 0.2 && Math.abs(xler[a].sonX - xler[b].sonX) < 0.08) uyarilar.push(`${yer}: "${xler[a].id}" ile "${xler[b].id}" sahne sonunda üst üste`);
   }
-  const konusan = oyuncular.filter((o) => o.konusuyor || (o.hareketler || []).some((h) => h.tip === 'konus'));
-  if (/[“"«]|dedi|diye sordu|diye bağırdı/.test(sh.anlatim || '') && !konusan.length) uyarilar.push(`${yer}: anlatımda konuşma var ama hiçbir karakter "konusuyor" değil`);
 });
 for (const id of Object.keys(karakterler)) if (!kullanilan.has(id)) uyarilar.push(`karakterler.${id} hiçbir sahnede kullanılmıyor`);
 
-// süre tahmini: ~1.6 kelime/sn + sahne başına ~1.5 sn boşluk + başlık/son ~14 sn
-const tahmin = kelime / 1.6 + sahneler.length * 1.5 + 14;
-if (tahmin < 120) uyarilar.push(`Tahmini süre ${(tahmin / 60).toFixed(1)} dk; hedef 2-5 dk. Hikâyeyi uzatın (toplam ${kelime} kelime).`);
-if (tahmin > 300) hatalar.push(`Tahmini süre ${(tahmin / 60).toFixed(1)} dk; 5 dakikayı aşıyor. Kısaltın (toplam ${kelime} kelime).`);
+// süre: sahneler (ölçüye yuvarlanmış) + açılış ~5 sn + kapanış ~6 sn + klipler
+const klipSure = Object.keys(s.klipler || {}).length * 8;
+const tahmin = toplamSure + 11 + klipSure;
+if (tahmin < 120) uyarilar.push(`Toplam süre ${(tahmin / 60).toFixed(1)} dk; hedef 2-5 dk (3 dk civarı ideal). Sahne süresi ekleyin.`);
+if (tahmin > 300) hatalar.push(`Toplam süre ${(tahmin / 60).toFixed(1)} dk; 5 dakikayı aşıyor.`);
+const bayt = JSON.stringify(s);
+if (/"(baslik_anlatimi|son_anlatimi|anlatim_hizi|kapak_yazisi)"/.test(bayt)) uyarilar.push('Eski anlatım alanları (baslik_anlatimi, son_anlatimi, anlatim_hizi, kapak_yazisi) artık kullanılmıyor; silin.');
 
-console.log(`Sahne: ${sahneler.length} | Kelime: ${kelime} | Tahmini süre: ${(tahmin / 60).toFixed(1)} dk`);
+console.log(`Sahne: ${sahneler.length} | Tahmini süre: ${(tahmin / 60).toFixed(1)} dk${klipSure ? ` (${klipSure} sn yapay zekâ klibi dahil)` : ''}`);
 uyarilar.forEach((u) => console.log('UYARI: ' + u));
 hatalar.forEach((h) => console.log('HATA:  ' + h));
 console.log(hatalar.length ? `\n${hatalar.length} hata — senaryo düzeltilmeli.` : '\nSenaryo geçerli.');

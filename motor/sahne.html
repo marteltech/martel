@@ -3,15 +3,37 @@
 <style>
 @font-face { font-family: 'Baloo 2'; src: url('fontlar/Baloo2.ttf'); font-weight: 400 800; }
 html,body { margin:0; padding:0; background:#000; overflow:hidden; }
-#kok, #kok svg { display:block; width:1920px; height:1080px; }
+#sahne { position:relative; width:1920px; height:1080px; overflow:hidden; }
+#arka { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; transform-origin:0 0; display:none; }
+#kok, #kok svg { position:absolute; left:0; top:0; display:block; width:1920px; height:1080px; }
+#doku { position:absolute; inset:0; background:url('doku.png'); mix-blend-mode:overlay; opacity:0.10; pointer-events:none; }
 </style></head>
-<body><div id="kok"></div>
+<body><div id="sahne"><img id="arka"><div id="kok"></div><div id="doku"></div></div>
 <script src="cizim.js"></script>
 <script>
   let SENARYO = null;
+  const arka = document.getElementById('arka');
   window.yukle = (s) => { SENARYO = s; };
-  window.ciz = (seg, t) => { document.getElementById('kok').innerHTML = Cizim.kareCiz(SENARYO, seg, t); };
-  window.kapak = () => { document.getElementById('kok').innerHTML = Cizim.kapakCiz(SENARYO); };
-  window.svgAl = (seg, t) => Cizim.kareCiz(SENARYO, seg, t);
+  async function arkaplan(bilgi) {
+    if (!bilgi) { arka.style.display = 'none'; return; }
+    if (arka.dataset.src !== bilgi.src) {
+      arka.dataset.src = bilgi.src;
+      arka.src = bilgi.src;
+      await arka.decode();
+    }
+    arka.style.display = 'block';
+    const z = bilgi.zoom;
+    arka.style.transform = `translate(${bilgi.odakX}px, ${bilgi.odakY}px) scale(${z}) translate(${-bilgi.odakX}px, ${-bilgi.odakY}px)`;
+  }
+  window.ciz = async (seg, t) => {
+    await arkaplan(Cizim.arkaplanBilgisi(SENARYO, seg, t));
+    document.getElementById('kok').innerHTML = Cizim.kareCiz(SENARYO, seg, t);
+  };
+  window.kapak = async () => {
+    const s = SENARYO.sahneler || [];
+    const i = SENARYO.kapak_sahne != null ? SENARYO.kapak_sahne : Math.floor(s.length / 2);
+    await arkaplan(Cizim.arkaplanBilgisi(SENARYO, { tip: 'kapak', i }, 0));
+    document.getElementById('kok').innerHTML = Cizim.kapakCiz(SENARYO);
+  };
 </script>
 </body></html>

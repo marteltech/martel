@@ -27,7 +27,8 @@ Dönüşte klasörü başlığa göre yeniden adlandır ve senaryodaki `bolum_no
 
 ## 2. Animatör
 
-`animator` ajanını çağır: bölüm klasörü. Video, kapak ve altyazıyı üretmeli.
+`animator` ajanını çağır: bölüm klasörü. Yapay zekâ arka planlarını/kliplerini (anahtar varsa), müziği, videoyu ve kapağı üretmeli.
+Video render'ı 10-20 dakika sürebilir; ajanı arka planda çalıştırıp bitmesini bekle.
 
 ## 3. Yapım Sorumlusu
 
@@ -43,16 +44,18 @@ Dönüşte klasörü başlığa göre yeniden adlandır ve senaryodaki `bolum_no
 1. Video dosyaları git'e girmez (`.gitignore`). Depo GitHub'daysa bölümü bir **GitHub Release** olarak yayınla
    (bu, YouTube'a yayın değildir; dosyaları kanal sahibine ulaştırmanın yoludur):
    ```bash
-   gh release create "bolum-NNN" B/cikti/video.mp4 B/cikti/kapak.png B/cikti/altyazi.srt \
+   gh release create "bolum-NNN" B/cikti/video.mp4 B/cikti/kapak.png \
      --title "Bölüm NNN: <Başlık>" --notes-file B/youtube.md
    ```
    `gh` yetkisi yoksa bu adımı atla ve raporda belirt.
-2. Metin dosyalarını (`hikaye.md`, `senaryo.json`, `youtube.md`, `zamanlama.json`, `bolumler/ARSIV.md`, motor değişiklikleri) commit edip push et.
+2. Metin dosyalarını (`hikaye.md`, `senaryo.json`, `youtube.md`, `zamanlama.json`, `bolumler/ARSIV.md`, motor değişiklikleri)
+   ve yeni mekân görsellerini (`varliklar/arkaplanlar/`) commit edip push et.
    Mesaj: `Bölüm NNN: <Başlık>`.
 
 ## 5. Son rapor (Türkçe, kısa)
 
-- Bölüm no, başlık, süre, ders
+- Bölüm no, başlık (TR/EN), süre, ders
+- Yapay zekâ kullanımı (kaç yeni görsel, kaç klip) ya da kullanılamadıysa nedeni
 - YouTube başlığı ve indirme bağlantısı (release) ya da dosya yolları
 - Kanal sahibinin yapması gerekenler: videoyu izleyip kontrol etmek, `youtube.md`'deki ayarlarla yüklemek
 - Varsa çözülemeyen sorunlar
