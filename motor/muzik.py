@@ -446,7 +446,13 @@ def main():
         sg['bas'] = round(an, 4); sg['sure'] = round(sg['sure'], 4); an += sg['sure']
     toplam = an
 
-    # --- müzik
+    # --- müzik: gerçek çalgı örnekleri (orkestra.py, fluidsynth) varsa onlar; yoksa sentez
+    orkestra_ses = None
+    if senaryo.get('orkestra', bool(senaryo.get('seri'))):
+        sys.path.insert(0, str(KOK))
+        import orkestra
+        orkestra_ses = orkestra.uret(segler, besteci, STILLER, MAJOR, MINOR, toplam, tohum, SR)
+        print('Müzik: gerçek çalgı örnekleri (FluidR3 GM)' if orkestra_ses is not None else 'Müzik: fluidsynth/ses bankası yok, sentez kullanılıyor (kurulum.sh)')
     mz = Iz(toplam)
     for k, sg in enumerate(segler):
         sonraki = segler[k + 1]['muzik'] if k + 1 < len(segler) else None
@@ -459,6 +465,9 @@ def main():
     mz.ekle(toplam - 2.2, vurgu(besteci.kok), 0.35)
     muzik = mz.a[: int((toplam + 0.2) * SR)]
     muzik = yanki(muzik, 1.8, 0.28)
+    if orkestra_ses is not None:
+        muzik = np.zeros((int((toplam + 0.2) * SR), 2), np.float32)
+        n = min(len(muzik), len(orkestra_ses)); muzik[:n] = orkestra_ses[:n]
 
     # --- efektler, mırıltılar, ortam
     ef = Iz(toplam)

@@ -47,9 +47,15 @@
   }
   // ---------- degrade (hacim) toplayıcı ----------
   let DEFS = null;
+  let KLASIK = false; // senaryo "stil": "klasik" -> klasik çizgi film: mürekkep kontur + iki tonlu cel boyama
   function G(renk, tip = 'kure') {
     if (!DEFS || typeof renk !== 'string' || renk[0] !== '#') return renk;
-    const id = 'g' + tip + renk.slice(1);
+    const id = (KLASIK && tip !== 'iris' ? 'c' : 'g') + tip + renk.slice(1);
+    if (!DEFS.has(id) && KLASIK && tip !== 'iris') {
+      const ac = ton(renk, 0.13), go = ton(renk, -0.17);
+      const [x1, y1, x2, y2] = tip === 'dikey' ? [0, 0.3, 1, 0.5] : [0.2, 0, 0.75, 1];
+      DEFS.set(id, `<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${ac}"/><stop offset="0.24" stop-color="${ac}"/><stop offset="0.24" stop-color="${renk}"/><stop offset="0.64" stop-color="${renk}"/><stop offset="0.64" stop-color="${go}"/><stop offset="1" stop-color="${go}"/></linearGradient>`);
+    }
     if (!DEFS.has(id)) {
       if (tip === 'kure') DEFS.set(id, `<radialGradient id="${id}" cx="0.4" cy="0.32" r="0.75" fx="0.34" fy="0.24"><stop offset="0" stop-color="${ton(renk, 0.26)}"/><stop offset="0.45" stop-color="${renk}"/><stop offset="0.85" stop-color="${ton(renk, -0.2)}"/><stop offset="1" stop-color="${ton(renk, -0.32)}"/></radialGradient>`);
       else if (tip === 'dikey') DEFS.set(id, `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ton(renk, 0.14)}"/><stop offset="1" stop-color="${ton(renk, -0.22)}"/></linearGradient>`);
@@ -72,6 +78,14 @@
     <radialGradient id="logoG" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#fff59d"/><stop offset="0.6" stop-color="#ffd54f"/><stop offset="1" stop-color="#ff9f00"/></radialGradient>
     <filter id="uzakBlur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter>
     <filter id="onBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="murekkep" x="-15%" y="-15%" width="130%" height="130%">
+      <feComponentTransfer in="SourceAlpha" result="esik"><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 1"/></feComponentTransfer>
+      <feMorphology in="esik" operator="dilate" radius="4.5" result="kalin"/><feFlood flood-color="#2a1a14"/><feComposite in2="kalin" operator="in" result="cizgi"/>
+      <feMerge><feMergeNode in="cizgi"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="murekkepInce" x="-5%" y="-5%" width="110%" height="110%">
+      <feComponentTransfer in="SourceAlpha" result="esik"><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 1"/></feComponentTransfer>
+      <feMorphology in="esik" operator="dilate" radius="2.5" result="kalin"/><feFlood flood-color="#3b2a20" flood-opacity="0.85"/><feComposite in2="kalin" operator="in" result="cizgi"/>
+      <feMerge><feMergeNode in="cizgi"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <filter id="kurk" x="-15%" y="-15%" width="130%" height="130%">
       <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="n"/>
       <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
@@ -913,7 +927,7 @@
     let yukseklik = o.yukseklik || 0;
     let balon = null, tasi = o.tasiyor ? { nesne: o.tasiyor.nesne || o.tasiyor, olcek: o.tasiyor.olcek || 0.7, renk: o.tasiyor.renk, dolu: o.tasiyor.dolu } : null;
     let uzan = o.uzanmis ? 1 : 0;
-    let isaret = false, saril = false, evet = false, hayir = false, gul = false, agla = false;
+    let isaret = false, saril = false, evet = false, hayir = false, gul = false, agla = false, zipFaz = null;
     const hs = (o.hareketler || []).slice().sort((a, b) => (a.bas || 0) - (b.bas || 0));
     for (const h of hs) {
       const bas = h.bas != null ? h.bas : 0, bit = h.bit != null ? h.bit : 1;
@@ -932,7 +946,7 @@
           if (h.tip === 'uc' && aktif) ucuyor = true;
           break;
         }
-        case 'zipla': if (aktif) { const n = h.kez || 1; const q = (ilerleme * n) % 1; yZip = Math.sin(q * Math.PI) * (h.yukseklik || 110); } break;
+        case 'zipla': if (aktif) { const n = h.kez || 1; const q = (ilerleme * n) % 1; yZip = Math.sin(q * Math.PI) * (h.yukseklik || 110); zipFaz = q; } break;
         case 'el_salla': if (aktif) el = true; break;
         case 'dans': if (aktif) dans = true; break;
         case 'titre': if (aktif) titre = true; break;
@@ -963,7 +977,7 @@
       const v = Math.sin(t * 13 + faz) * 0.5 + Math.sin(t * 7.3 + faz * 2) * 0.5;
       konus_acik = clamp(v * 0.8 + 0.25, 0, 1);
     }
-    return { kar, tp, x, yon, ifade, konus_acik, yuruyor, adim: t * adimHiz + faz, yZip, el_salla: el, dans, titre, ucuyor, kollar_yukari: kollar, gozyasi, gorunurluk, yukseklik, faz, t, uzan, balon, tasi, isaret, saril, evet, hayir, gul, agla };
+    return { kar, tp, x, yon, ifade, konus_acik, yuruyor, adim: t * adimHiz + faz, yZip, el_salla: el, dans, titre, ucuyor, kollar_yukari: kollar, gozyasi, gorunurluk, yukseklik, faz, t, uzan, balon, tasi, isaret, saril, evet, hayir, gul, agla, zipFaz };
   }
 
   function karakterCiz(o, karakterler, p, t, dur, isik, ctx) {
@@ -980,9 +994,15 @@
     st.ctx = ctx;
     const govde = karakterGovde(st.kar, st);
     const filtre = isik < -0.2 ? ` filter="url(#gecef)"` : '';
-    const kurk = st.tp.insan || st.kar.kurk === false ? '' : ` filter="url(#kurk)"`;
+    const kurk = KLASIK ? ` filter="url(#murekkep)"` : (st.tp.insan || st.kar.kurk === false ? '' : ` filter="url(#kurk)"`);
+    // klasik çizgi film: zıplamada esneme-büzülme (squash & stretch), hacim korunur
+    let ss = '';
+    if (KLASIK && st.zipFaz != null) {
+      const q = st.zipFaz, sy = 1 - 0.16 * Math.pow(1 - Math.sin(q * Math.PI), 3) + 0.1 * Math.sin(q * Math.PI) * Math.abs(Math.cos(q * Math.PI));
+      ss = ` scale(${f1(1000 / sy) / 1000} ${f1(sy * 1000) / 1000})`;
+    }
     let out = `<g opacity="${f1(st.gorunurluk * 100) / 100}" transform="translate(${f1(px)} ${f1(tabanY)}) scale(${f1(olcek * 1000) / 1000})"${filtre}>
-      <g transform="translate(0 ${f1(-yukari / olcek)})"><g transform="translate(${f1(-st.yon * st.uzan * 40)} ${f1(st.uzan * -46)}) rotate(${f1(-st.yon * st.uzan * 82)} 0 -60)"><g${kurk}>${govde}</g></g></g></g>`;
+      <g transform="translate(0 ${f1(-yukari / olcek)})${ss}"><g transform="translate(${f1(-st.yon * st.uzan * 40)} ${f1(st.uzan * -46)}) rotate(${f1(-st.yon * st.uzan * 82)} 0 -60)"><g${kurk}>${govde}</g></g></g></g>`;
     if (st.uzan > 0.01) {
       // yatarken yere düşen gölge ve dik duran uyku Z'leri
       out = `<ellipse cx="${f1(px - st.yon * 120 * olcek * st.uzan)}" cy="${f1(tabanY + 2)}" rx="${f1(170 * olcek * st.uzan)}" ry="${f1(20 * olcek)}" fill="url(#golgeG)" opacity="${f1(st.uzan * 100) / 100}"/>` + out;
@@ -1088,6 +1108,7 @@
     const tohum = hash((senaryo.baslik || '') + '|' + (sahne.tohum != null ? sahne.tohum : sahneNo) + '|' + ap);
     const r = rng(tohum);
     DEFS = new Map();
+    KLASIK = senaryo.stil === 'klasik';
     const gorsel = !!(sahne.arkaplan_gorsel && !opts.gorsel_yok);
     let s = '';
     if (!gorsel) s += gokyuzu(zaman, t, rng(tohum + 1), ap === 'ev_ici');
@@ -1100,9 +1121,9 @@
     s += `<defs><filter id="gecef"><feColorMatrix type="matrix" values="0.65 0 0 0 0.02  0 0.68 0 0 0.03  0 0 0.85 0 0.08  0 0 0 1 0"/></filter></defs>`;
     s += `<g transform="translate(${f1(odakX)} ${f1(odakY)}) scale(${f1(zoom * 1000) / 1000}) translate(${f1(-odakX)} ${f1(-odakY)})">`;
     if (!gorsel) {
-      s += `<g opacity="0.93">${uzakManzara(ap, zaman, t, rng(tohum + 2), isik)}</g>`;
+      s += `<g opacity="0.93"${KLASIK ? ' filter="url(#murekkepInce)"' : ''}>${uzakManzara(ap, zaman, t, rng(tohum + 2), isik)}</g>`;
       if (ap !== 'ev_ici') s += `<rect x="0" y="430" width="${W}" height="380" fill="url(#pus)" opacity="${zaman === 'gece' ? 0.15 : 0.6}"/>`;
-      s += zeminCiz(ap, zaman, t, rng(tohum + 3), isik);
+      s += KLASIK ? `<g filter="url(#murekkepInce)">${zeminCiz(ap, zaman, t, rng(tohum + 3), isik)}</g>` : zeminCiz(ap, zaman, t, rng(tohum + 3), isik);
       s += `<rect x="0" y="${ZEMIN - 130}" width="${W}" height="${H - ZEMIN + 130}" fill="url(#zeminKoyu)"/>`;
     }
     const ctx = { t, isik, r: rng(tohum + 4), zaman, ap, p };
@@ -1112,7 +1133,8 @@
     const katman = [];
     // isteğe bağlı "gorun" / "kaybol": nesne sahnenin bu anında (0-1) belirir / kaybolur; yoksa hep görünür
     const nesneCiz = (n) => {
-      const svg = NESNELER[n.tur] ? NESNELER[n.tur](n, ctx) : '';
+      let svg = NESNELER[n.tur] ? NESNELER[n.tur](n, ctx) : '';
+      if (KLASIK && svg && n.tur !== 'gokkusagi' && n.tur !== 'gol') svg = `<g filter="url(#murekkep)">${svg}</g>`;
       if ((n.gorun == null && n.kaybol == null) || !svg) return svg;
       let op = n.gorun == null ? 1 : clamp((p - n.gorun) / 0.04, 0, 1);
       if (n.kaybol != null) op = Math.min(op, 1 - clamp((p - n.kaybol) / 0.04, 0, 1));
