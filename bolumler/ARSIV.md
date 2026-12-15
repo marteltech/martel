@@ -4,6 +4,7 @@
 |---|---|---|---|---|---|---|
 | 001 | Üç Arkadaş ve Elma Ağacı / Three Friends and the Apple Tree | Fındık / Hazel (sincap), Dikencik / Prickles (kirpi), Bal / Honey (ayı) | Birlikte çalışınca en zor işler bile kolaylaşır. (yardımlaşma) | bahce (sabah, gündüz, akşam), ev_ici (akşam); vektör dekor, yapay zekâ görseli yok | 2026-12-14 | Onaylandı, konuşmasız sürüm (yükleme bekliyor) |
 | 002 | La & Lu ve Sihirli Şekil Kapısı / La & Lu and the Magic Shape Gate | La (zürafa), Lu (flamingo) · dizi: La & Lu – Little Explorers, 1. bölüm, 2-6 yaş | Her şeklin kendine özgü bir biçimi vardır; acele etmeden bakınca doğru şekli buluruz. (daire, kare, üçgen) | cayir (gündüz), bahce (gündüz, akşam; 002 tarifi); vektör dekor, yapay zekâ görseli yok | 2026-12-15 | Onaylandı, 4K, insan sesi yok (yükleme bekliyor) |
+| 003 | La & Lu ve Renksiz Gökkuşağı / La & Lu and the Colorless Rainbow | La (zürafa), Lu (flamingo) · dizi: La & Lu – Little Explorers, 2. bölüm, 2-6 yaş | Kırmızı, sarı ve mavi ana renklerdir; onları etrafımızda bulabilir, karıştırarak turuncu, yeşil ve mor yapabiliriz. (ana renkler + karışım) | cayir (gündüz, akşam), bahce (gündüz; 001 elma bahçesi tarifi), orman (gündüz; yeni); programla boyanmış dekor, yapay zekâ görseli yok | 2026-12-15 | Onaylandı, 4K 24 fps, 7:06, insan sesi yok (yükleme bekliyor) |
 
 ## Kalıcı karakterler
 
@@ -50,3 +51,10 @@ Henüz yapay zekâ mekânı üretilmedi (001 anahtarsız, vektör dekorla çıkt
   Tarif: "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground"
 - **bahce** (002'de "şekil bahçesi"; zaman: gündüz, akşam). Dikkat: 001'deki `bahce` (elma bahçesi) ile aynı kod, farklı tarif. Imagen ile üretilecekse ayrı bir kod verin (ör. `cicek_bahcesi`), yoksa iki bölüm aynı görseli paylaşır.
   Tarif: "a cheerful magical flower garden with colorful flower beds, neatly trimmed round hedges, a soft winding path and gentle hills in the distance, open grassy space in the middle foreground"
+
+003'te (La & Lu) kullanılan dekorlar (`render.js boya` ile programla boyanmış suluboya dekor; yapay zekâ görseli yok). Gökkuşağı (`gokkusagi`: `solgun`, `renkli`, `renk_an`, `parla`), göl (`gol`), boya damlası, kelebek, elma ağacı ayrı vektör nesneler:
+
+- **cayir** (zaman: gündüz, akşam; kullanıldığı bölümler: 002, 003). 002 tarifi aynen kullanıldı (yukarıda).
+- **bahce** (zaman: gündüz; kullanıldığı bölümler: 001, 003). 001'in elma bahçesi tarifi aynen kullanıldı (yukarıda); 002'nin çiçek bahçesi değil.
+- **orman** (orman açıklığı; zaman: gündüz; kullanıldığı bölüm: 003). Göl tarifte yok, vektör `gol` nesnesi olarak ayrı çizilir. Not: sağ kenarda dekorun ağacı ile vektör ağaç yan yana düşüyor; tekrar kullanırken vektör ağacı başka yere koyun.
+  Tarif: "a bright sunny forest clearing with tall leafy green trees, ferns, soft moss and dappled sunlight, open grassy space in the middle foreground"

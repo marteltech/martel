@@ -99,7 +99,7 @@ Efektler: `sihir` (dönüşüm), `parilti`, `zil`, `su`, `kanat`, `boing`, `pop`
 
 ## Bölümler
 
-| No | Başlık | Kavram |
-|---|---|---|
-| 002 | La & Lu ve Sihirli Şekil Kapısı / La & Lu and the Magic Shape Gate | Daire, kare, üçgen |
-| 003 | La & Lu ve Renksiz Gökkuşağı | Ana renkler ve karışımları |
+| No | Başlık | Kavram | Durum |
+|---|---|---|---|
+| 002 | La & Lu ve Sihirli Şekil Kapısı / La & Lu and the Magic Shape Gate | Daire, kare, üçgen | Onaylandı (yükleme bekliyor) |
+| 003 | La & Lu ve Renksiz Gökkuşağı / La & Lu and the Colorless Rainbow | Ana renkler (kırmızı, sarı, mavi) ve karışımları (turuncu, yeşil, mor) | Onaylandı, 7:06 (yükleme bekliyor) |
