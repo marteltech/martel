@@ -214,8 +214,17 @@ async function boya() {
     if (sh.arkaplan_gorsel && !sh.arkaplan_gorsel.startsWith('gorseller/boya_')) continue;
     const ad = `boya_${sh.arkaplan || 'cayir'}_${sh.zaman || 'gunduz'}.jpg`;
     if (!yapilan[ad]) {
-      await sayfa.evaluate((i) => window.boya(i), i);
-      await sayfa.screenshot({ path: path.join(klasor, ad), type: 'jpeg', quality: 92 });
+      // ağır filtreler döşemeli (tile) çizimde bozuluyor: SVG'yi tek parça hâlinde tuvale çizip JPEG al
+      const veri = await sayfa.evaluate(async (i) => {
+        const svg = Cizim.boyaliArkaplan(SENARYO_AL(), SENARYO_AL().sahneler[i], i).replace('width="1920" height="1080"', 'width="3840" height="2160"');
+        const img = new Image();
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        await img.decode();
+        const c = document.createElement('canvas'); c.width = 3840; c.height = 2160;
+        c.getContext('2d').drawImage(img, 0, 0, 3840, 2160);
+        return c.toDataURL('image/jpeg', 0.92);
+      }, i);
+      fs.writeFileSync(path.join(klasor, ad), Buffer.from(veri.split(',')[1], 'base64'));
       yapilan[ad] = true; console.log('Boyandı:', ad);
     }
     sh.arkaplan_gorsel = 'gorseller/' + ad;

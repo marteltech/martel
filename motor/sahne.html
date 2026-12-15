@@ -14,6 +14,7 @@ html,body { margin:0; padding:0; background:#000; overflow:hidden; }
   let SENARYO = null;
   const arka = document.getElementById('arka');
   window.yukle = (s) => { SENARYO = s; };
+  window.SENARYO_AL = () => SENARYO;
   async function arkaplan(bilgi) {
     if (!bilgi) { arka.style.display = 'none'; return; }
     if (arka.dataset.src !== bilgi.src) {

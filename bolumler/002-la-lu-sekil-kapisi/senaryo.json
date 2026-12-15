@@ -42,7 +42,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.06,
         "odak_x": 0.45,
         "odak_y": 0.55
@@ -83,7 +83,7 @@
             {
               "tip": "yuru",
               "x": 0.4,
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.4
             },
             {
@@ -100,7 +100,7 @@
             {
               "tip": "gul",
               "bas": 0.86,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -110,7 +110,8 @@
           "tip": "parilti",
           "an": 0.45
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "Lu sağdan zıplaya zıplaya gelir. İki arkadaş birbirine el sallar, yan yana gelip sarılır, kalp balonu çıkar; Lu sevinçle dans eder.",
@@ -121,7 +122,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.08,
         "odak_x": 0.5,
         "odak_y": 0.55
@@ -179,7 +180,7 @@
             {
               "tip": "gul",
               "bas": 0.82,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -194,13 +195,13 @@
               "tip": "zipla",
               "kez": 2,
               "yukseklik": 0.5,
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.2
             },
             {
               "tip": "yuru",
               "x": 0.72,
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.2
             },
             {
@@ -222,7 +223,7 @@
             {
               "tip": "dans",
               "bas": 0.8,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -236,7 +237,8 @@
           "tip": "parilti",
           "an": 0.6
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "Lu uzakta bir şey fark eder: şaşırır, ünlem balonu çıkar ve sağı gösterir. La merakla soru balonuyla bakar; ikisi birlikte sağa yürüyüp çıkar.",
@@ -247,7 +249,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.05,
         "odak_x": 0.55,
         "odak_y": 0.55
@@ -290,7 +292,7 @@
               "tip": "yuru",
               "x": 1.2,
               "bas": 0.65,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -328,7 +330,7 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.6,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "kos",
@@ -344,7 +346,8 @@
           "tip": "vurgu",
           "an": 0.08
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "Çayırın ortasında kocaman, üç yuvalı sihirli şekil kapısı durur. La soldan, Lu sağdan yaklaşır; ikisi de şaşırır, ünlem balonu çıkar. La merakla kapıya bakar, soru balonu.",
@@ -355,7 +358,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.08,
         "odak_x": 0.5,
         "odak_y": 0.5
@@ -391,7 +394,7 @@
             {
               "tip": "yuru",
               "x": 0.2,
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.3
             },
             {
@@ -421,7 +424,7 @@
               "tip": "ifade",
               "ifade": "normal",
               "bas": 0.9,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -459,7 +462,7 @@
               "tip": "ifade",
               "ifade": "normal",
               "bas": 0.68,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -477,7 +480,8 @@
           "tip": "parilti",
           "an": 0.7
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "Tur 1: Kapının daire yuvası ışıldar. La daire balonuyla düşünür ve yuvayı gösterir; Lu da daire balonuyla evet der ve zıplar: kırmızı bir daire bulmalılar.",
@@ -488,7 +492,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.1,
         "odak_x": 0.42,
         "odak_y": 0.45
@@ -525,7 +529,7 @@
             {
               "tip": "ifade",
               "ifade": "saskin",
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.2
             },
             {
@@ -543,7 +547,7 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.58,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "evet",
@@ -575,7 +579,7 @@
               "kez": 1,
               "yukseklik": 0.4,
               "bas": 0.82,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -589,7 +593,8 @@
           "tip": "zil",
           "an": 0.15
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "Lu aceleyle koşup gider ve mavi bir kareyle döner; kareyi daire yuvasına uzatır ama sığmaz. Lu başını hayır diye sallar, boing! Şaşkın kalır; La gülümseyerek başını sallar.",
@@ -600,7 +605,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.06,
         "odak_x": 0.5,
         "odak_y": 0.5
@@ -649,12 +654,12 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.76,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "gul",
               "bas": 0.85,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -668,7 +673,7 @@
             {
               "tip": "kos",
               "x": 1.2,
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.18
             },
             {
@@ -676,7 +681,7 @@
               "nesne": "kare",
               "olcek": 0.9,
               "bas": 0.25,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "kos",
@@ -710,7 +715,7 @@
             {
               "tip": "gul",
               "bas": 0.88,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -732,7 +737,8 @@
           "tip": "boing",
           "an": 0.64
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "La'nın aklına fikir gelir (ampul) ve zıplar. Kocaman kayanın yanında gülen kırmızı daireyi görür, gösterir; Lu sevinçle kollarını açar.",
@@ -743,7 +749,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.1,
         "odak_x": 0.45,
         "odak_y": 0.55
@@ -784,7 +790,7 @@
             {
               "tip": "balon",
               "icerik": "ampul",
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.2
             },
             {
@@ -821,7 +827,7 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.78,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "evet",
@@ -859,12 +865,12 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.76,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "kollar_yukari",
               "bas": 0.8,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -886,7 +892,8 @@
           "tip": "parilti",
           "an": 0.53
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "Lu kırmızı daireyi taşıyarak kapıya getirir ve yuvayı gösterir; daire 'pop' diye yuvasına oturur, sihirli çanlar çalar. İkisi zıplayıp dans eder.",
@@ -897,7 +904,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.08,
         "odak_x": 0.42,
         "odak_y": 0.48
@@ -949,7 +956,7 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.5,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "kollar_yukari",
@@ -966,7 +973,7 @@
             {
               "tip": "dans",
               "bas": 0.74,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -981,13 +988,13 @@
               "tip": "tasi",
               "nesne": "daire",
               "olcek": 0.9,
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.4
             },
             {
               "tip": "yuru",
               "x": 0.45,
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.3
             },
             {
@@ -1017,7 +1024,7 @@
             {
               "tip": "dans",
               "bas": 0.8,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -1039,7 +1046,8 @@
           "tip": "parilti",
           "an": 0.42
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "Tur 2: Daire yerinde gülümser. Şimdi kare yuvası ışıldar. La kare balonuyla düşünür, yuvayı gösterir; Lu kare balonuyla evet der ve zıplar.",
@@ -1050,7 +1058,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.1,
         "odak_x": 0.5,
         "odak_y": 0.45
@@ -1090,7 +1098,7 @@
             {
               "tip": "ifade",
               "ifade": "saskin",
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.2
             },
             {
@@ -1108,7 +1116,7 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.58,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "evet",
@@ -1140,7 +1148,7 @@
               "kez": 1,
               "yukseklik": 0.4,
               "bas": 0.82,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -1154,7 +1162,8 @@
           "tip": "zil",
           "an": 0.15
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "Lu yine aceleyle koşar, sarı bir üçgenle döner; üçgen kare yuvasına sığmaz. Hayır, boing! Lu şaşırır; ikisi birlikte güler.",
@@ -1165,7 +1174,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.06,
         "odak_x": 0.5,
         "odak_y": 0.5
@@ -1217,12 +1226,12 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.76,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "gul",
               "bas": 0.84,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -1236,7 +1245,7 @@
             {
               "tip": "kos",
               "x": 1.2,
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.18
             },
             {
@@ -1244,7 +1253,7 @@
               "nesne": "ucgen",
               "olcek": 0.9,
               "bas": 0.25,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "kos",
@@ -1278,7 +1287,7 @@
             {
               "tip": "gul",
               "bas": 0.88,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -1300,7 +1309,8 @@
           "tip": "boing",
           "an": 0.64
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "La'nın aklına fikir gelir (ampul). Çalıların arkasından mavi kare gülümseyerek bakar; La gösterir, Lu sevinçle zıplar ve kollarını açar.",
@@ -1311,7 +1321,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.1,
         "odak_x": 0.45,
         "odak_y": 0.55
@@ -1359,7 +1369,7 @@
             {
               "tip": "balon",
               "icerik": "ampul",
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.2
             },
             {
@@ -1396,7 +1406,7 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.78,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "evet",
@@ -1434,7 +1444,7 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.76,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "zipla",
@@ -1446,7 +1456,7 @@
             {
               "tip": "kollar_yukari",
               "bas": 0.9,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -1468,7 +1478,8 @@
           "tip": "parilti",
           "an": 0.53
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "Lu mavi kareyi kapıya getirir, yuvayı gösterir; kare 'pop' diye yerine oturur, sihirli çanlar çalar. Aynı sevinç: zıplama ve dans.",
@@ -1479,7 +1490,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.08,
         "odak_x": 0.5,
         "odak_y": 0.48
@@ -1534,7 +1545,7 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.5,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "kollar_yukari",
@@ -1551,7 +1562,7 @@
             {
               "tip": "dans",
               "bas": 0.74,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -1566,13 +1577,13 @@
               "tip": "tasi",
               "nesne": "kare",
               "olcek": 0.9,
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.4
             },
             {
               "tip": "yuru",
               "x": 0.53,
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.3
             },
             {
@@ -1602,7 +1613,7 @@
             {
               "tip": "dans",
               "bas": 0.8,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -1624,7 +1635,8 @@
           "tip": "parilti",
           "an": 0.42
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "Tur 3: Daire ve kare yerinde. Şimdi üçgen yuvası ışıldar. La üçgen balonuyla düşünür ve gösterir; Lu üçgen balonuyla evet der ve zıplar.",
@@ -1635,7 +1647,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.1,
         "odak_x": 0.58,
         "odak_y": 0.45
@@ -1676,7 +1688,7 @@
             {
               "tip": "ifade",
               "ifade": "saskin",
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.2
             },
             {
@@ -1694,7 +1706,7 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.58,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "evet",
@@ -1726,7 +1738,7 @@
               "kez": 1,
               "yukseklik": 0.4,
               "bas": 0.82,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -1740,7 +1752,8 @@
           "tip": "zil",
           "an": 0.15
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "Lu üçüncü kez aceleyle koşar, bu sefer yeşil bir daireyle döner; daire üçgen yuvasına sığmaz. Hayır, boing! Lu şaşırır, sonra kendine güler; La da güler.",
@@ -1751,7 +1764,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.06,
         "odak_x": 0.5,
         "odak_y": 0.5
@@ -1804,12 +1817,12 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.76,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "gul",
               "bas": 0.84,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -1823,7 +1836,7 @@
             {
               "tip": "kos",
               "x": 1.2,
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.18
             },
             {
@@ -1831,7 +1844,7 @@
               "nesne": "daire",
               "olcek": 0.9,
               "bas": 0.25,
-              "bit": 1.0,
+              "bit": 1,
               "renk": "#22c55e"
             },
             {
@@ -1866,7 +1879,7 @@
             {
               "tip": "gul",
               "bas": 0.88,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -1888,7 +1901,8 @@
           "tip": "boing",
           "an": 0.64
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "Sarı üçgen yüksek bir ağaç dalında gülümser. Lu altında üç kez zıplar ama yetişemez; kısa bir an üzülür (üzgün balonu).",
@@ -1899,7 +1913,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.06,
         "odak_x": 0.5,
         "odak_y": 0.4
@@ -1916,7 +1930,7 @@
           "x": 0.6,
           "derinlik": 0.15,
           "y": 0.95,
-          "olcek": 1.0
+          "olcek": 1
         },
         {
           "tur": "cicek",
@@ -1935,20 +1949,20 @@
           "hareketler": [
             {
               "tip": "isaret_et",
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.18
             },
             {
               "tip": "balon",
               "icerik": "ucgen",
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.18
             },
             {
               "tip": "ifade",
               "ifade": "normal",
               "bas": 0.75,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -1962,7 +1976,7 @@
             {
               "tip": "yuru",
               "x": 0.52,
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.12
             },
             {
@@ -1976,7 +1990,7 @@
               "tip": "ifade",
               "ifade": "uzgun",
               "bas": 0.64,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "balon",
@@ -1996,7 +2010,8 @@
           "tip": "boing",
           "an": 0.62
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "La'nın aklına fikir gelir (ampul). Ağacın altına yürür, uzun boynuyla dala uzanır, kollarını kaldırıp üçgeni alır; üçgen artık La'nın elindedir. Lu sevinçle zıplar.",
@@ -2007,7 +2022,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.08,
         "odak_x": 0.58,
         "odak_y": 0.4
@@ -2024,7 +2039,7 @@
           "x": 0.6,
           "derinlik": 0.15,
           "y": 0.95,
-          "olcek": 1.0,
+          "olcek": 1,
           "kaybol": 0.74
         },
         {
@@ -2071,13 +2086,13 @@
               "nesne": "ucgen",
               "olcek": 0.9,
               "bas": 0.74,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.76,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "evet",
@@ -2115,7 +2130,7 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.6,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "zipla",
@@ -2127,7 +2142,7 @@
             {
               "tip": "kollar_yukari",
               "bas": 0.86,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -2149,7 +2164,8 @@
           "tip": "alkis",
           "an": 0.88
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "La daldan aldığı üçgeni gururla kapıya taşır ve üçgen yuvasının önüne tutar; Lu yuvayı gösterir. Üçgen 'pop' diye oturur, sihirli çanlar çalar. Üç yuva da dolu! İkisi zıplayıp dans eder.",
@@ -2160,7 +2176,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.08,
         "odak_x": 0.55,
         "odak_y": 0.48
@@ -2205,7 +2221,7 @@
               "tip": "tasi",
               "nesne": "ucgen",
               "olcek": 0.9,
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.4
             },
             {
@@ -2236,7 +2252,7 @@
             {
               "tip": "dans",
               "bas": 0.74,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -2262,7 +2278,7 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.5,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "kollar_yukari",
@@ -2279,7 +2295,7 @@
             {
               "tip": "dans",
               "bas": 0.74,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -2301,7 +2317,8 @@
           "tip": "parilti",
           "an": 0.42
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "Üç şekil birlikte ışıldar, kapı altın bir ışıkla açılır ve arkasında kocaman bir gökkuşağı belirir. La ve Lu şaşkınlıkla bakar, sonra sevinçle kollarını kaldırır.",
@@ -2312,7 +2329,7 @@
       "hava": "",
       "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.12,
         "odak_x": 0.5,
         "odak_y": 0.42
@@ -2379,7 +2396,7 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.62,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "kollar_yukari",
@@ -2411,7 +2428,7 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.62,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "kollar_yukari",
@@ -2423,7 +2440,7 @@
               "kez": 1,
               "yukseklik": 0.5,
               "bas": 0.85,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -2449,7 +2466,8 @@
           "tip": "alkis",
           "an": 0.72
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_cayir_gunduz.jpg"
     },
     {
       "aciklama": "Kapının ardındaki şekil bahçesi: havada gülen daire, kare ve üçgenler süzülür, gökkuşağı parlar. La ve Lu içeri yürür, etrafa hayranlıkla bakar ve dans eder.",
@@ -2460,7 +2478,7 @@
       "hava": "",
       "yz_arkaplan": "a cheerful magical flower garden with colorful flower beds, neatly trimmed round hedges, a soft winding path and gentle hills in the distance, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.06,
         "odak_x": 0.5,
         "odak_y": 0.5
@@ -2522,7 +2540,7 @@
             {
               "tip": "yuru",
               "x": 0.35,
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.35
             },
             {
@@ -2541,12 +2559,12 @@
               "tip": "ifade",
               "ifade": "mutlu",
               "bas": 0.6,
-              "bit": 1.0
+              "bit": 1
             },
             {
               "tip": "dans",
               "bas": 0.7,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -2577,7 +2595,7 @@
             {
               "tip": "dans",
               "bas": 0.7,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -2591,7 +2609,8 @@
           "tip": "sihir",
           "an": 0.4
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_bahce_gunduz.jpg"
     },
     {
       "aciklama": "Eşleştirme oyunu 1: La gökyüzünü gösterir, güneş balonu çıkar. Lu düşünür ve daire balonu çıkarır; La evet der, havadaki daire parlar. Güneş bir dairedir!",
@@ -2602,7 +2621,7 @@
       "hava": "",
       "yz_arkaplan": "a cheerful magical flower garden with colorful flower beds, neatly trimmed round hedges, a soft winding path and gentle hills in the distance, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.06,
         "odak_x": 0.5,
         "odak_y": 0.45
@@ -2662,7 +2681,7 @@
             {
               "tip": "gul",
               "bas": 0.86,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -2711,7 +2730,8 @@
           "tip": "alkis",
           "an": 0.8
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_bahce_gunduz.jpg"
     },
     {
       "aciklama": "Eşleştirme oyunu 2: Bahçedeki küçük evin önünde La kare balonuyla pencereyi, Lu üçgen balonuyla çatıyı gösterir; ikisi de evet der, havadaki kare ve üçgen parlar.",
@@ -2722,7 +2742,7 @@
       "hava": "",
       "yz_arkaplan": "a cheerful magical flower garden with colorful flower beds, neatly trimmed round hedges, a soft winding path and gentle hills in the distance, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.08,
         "odak_x": 0.5,
         "odak_y": 0.45
@@ -2794,7 +2814,7 @@
             {
               "tip": "dans",
               "bas": 0.85,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -2826,7 +2846,7 @@
               "kez": 2,
               "yukseklik": 0.4,
               "bas": 0.84,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -2848,7 +2868,8 @@
           "tip": "alkis",
           "an": 0.85
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_bahce_gunduz.jpg"
     },
     {
       "aciklama": "Dans partisi: daire, kare ve üçgen havada süzülürken La ve Lu dans eder, zıplar, kollarını kaldırır ve kahkahayla güler.",
@@ -2859,7 +2880,7 @@
       "hava": "",
       "yz_arkaplan": "a cheerful magical flower garden with colorful flower beds, neatly trimmed round hedges, a soft winding path and gentle hills in the distance, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.08,
         "odak_x": 0.5,
         "odak_y": 0.5
@@ -2920,7 +2941,7 @@
           "hareketler": [
             {
               "tip": "dans",
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.3
             },
             {
@@ -2943,7 +2964,7 @@
             {
               "tip": "gul",
               "bas": 0.88,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -2956,7 +2977,7 @@
           "hareketler": [
             {
               "tip": "dans",
-              "bas": 0.0,
+              "bas": 0,
               "bit": 0.3
             },
             {
@@ -2979,7 +3000,7 @@
             {
               "tip": "gul",
               "bas": 0.88,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -3005,7 +3026,8 @@
           "tip": "parilti",
           "an": 0.9
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_bahce_gunduz.jpg"
     },
     {
       "aciklama": "Gün batımı. Gökkuşağı yumuşakça parlar. La ve Lu yan yana gelip sarılır, kalp balonu çıkar; sonra izleyiciye dönüp el sallarlar.",
@@ -3016,7 +3038,7 @@
       "hava": "",
       "yz_arkaplan": "a cheerful magical flower garden with colorful flower beds, neatly trimmed round hedges, a soft winding path and gentle hills in the distance, open grassy space in the middle foreground",
       "kamera": {
-        "zoom_bas": 1.0,
+        "zoom_bas": 1,
         "zoom_bit": 1.1,
         "odak_x": 0.5,
         "odak_y": 0.5
@@ -3089,7 +3111,7 @@
             {
               "tip": "el_salla",
               "bas": 0.62,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         },
@@ -3119,7 +3141,7 @@
             {
               "tip": "el_salla",
               "bas": 0.62,
-              "bit": 1.0
+              "bit": 1
             }
           ]
         }
@@ -3137,7 +3159,8 @@
           "tip": "parilti",
           "an": 0.9
         }
-      ]
+      ],
+      "arkaplan_gorsel": "gorseller/boya_bahce_aksam.jpg"
     }
   ]
 }
