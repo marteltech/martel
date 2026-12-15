@@ -90,7 +90,7 @@ Her bölüm `bolumler/NNN-kisa-ad/senaryo.json` dosyasıyla tanımlanır. `node 
 
 ### Nesneler
 
-`agac, elma_agaci, cam, ev, cicek, mantar, kaya, cali, cit, havuc, elma, sepet, bal, fener, kardan_adam, gol, yatak, masa, top, kelebek, yildiz, gokkusagi, daire, kare, ucgen, sekil_kapisi, kopru`
+`agac, elma_agaci, cam, ev, cicek, mantar, kaya, cali, cit, havuc, elma, sepet, bal, fener, kardan_adam, gol, yatak, masa, top, kelebek, yildiz, gokkusagi, daire, kare, ucgen, sekil_kapisi, kopru, boya_damlasi`
 
 Eğitici nesneler:
 - `daire`, `kare`, `ucgen`: gülen yüzlü parlak şekiller (varsayılan renkler kırmızı / mavi / sarı; `renk` ile değişir).
@@ -98,6 +98,18 @@ Eğitici nesneler:
 - `sekil_kapisi`: üç yuvalı (daire, kare, üçgen) büyülü ahşap kapı. `dolu: ["daire"]` baştan dolu yuvalar;
   `dolu_an: {"kare": 0.6}` yuva sahnenin o anında "pop" ile dolar; `parla: "ucgen"` boş yuva ışıldar (sıradaki görev);
   `acik_an: 0.8` kapı altın ışıkla açılır. Sahneler arası süreklilik için önceki sahnede dolan yuvaları `dolu` listesine yazın.
+- `gokkusagi`: alan verilmezse tam renkli (eski davranış). Şerit adları (dıştan içe) `kirmizi, turuncu, sari, yesil, mavi, mor`.
+  `solgun: true` şeritleri gri çizer (ince mürekkep kenarlı); `renkli: ["kirmizi", "sari"]` solgun gökkuşağında baştan renkli şeritler;
+  `renk_an: {"mavi": 0.42}` şerit sahnenin o anında "pop" ile renklenir (renk tepeden iki yana yayılır, parlama, ölçek sıçraması, pırıltılar;
+  aynı ana `sihir` koyun, müzikte keşif aksanı kendiliğinden çalar); `parla: "sari"` o şerit altın haleyle ve aranan rengin tonuyla nabız gibi ışıldar
+  (sıradaki görev; `renk_an` gelince biter). Süreklilik için önceki sahnede renklenen şeritleri `renkli` listesine yazın; hepsi bitince `solgun: false`.
+- `boya_damlasi`: parlak, jöle gibi titreyen boya damlası (`renk`); `gorun` anında "pop" ile belirir (müzikte arp). Renk karışımı için iki damlayı
+  `git` ile ortada buluşturup `kaybol` ile söndürün, aynı anda yeni renkte damla `gorun`; o da `git` ile şeridin tepesine uçar, `renk_an` anında kaybolur.
+
+Nesne hareketleri (tüm nesneler):
+- `git`: `[{"x": 0.8, "y": 0.3, "bas": 0.4, "bit": 0.5}, ...]` nesne bu aralıkta yumuşakça yeni konuma süzülür (sıra önemli; `x`/`y` biri verilmeyebilir).
+  Ör. kelebeğin hedefli uçuşu, damlaların birleşmesi.
+- `kelebek` için `kon: 0.1`: o anda salınmayı bırakıp kendi konumuna (ör. bir çiçeğin tepesi; `y` ile ayarlayın) konar, kanatlarını yavaş çırpar.
 
 ## Oyuncular ve hareketler
 
@@ -116,8 +128,8 @@ Eğitici nesneler:
 | `yuru` / `kos` | `x` | hedefe yürür/koşar (adım sesi) |
 | `uc` | `x`, `y` | uçarak gider |
 | `zipla` | `kez`, `yukseklik` | zıplar ("boing") |
-| `balon` | `icerik`, `tur` (`dusunce`/`konusma`) | başının üstünde resimli balon ("pop") |
-| `tasi` | `nesne`, `olcek`, `dolu` | bu aralıkta elinde nesne taşır (`dolu: true` → dolu sepet) |
+| `balon` | `icerik`, `tur` (`dusunce`/`konusma`), `renk` | başının üstünde resimli balon ("pop"); `renk` (`#rrggbb`) balonun köşesine o renkte küçük boya damlası ekler (renk ipucu) |
+| `tasi` | `nesne`, `olcek`, `dolu`, `renk` | bu aralıkta elinde nesne taşır (`dolu: true` → dolu sepet). Aynı anda `kollar_yukari` verilirse nesneyi havaya kaldırır (zürafa öne-yukarı uzatır, flamingo gagasıyla kaldırıp kanatlarını açar) |
 | `isaret_et` | | bakış yönünü kolla gösterir |
 | `saril` | | iki kolunu öne uzatır (sarılma; iki karakteri yan yana getirin) |
 | `evet` / `hayir` | | başını sallar ("mm-hm" / "ıh-ıh" mırıltısı) |

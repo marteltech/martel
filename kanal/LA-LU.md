@@ -102,4 +102,4 @@ Efektler: `sihir` (dönüşüm), `parilti`, `zil`, `su`, `kanat`, `boing`, `pop`
 | No | Başlık | Kavram |
 |---|---|---|
 | 002 | La & Lu ve Sihirli Şekil Kapısı / La & Lu and the Magic Shape Gate | Daire, kare, üçgen |
-| 003 | (yapımda) | Renkler |
+| 003 | La & Lu ve Renksiz Gökkuşağı | Ana renkler ve karışımları |

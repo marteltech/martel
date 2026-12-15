@@ -279,7 +279,14 @@ def aksan_uret(senaryo, segler, besteci, stiller, MAJOR, MINOR, SR=44100):
                 for j in range(20): y.nota('timpani', t - 1.0 + j * 0.05, ak[0] - 12, 0.1, 40 + j * 3)
                 for m in ak: y.nota('yaylilar', t, m + 12, 2.5, 95); y.nota('korno', t, m, 2.5, 85); y.nota('bakir', t, m - 12, 1.2, 80)
                 gliss(t, True, 16); y.nota('davul', t, 49, 1.5, 70)
-            if n.get('gorun') is not None and n.get('tur') in ('gokkusagi', 'yildiz', 'daire', 'kare', 'ucgen'):
+            # gökkuşağı şeridi renklenince (renk_an): keşif aksanı, zil + yukarı arp glisandosu + çelesta parıltısı
+            for an in (n.get('renk_an') or {}).values():
+                t = b0 + an * D
+                gliss(t - 0.25, True, 14, 'arp', 75)
+                for m in ak: y.nota('glock', t + 0.4, m + 24, 1.4, 85)
+                y.nota('glock', t + 0.55, d(7, 2), 1.6, 80); y.nota('celesta', t + 0.55, d(4, 1), 1.4, 70)
+                for m in ak: y.nota('yavas_yaylilar', t + 0.4, m + 12, 1.6, 70)
+            if n.get('gorun') is not None and n.get('tur') in ('gokkusagi', 'yildiz', 'daire', 'kare', 'ucgen', 'boya_damlasi'):
                 gliss(b0 + n['gorun'] * D, True, 8, 'arp', 55)
     if not y.olaylar: return None
     return seslendir(y, sf2, SR, 0.55)

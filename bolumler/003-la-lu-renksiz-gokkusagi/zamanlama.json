@@ -1,0 +1,178 @@
+{
+ "segmentler": [
+  {
+   "tip": "baslik",
+   "muzik": "neseli",
+   "sure": 4.6154,
+   "bas": 0.0
+  },
+  {
+   "tip": "sahne",
+   "i": 0,
+   "muzik": "neseli",
+   "sure": 16.1538,
+   "bas": 4.6154
+  },
+  {
+   "tip": "sahne",
+   "i": 1,
+   "muzik": "neseli",
+   "sure": 16.1538,
+   "bas": 20.7692
+  },
+  {
+   "tip": "sahne",
+   "i": 2,
+   "muzik": "gizemli",
+   "sure": 18.0,
+   "bas": 36.923
+  },
+  {
+   "tip": "sahne",
+   "i": 3,
+   "muzik": "gizemli",
+   "sure": 15.0,
+   "bas": 54.923
+  },
+  {
+   "tip": "sahne",
+   "i": 4,
+   "muzik": "komik",
+   "sure": 17.1429,
+   "bas": 69.923
+  },
+  {
+   "tip": "sahne",
+   "i": 5,
+   "muzik": "heyecanli",
+   "sure": 20.0,
+   "bas": 87.0659
+  },
+  {
+   "tip": "sahne",
+   "i": 6,
+   "muzik": "kutlama",
+   "sure": 18.6207,
+   "bas": 107.0659
+  },
+  {
+   "tip": "sahne",
+   "i": 7,
+   "muzik": "gizemli",
+   "sure": 15.0,
+   "bas": 125.6866
+  },
+  {
+   "tip": "sahne",
+   "i": 8,
+   "muzik": "komik",
+   "sure": 17.1429,
+   "bas": 140.6866
+  },
+  {
+   "tip": "sahne",
+   "i": 9,
+   "muzik": "heyecanli",
+   "sure": 18.1818,
+   "bas": 157.8295
+  },
+  {
+   "tip": "sahne",
+   "i": 10,
+   "muzik": "kutlama",
+   "sure": 18.6207,
+   "bas": 176.0113
+  },
+  {
+   "tip": "sahne",
+   "i": 11,
+   "muzik": "gizemli",
+   "sure": 15.0,
+   "bas": 194.632
+  },
+  {
+   "tip": "sahne",
+   "i": 12,
+   "muzik": "komik",
+   "sure": 19.2857,
+   "bas": 209.632
+  },
+  {
+   "tip": "sahne",
+   "i": 13,
+   "muzik": "heyecanli",
+   "sure": 20.0,
+   "bas": 228.9177
+  },
+  {
+   "tip": "sahne",
+   "i": 14,
+   "muzik": "heyecanli",
+   "sure": 16.3636,
+   "bas": 248.9177
+  },
+  {
+   "tip": "sahne",
+   "i": 15,
+   "muzik": "kutlama",
+   "sure": 18.6207,
+   "bas": 265.2813
+  },
+  {
+   "tip": "sahne",
+   "i": 16,
+   "muzik": "uzgun",
+   "sure": 15.0,
+   "bas": 283.902
+  },
+  {
+   "tip": "sahne",
+   "i": 17,
+   "muzik": "heyecanli",
+   "sure": 20.0,
+   "bas": 298.902
+  },
+  {
+   "tip": "sahne",
+   "i": 18,
+   "muzik": "heyecanli",
+   "sure": 18.1818,
+   "bas": 318.902
+  },
+  {
+   "tip": "sahne",
+   "i": 19,
+   "muzik": "heyecanli",
+   "sure": 18.1818,
+   "bas": 337.0838
+  },
+  {
+   "tip": "sahne",
+   "i": 20,
+   "muzik": "neseli",
+   "sure": 20.7692,
+   "bas": 355.2656
+  },
+  {
+   "tip": "sahne",
+   "i": 21,
+   "muzik": "kutlama",
+   "sure": 20.6897,
+   "bas": 376.0348
+  },
+  {
+   "tip": "sahne",
+   "i": 22,
+   "muzik": "sakin",
+   "sure": 23.3333,
+   "bas": 396.7245
+  },
+  {
+   "tip": "son",
+   "muzik": "kutlama",
+   "sure": 6.2069,
+   "bas": 420.0578
+  }
+ ],
+ "toplam": 426.2647
+}

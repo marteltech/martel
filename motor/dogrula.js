@@ -17,6 +17,7 @@ const aralik = (v, a, b, yer) => { if (v != null && (typeof v !== 'number' || v 
 
 const MUZIKLER = ['neseli', 'sakin', 'gizemli', 'uzgun', 'heyecanli', 'kutlama', 'komik'];
 const ORTAMLAR = ['kuslar', 'circir', 'yagmur', 'ruzgar', 'dalga', 'yok'];
+const SERITLER = ['kirmizi', 'turuncu', 'sari', 'yesil', 'mavi', 'mor'];
 const EFEKTLER = ['pop', 'boing', 'parilti', 'vuus', 'zil', 'vurgu', 'davul', 'alkis', 'kanat', 'su', 'sihir'];
 const BPM = { neseli: 104, sakin: 72, gizemli: 80, uzgun: 64, heyecanli: 132, kutlama: 116, komik: 112 };
 for (const alan of ['baslik', 'ders', 'karakterler', 'sahneler']) if (!s[alan]) hatalar.push(`"${alan}" alanı eksik`);
@@ -71,6 +72,23 @@ sahneler.forEach((sh, i) => {
     aralik(n.derinlik, 0, 1, `${yer}.nesneler[${j}].derinlik`);
     aralik(n.gorun, 0, 1, `${yer}.nesneler[${j}].gorun`);
     aralik(n.kaybol, 0, 1, `${yer}.nesneler[${j}].kaybol`);
+    aralik(n.kon, 0, 1, `${yer}.nesneler[${j}].kon`);
+    if (n.renk != null && !/^#[0-9a-fA-F]{6}$/.test(n.renk)) hatalar.push(`${yer}.nesneler[${j}].renk: "#rrggbb" biçiminde olmalı`);
+    if (n.git != null) {
+      if (!Array.isArray(n.git)) hatalar.push(`${yer}.nesneler[${j}].git: [{ "x", "y", "bas", "bit" }] listesi olmalı`);
+      else n.git.forEach((g, m) => { aralik(g.x, -0.2, 1.2, `${yer}.nesneler[${j}].git[${m}].x`); aralik(g.y, -0.2, 1.2, `${yer}.nesneler[${j}].git[${m}].y`); aralik(g.bas, 0, 1, `${yer}.nesneler[${j}].git[${m}].bas`); aralik(g.bit, 0, 1, `${yer}.nesneler[${j}].git[${m}].bit`); if (g.bas != null && g.bit != null && g.bit < g.bas) hatalar.push(`${yer}.nesneler[${j}].git[${m}]: bit bas'tan küçük`); });
+    }
+    if (n.tur === 'gokkusagi') {
+      const gy = `${yer}.nesneler[${j}] (gokkusagi)`;
+      if (n.solgun != null && typeof n.solgun !== 'boolean') hatalar.push(`${gy}.solgun: true/false olmalı`);
+      if (n.renkli != null) { if (!Array.isArray(n.renkli)) hatalar.push(`${gy}.renkli: şerit adları listesi olmalı`); else n.renkli.forEach((r) => bilinmeyen(r, SERITLER, `${gy}.renkli`)); }
+      if (n.renk_an != null) {
+        if (typeof n.renk_an !== 'object' || Array.isArray(n.renk_an)) hatalar.push(`${gy}.renk_an: {"serit": 0-1} olmalı`);
+        else for (const [r, v] of Object.entries(n.renk_an)) { bilinmeyen(r, SERITLER, `${gy}.renk_an`); aralik(v, 0, 1, `${gy}.renk_an.${r}`); if ((n.renkli || []).includes(r) && n.solgun) uyarilar.push(`${gy}: "${r}" hem renkli listesinde hem renk_an'da (zaten renkli, pop görünmez)`); }
+        if (!n.solgun) uyarilar.push(`${gy}: renk_an yalnızca "solgun": true iken anlamlı (şerit griden renge geçer)`);
+      }
+      if (n.parla != null) { bilinmeyen(n.parla, SERITLER, `${gy}.parla`); if ((n.renkli || []).includes(n.parla)) uyarilar.push(`${gy}: parla "${n.parla}" zaten renkli; ışıldamaz`); }
+    }
   });
   const oyuncular = sh.oyuncular || [];
   if (!oyuncular.length) uyarilar.push(`${yer}: sahnede hiç karakter yok`);
@@ -92,7 +110,7 @@ sahneler.forEach((sh, i) => {
       if (['yuru', 'kos', 'uc'].includes(h.tip) && h.x == null) hatalar.push(`${hy}: "${h.tip}" için hedef "x" gerekli`);
       if (h.tip === 'ifade') bilinmeyen(h.ifade, KATALOG.ifadeler, `${hy}.ifade`);
       if (h.tip === 'don' && !['sag', 'sol'].includes(h.yon)) hatalar.push(`${hy}: "don" için yon "sag"/"sol" gerekli`);
-      if (h.tip === 'balon') { bilinmeyen(h.icerik, KATALOG.balon_icerikleri, `${hy}.icerik`); if (h.tur && !['dusunce', 'konusma'].includes(h.tur)) hatalar.push(`${hy}.tur: "dusunce" ya da "konusma"`); }
+      if (h.tip === 'balon') { bilinmeyen(h.icerik, KATALOG.balon_icerikleri, `${hy}.icerik`); if (h.renk != null && !/^#[0-9a-fA-F]{6}$/.test(h.renk)) hatalar.push(`${hy}.renk: "#rrggbb" biçiminde olmalı`); if (h.tur && !['dusunce', 'konusma'].includes(h.tur)) hatalar.push(`${hy}.tur: "dusunce" ya da "konusma"`); }
       if (h.tip === 'tasi') bilinmeyen(h.nesne, KATALOG.nesneler, `${hy}.nesne`);
     });
     const sonX = (o.hareketler || []).filter((h) => h.x != null).reduce((x, h) => h.x, o.x != null ? o.x : 0.5);
