@@ -20,6 +20,7 @@ Her bölüm `bolumler/NNN-kisa-ad/senaryo.json` dosyasıyla tanımlanır. `node 
 | `kapak_sahne`, `kapak_an` | hayır | Kapak resmi için sahne indeksi (0'dan) ve o sahnedeki an (0-1). |
 | `seri` | hayır | Dizi kimliği (ör. `"lalu"`). Ana müzik motifi dizi boyunca aynı kalır; `lalu` için açılış kartı La ve Lu'nun gökkuşağı önünde el sallamasıdır. Bkz. `kanal/LA-LU.md`. |
 | `hedef_dk` | hayır | Hedef süre (dk). Verilirse doğrulayıcı hedef ± 1 dk arası kabul eder (yoksa 2-5 dk). |
+| `stil` | hayır | `"klasik"`: klasik çizgi film (mürekkep kontur, cel boyama, esneme-büzülme, hazırlık, devam eden hareket, şaşırma take'i). Boyalı dekor için `node motor/render.js B boya`. |
 | `mirilti` | hayır | `false`: karakter mırıltısı yok; gülme/evet/hayır/şaşkınlık tepkileri çalgı motifleriyle (ksilofon, çan, piyano) verilir. La & Lu'da zorunlu. |
 
 ## Karakterler
@@ -128,6 +129,7 @@ Eğitici nesneler:
 | `ifade` | `ifade` | `bas` anından itibaren ifade değişir (`saskin` → "oo!") |
 | `don` | `yon` | döner |
 | `gorun` / `kaybol` | | belirir / kaybolur (pırıltı) |
+| `dus` | | şakşak düşme: sendeler, sırtüstü düşer (büzülme), başında sersemleme yıldızları döner, son 0,6 sn'de kalkar. En az 2,5 sn verin. Klasik stilde. |
 
 **Balon içerikleri:** semboller `kalp, unlem, soru, ampul, nota, yildiz, uzgun, gunes, uyku` ya da herhangi bir nesne
 (`elma, havuc, bal, top, ev, cicek, sepet, yildiz...`). Örnek: aç karakter → `balon: elma`; fikir → `balon: ampul`;
@@ -158,4 +160,6 @@ node motor/render.js bolumler/NNN-ad onizleme --kareler "2:0.5,son:0.5,klip_acil
 node motor/render.js bolumler/NNN-ad video                   # cikti/video_sessiz.mp4
 bash motor/birlestir.sh bolumler/NNN-ad                      # cikti/video.mp4
 node motor/render.js bolumler/NNN-ad kapak                   # cikti/kapak.png (yazısız)
+node motor/render.js bolumler/NNN-ad boya                    # klasik stil: boyalı 4K dekorlar (gorseller/boya_*.jpg)
+node motor/render.js bolumler/NNN-ad video --4k [--fps 30]   # 3840x2160, en az 24 fps
 ```

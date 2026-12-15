@@ -29,6 +29,7 @@ html,body { margin:0; padding:0; background:#000; overflow:hidden; }
     await arkaplan(Cizim.arkaplanBilgisi(SENARYO, seg, t));
     document.getElementById('kok').innerHTML = Cizim.kareCiz(SENARYO, seg, t);
   };
+  window.boya = (i) => { arka.style.display = 'none'; document.getElementById('doku').style.display = 'none'; document.getElementById('kok').innerHTML = Cizim.boyaliArkaplan(SENARYO, SENARYO.sahneler[i], i); };
   window.kapak = async () => {
     const s = SENARYO.sahneler || [];
     const i = SENARYO.kapak_sahne != null ? SENARYO.kapak_sahne : Math.floor(s.length / 2);

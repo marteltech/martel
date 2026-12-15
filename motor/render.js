@@ -199,4 +199,30 @@ async function kapak() {
   console.log('Kapak hazır: ' + path.join(cikti, 'kapak.png'));
 }
 
-({ onizleme, video, kapak }[mod] || (() => { console.error('Bilinmeyen mod: ' + mod); process.exit(1); }))().catch((e) => { console.error(e); process.exit(1); });
+// Boyalı arka planlar (klasik stil): her mekân+zaman için bir kez 3840x2160 çizilir, gorseller/boya_*.jpg,
+// sahnelerin "arkaplan_gorsel" alanına yazılır (yapay zekâ görseli olan sahnelere dokunulmaz)
+async function boya() {
+  const klasor = path.join(BOLUM, 'gorseller'); fs.mkdirSync(klasor, { recursive: true });
+  const tarayici = await chromium.launch();
+  const sayfa = await tarayici.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 });
+  await sayfa.goto('file://' + path.join(MOTOR, 'sahne.html'));
+  await sayfa.evaluate((s) => window.yukle(s), senaryo);
+  const ham = JSON.parse(fs.readFileSync(path.join(BOLUM, 'senaryo.json'), 'utf8'));
+  const yapilan = {};
+  for (let i = 0; i < ham.sahneler.length; i++) {
+    const sh = ham.sahneler[i];
+    if (sh.arkaplan_gorsel && !sh.arkaplan_gorsel.startsWith('gorseller/boya_')) continue;
+    const ad = `boya_${sh.arkaplan || 'cayir'}_${sh.zaman || 'gunduz'}.jpg`;
+    if (!yapilan[ad]) {
+      await sayfa.evaluate((i) => window.boya(i), i);
+      await sayfa.screenshot({ path: path.join(klasor, ad), type: 'jpeg', quality: 92 });
+      yapilan[ad] = true; console.log('Boyandı:', ad);
+    }
+    sh.arkaplan_gorsel = 'gorseller/' + ad;
+  }
+  await tarayici.close();
+  fs.writeFileSync(path.join(BOLUM, 'senaryo.json'), JSON.stringify(ham, null, 2) + '\n');
+  console.log(`${Object.keys(yapilan).length} boyalı arka plan; senaryo güncellendi.`);
+}
+
+({ onizleme, video, kapak, boya }[mod] || (() => { console.error('Bilinmeyen mod: ' + mod); process.exit(1); }))().catch((e) => { console.error(e); process.exit(1); });

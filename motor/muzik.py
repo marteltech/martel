@@ -468,6 +468,11 @@ def main():
     if orkestra_ses is not None:
         muzik = np.zeros((int((toplam + 0.2) * SR), 2), np.float32)
         n = min(len(muzik), len(orkestra_ses)); muzik[:n] = orkestra_ses[:n]
+        # eylemlere kare hassasiyetinde orkestra vurguları
+        aksan = orkestra.aksan_uret(senaryo, segler, besteci, STILLER, MAJOR, MINOR, SR)
+        if aksan is not None:
+            n = min(len(muzik), len(aksan)); muzik[:n] += aksan[:n] * 1.0
+            print('Müzik: eylem vurguları eklendi (mickey-mousing)')
 
     # --- efektler, mırıltılar, ortam
     ef = Iz(toplam)
@@ -480,6 +485,7 @@ def main():
         ort = s.get('ortam', varsayilan_ortam)
         if ort and ort != 'yok': ef.ekle(b0, ortam(ort, sure, sg['i']), 0.8, 0)
         vokalsiz = senaryo.get('mirilti') is False
+        aksanli = orkestra_ses is not None
         for o in s.get('oyuncular', []):
             tur = karakterler.get(o.get('karakter'), {}).get('tur', 'tavsan')
             pan = float(np.clip((o.get('x', 0.5) - 0.5) * 1.4, -0.8, 0.8))
@@ -497,14 +503,17 @@ def main():
                 elif tip == 'konus':
                     if not vokalsiz: ef.ekle(b0 + a, mirilti(tur, max(0.2, b - a), j + len(tur)), 0.35, pan)
                 elif tip in ('gul', 'evet', 'hayir', 'agla'):
-                    if vokalsiz: ef.ekle(b0 + a, tepki(tip, max(0.3, b - a), j, besteci.kok + 12), 0.22, pan)
+                    if vokalsiz and not aksanli: ef.ekle(b0 + a, tepki(tip, max(0.3, b - a), j, besteci.kok + 12), 0.22, pan)
                     else: ef.ekle(b0 + a, mirilti(tur, max(0.3, b - a), j, tip), 0.32, pan)
                 elif tip == 'ifade' and h.get('ifade') == 'saskin':
-                    if vokalsiz: ef.ekle(b0 + a, tepki('saskin', 0.5, j, besteci.kok + 12), 0.2, pan)
+                    if vokalsiz and not aksanli: ef.ekle(b0 + a, tepki('saskin', 0.5, j, besteci.kok + 12), 0.2, pan)
                     else: ef.ekle(b0 + a, mirilti(tur, 0.5, j, 'saskin'), 0.3, pan)
                 elif tip in ('el_salla', 'kollar_yukari', 'dans') and tur in ('flamingo', 'kus', 'civciv', 'baykus'):
                     ef.ekle(b0 + a, kanat(), 0.12, pan)
+                elif tip == 'dus':
+                    ef.ekle(b0 + a + 0.55 * 1, boing(), 0.3, pan)
                 elif tip in ('yuru', 'kos'):
+                    if aksanli: continue
                     adim = 0.35 if tip == 'yuru' else 0.2
                     tc = a
                     while tc < b - 0.05:
@@ -513,6 +522,7 @@ def main():
                     tc = a
                     while tc < b: ef.ekle(b0 + tc, vuus()[: int(0.2 * SR)], 0.05, pan); tc += 0.4
         for e in s.get('efektler', []):
+            if orkestra_ses is not None and e.get('tip') in ('sihir', 'zil', 'vurgu', 'davul'): continue  # orkestra karşılığı çalıyor
             f = EFEKTLER.get(e.get('tip'))
             if f: ef.ekle(b0 + float(e.get('an', 0)) * sure, f(), float(e.get('ses', 0.5)), float(e.get('pan', 0)))
     # başlık ve son kartı efektleri

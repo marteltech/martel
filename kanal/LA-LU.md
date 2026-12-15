@@ -9,11 +9,50 @@ Her bölüm yeni bir macera ve **tek bir öğretici kavram** (şekiller, renkler
 | | |
 |---|---|
 | Süre | ~7 dk (`"hedef_dk": 7`), 20-24 sahne |
-| Görüntü | 16:9, 4K (`node motor/render.js B video --4k`) |
+| Görüntü | Klasik çizgi film stili (`"stil": "klasik"`: mürekkep kontur, cel boyama, esneme-büzülme), 16:9, 4K, 24 fps (`node motor/render.js B video --4k`) |
 | Ses | İnsan sesi **yok**: konuşma, anlatıcı, şarkı, sözler, mırıltı yok (`"mirilti": false`). Altyazı/yazı yok. |
-| Müzik | Özgün enstrümantal çocuk orkestrası: marimba/ksilofon, piyano, flüt, hafif perküsyon, çanlar. Dizinin motifi `"seri": "lalu"` ile her bölümde aynıdır. |
+| Müzik | Özgün enstrümantal çocuk orkestrası: marimba/ksilofon, piyano, flüt, hafif perküsyon, çanlar. Dizinin motifi `"seri": "lalu"` ile her bölümde aynıdır; gerçek çalgı örnekleriyle çalınır (`motor/orkestra.py`). |
 | Açılış | Sabit dizi açılışı: gökkuşağı belirir, La ve Lu pırıltıyla çıkar, Lu zıplar, ikisi el sallar. |
 | Kapanış | Son sahnenin hâli; ikisi el sallar, kalpler ve pırıltılar. |
+
+## Klasik çizgi film ilkeleri (zorunlu)
+
+Görünüm: altın çağ sinema çizgi filmlerinin sıcaklığı + modern üretim kalitesi. Mürekkep konturlu, cel boyalı karakterler
+**boyalı (suluboya) dekor** üzerinde (`node motor/render.js B boya` her mekânı bir kez 4K boyar). Sıcak, nostaljik renkler.
+Motor `"stil": "klasik"` ile şunları **kendiliğinden** uygular; yazar ve animatör bunları sahneye yerleştirerek kullanır:
+
+| İlke | Motorda | Senaryoda nasıl tetiklenir |
+|---|---|---|
+| Esneme-büzülme | zıplama, iniş, şaşırma, düşme | `zipla`, `ifade: saskin`, `dus` |
+| Hazırlık (anticipation) | zıplamadan önce çömelme, koşudan önce geri yaylanma, şaşırmadan önce sinme | `zipla`, `yuru`/`kos`, `ifade: saskin` |
+| Devam eden hareket | kuyruk, kulak, boyun, atkı, şapka, kanat hızdan gecikmeli ve sönümlü sallanır | her hareket; özellikle `kos` sonrası durma |
+| Abartı | şaşırma "take"i, şakşak düşme + sersemleme yıldızları | `ifade: saskin`, `dus` (en az 2,5 sn) |
+| Zamanlama | yumuşak hızlanma/yavaşlama; durunca sallanıp oturma | süreleri müzik ölçüsüne göre ver |
+| İkincil hareket | göz kırpma, nefes, kuyruk sallama, şapka/atkı | kendiliğinden |
+| Yaylar | zıplama yayları, yürüyüşte baş/gövde salınımı | kendiliğinden |
+
+Kaçınılacaklar: uzun süre kıpırtısız duran karakter, aynı anda hiçbir şey olmayan sahne, hızlı karışık kesme.
+Her sahnede en az bir ana eylem ve bir tepki olsun (eylem → tepki → müzik vurgusu).
+
+## Kare hızı ve kalite (zorunlu)
+
+- **24 fps** (sinema) ya da daha akıcı hareket gerekirse **30 fps** (`--fps 30`); asla 12/15/18 değil. Her kare ayrı çizilir
+  (kare tekrarı, ara kare üretimi yok), kare aralığı sabittir.
+- 3840×2160 (`--4k`), 16:9. Kamera hareketleri yumuşak (`kamera.zoom_bas/zoom_bit`, yavaş yakınlaşma).
+
+## Müzik senkronu (mickey-mousing)
+
+Müzik hikâyeyi sürükler; önemli her eylemin kare hassasiyetinde çalgı karşılığı vardır (`motor/orkestra.py`, `aksan_uret`):
+
+| Eylem | Müzik vurgusu |
+|---|---|
+| Şaşırma (`ifade: saskin/korkmus`, `balon: unlem`) | kısa orkestra vurgusu: yaylılar + bakır + timpani |
+| Komik düşme (`dus`) / hayır (`hayir`) | trombon kayışı + tuba + timpani / trombon "vah-vah" |
+| Keşif (`balon: ampul/yildiz`, `gorun`, `sihir`, kapı yuvası dolması) | arp glissandosu + çanlar + çelesta |
+| Kovalamaca (`kos`) | giderek hızlanan pizzicato yaylılar |
+| Kutlama (`muzik: kutlama`, kapı açılışı) | tam orkestra, timpani rulosu |
+| Zıplama / yürüme | kalkışta ksilofon koşusu, inişte tahta + timpani / müzikli adımlar (La pizz, Lu ksilofon) |
+| Gülme, evet, ağlama, soru | ksilofon kıkırtısı, iki çan, obua inişi, klarnet sorusu |
 
 ## Karakterler (hiçbir bölümde değişmez)
 
@@ -63,3 +102,4 @@ Efektler: `sihir` (dönüşüm), `parilti`, `zil`, `su`, `kanat`, `boing`, `pop`
 | No | Başlık | Kavram |
 |---|---|---|
 | 002 | La & Lu ve Sihirli Şekil Kapısı / La & Lu and the Magic Shape Gate | Daire, kare, üçgen |
+| 003 | (yapımda) | Renkler |
