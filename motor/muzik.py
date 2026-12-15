@@ -12,7 +12,8 @@ Senaryo alanları (sahne başına):
   "sure": 4-20 sn (ölçüye yuvarlanır)
   "muzik": neseli | sakin | gizemli | uzgun | heyecanli | kutlama | komik
   "ortam": kuslar | circir | yagmur | ruzgar | dalga | yok   (verilmezse arka plandan seçilir)
-  "efektler": [{"tip": "pop|boing|parilti|vuus|zil|vurgu|davul|alkis|gulus", "an": 0-1}]
+  "efektler": [{"tip": "pop|boing|parilti|vuus|zil|vurgu|davul|alkis|kanat|su|sihir", "an": 0-1}]
+  Üst düzey "mirilti": false -> karakter mırıltısı yok; tepkiler (gülme, evet, hayır...) çalgı motifleriyle verilir.
 Karakter hareketlerinden efektler kendiliğinden eklenir (zıplama, balon, konuşma mırıltısı, gülme...).
 """
 import json, sys, wave, hashlib
@@ -342,7 +343,54 @@ def ortam(tip, sure, tohum):
             out = out * mod * (0.25 if tip == 'dalga' else 0.15)
     return out[:n] * zarf(n, 0.8, 0.8)
 
-EFEKTLER = {'pop': pop, 'boing': boing, 'parilti': parilti, 'vuus': vuus, 'zil': lambda: can(mtof(88), 1.5), 'vurgu': vurgu,
+# Sessiz (vokalsiz) diziler için: karakter tepkileri insan sesine benzemeyen çalgı motifleriyle verilir
+def tepki(mod, sure, tohum, kok=72):
+    rng = np.random.default_rng(tohum)
+    out = np.zeros(int(max(sure, 0.3) * SR) + SR, np.float32)
+    def koy(t, d, k=1.0):
+        i = int(t * SR)
+        if i < len(out): out[i:i+len(d)] += d[:len(out)-i] * k
+    if mod == 'gul':      # kıkırdama yerine yukarı koşan ksilofon
+        t = 0.0
+        while t < sure - 0.1:
+            for k, m in enumerate((0, 4, 7, 12)): koy(t + k * 0.07, marimba(mtof(kok + 12 + m), 0.3), 0.5)
+            t += 0.55
+    elif mod == 'evet':   # iki yükselen çan
+        koy(0, can(mtof(kok + 12), 0.8), 0.6); koy(0.18, can(mtof(kok + 19), 1.0), 0.6)
+    elif mod == 'hayir':  # iki inen tahta + marimba
+        koy(0, marimba(mtof(kok + 7), 0.4), 0.7); koy(0.0, tahta(900), 0.25); koy(0.22, marimba(mtof(kok + 1), 0.5), 0.7); koy(0.22, tahta(600), 0.25)
+    elif mod == 'agla':   # inen yumuşak piyano
+        for k, m in enumerate((7, 3, 0, -5)): koy(k * 0.32, piyano(mtof(kok + m), 1.2), 0.6)
+    elif mod == 'saskin': # hızla yükselen arp
+        for k in range(6): koy(k * 0.04, pizz(mtof(kok + [0, 4, 7, 12, 16, 19][k]), 0.4, 0.8), 0.5)
+    return out
+
+def kanat():
+    out = np.zeros(int(0.7*SR), np.float32)
+    b, a = signal.butter(2, [300 / (SR/2), 1800 / (SR/2)], 'band')
+    for k in range(3):
+        t = tt(0.14); d = signal.lfilter(b, a, gurultu(0.14, 20 + k)).astype(np.float32) * np.sin(np.pi * t / 0.14) ** 2 * 0.7
+        i = int(k * 0.2 * SR); out[i:i+len(d)] += d
+    return out
+
+def su():
+    out = np.zeros(int(0.9*SR), np.float32); rng = np.random.default_rng(11)
+    t = tt(0.5); b, a = signal.butter(2, [800 / (SR/2), 5000 / (SR/2)], 'band')
+    out[:len(t)] += (signal.lfilter(b, a, gurultu(0.5, 12)) * np.exp(-t * 9) * 0.6).astype(np.float32)
+    for k in range(8):
+        tc = tt(0.06); f = rng.uniform(900, 2200) * (1 + 2 * tc / 0.06)
+        d = (np.sin(2*np.pi*np.cumsum(f)/SR) * np.sin(np.pi*tc/0.06) * 0.25).astype(np.float32)
+        i = int(rng.uniform(0.05, 0.7) * SR); out[i:i+len(d)] += d[:len(out)-i]
+    return out
+
+def sihir():
+    out = np.zeros(int(2.2*SR), np.float32)
+    for k, m in enumerate((84, 88, 91, 96, 100, 103, 108)):
+        d = can(mtof(m), 1.4); i = int(k * 0.09 * SR); out[i:i+len(d)] += d[:len(out)-i] * 0.4
+    t = tt(2.2); out += (ped([mtof(72), mtof(76), mtof(79)], 2.2, 3) * 0.8)[:len(out)]
+    return out
+
+EFEKTLER = {'pop': pop, 'kanat': kanat, 'su': su, 'sihir': sihir, 'boing': boing, 'parilti': parilti, 'vuus': vuus, 'zil': lambda: can(mtof(88), 1.5), 'vurgu': vurgu,
             'davul': davul_ruloru, 'alkis': alkis}
 
 # ------------------------------------------------------------------ ana akış
@@ -371,7 +419,8 @@ def main():
     bolum = Path(sys.argv[1]).resolve()
     senaryo = json.loads((bolum / 'senaryo.json').read_text(encoding='utf-8'))
     tohum = int(hashlib.md5(senaryo.get('baslik', 'x').encode()).hexdigest()[:8], 16)
-    besteci = Besteci(tohum)
+    # dizi ("seri") verilmişse ana motif ve ton dizi boyunca aynı kalır: tanınır müzik kimliği
+    besteci = Besteci(int(hashlib.md5(senaryo['seri'].encode()).hexdigest()[:8], 16) if senaryo.get('seri') else tohum)
     sahneler = senaryo['sahneler']
     karakterler = senaryo.get('karakterler', {})
     klipler = senaryo.get('klipler', {})
@@ -421,11 +470,12 @@ def main():
         if s.get('hava') == 'yagmur': varsayilan_ortam = 'yagmur'
         ort = s.get('ortam', varsayilan_ortam)
         if ort and ort != 'yok': ef.ekle(b0, ortam(ort, sure, sg['i']), 0.8, 0)
+        vokalsiz = senaryo.get('mirilti') is False
         for o in s.get('oyuncular', []):
             tur = karakterler.get(o.get('karakter'), {}).get('tur', 'tavsan')
             pan = float(np.clip((o.get('x', 0.5) - 0.5) * 1.4, -0.8, 0.8))
             hs = o.get('hareketler', [])
-            if o.get('konusuyor'):
+            if o.get('konusuyor') and not vokalsiz:
                 ef.ekle(b0 + 0.3, mirilti(tur, sure - 0.6, hash(o['karakter']) & 0xffff), 0.35, pan)
             for j, h in enumerate(hs):
                 a, b = kare_zamani(h, sure)
@@ -435,14 +485,21 @@ def main():
                     for z in range(kez): ef.ekle(b0 + a + z * (b - a) / kez, boing(), 0.35, pan)
                 elif tip == 'balon': ef.ekle(b0 + a + 0.02, pop(), 0.45, pan)
                 elif tip in ('gorun', 'kaybol'): ef.ekle(b0 + a, parilti(j), 0.35, pan)
-                elif tip == 'konus': ef.ekle(b0 + a, mirilti(tur, max(0.2, b - a), j + len(tur)), 0.35, pan)
-                elif tip in ('gul', 'evet', 'hayir', 'agla'): ef.ekle(b0 + a, mirilti(tur, max(0.3, b - a), j, tip), 0.32, pan)
-                elif tip == 'ifade' and h.get('ifade') == 'saskin': ef.ekle(b0 + a, mirilti(tur, 0.5, j, 'saskin'), 0.3, pan)
+                elif tip == 'konus':
+                    if not vokalsiz: ef.ekle(b0 + a, mirilti(tur, max(0.2, b - a), j + len(tur)), 0.35, pan)
+                elif tip in ('gul', 'evet', 'hayir', 'agla'):
+                    if vokalsiz: ef.ekle(b0 + a, tepki(tip, max(0.3, b - a), j, besteci.kok + 12), 0.22, pan)
+                    else: ef.ekle(b0 + a, mirilti(tur, max(0.3, b - a), j, tip), 0.32, pan)
+                elif tip == 'ifade' and h.get('ifade') == 'saskin':
+                    if vokalsiz: ef.ekle(b0 + a, tepki('saskin', 0.5, j, besteci.kok + 12), 0.2, pan)
+                    else: ef.ekle(b0 + a, mirilti(tur, 0.5, j, 'saskin'), 0.3, pan)
+                elif tip in ('el_salla', 'kollar_yukari', 'dans') and tur in ('flamingo', 'kus', 'civciv', 'baykus'):
+                    ef.ekle(b0 + a, kanat(), 0.12, pan)
                 elif tip in ('yuru', 'kos'):
                     adim = 0.35 if tip == 'yuru' else 0.2
                     tc = a
                     while tc < b - 0.05:
-                        ef.ekle(b0 + tc, tahta(260 if tur in ('ayi', 'fil') else 420), 0.06, pan); tc += adim
+                        ef.ekle(b0 + tc, tahta(260 if tur in ('ayi', 'fil') else (560 if tur == 'flamingo' else 420)), 0.06, pan); tc += adim
                 elif tip == 'uc':
                     tc = a
                     while tc < b: ef.ekle(b0 + tc, vuus()[: int(0.2 * SR)], 0.05, pan); tc += 0.4

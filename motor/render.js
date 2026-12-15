@@ -2,7 +2,7 @@
 /*
  * Kullanım:
  *   node motor/render.js <bolum> onizleme [--kareler "0:0.5,3:0.2,baslik:0.5,son:0.5"]  -> onizleme/*.png + onizleme/kontak.png
- *   node motor/render.js <bolum> video [--isci 4] [--fps 24]                            -> cikti/video_sessiz.mp4 (zamanlama.json gerekir)
+ *   node motor/render.js <bolum> video [--isci 4] [--fps 24] [--4k]                     -> cikti/video_sessiz.mp4 (zamanlama.json gerekir; --4k: 3840x2160)
  *   node motor/render.js <bolum> kapak                                                  -> cikti/kapak.png (1280x720)
  *
  * zamanlama.json segment tipleri: baslik, sahne (i), son, klip (dosya: yapay zekâ videosu, bölüm klasörüne göre)
@@ -21,6 +21,9 @@ const secenek = (ad, vars) => { const i = rest.indexOf('--' + ad); return i >= 0
 const senaryo = JSON.parse(fs.readFileSync(path.join(BOLUM, 'senaryo.json'), 'utf8'));
 senaryo._kok = 'file://' + BOLUM + '/';
 const FPS = +secenek('fps', 24);
+// --4k: 3840x2160 çıktı (sahne 1920x1080 koordinatında çizilir, 2 kat piksel yoğunluğuyla yakalanır)
+const OLCEK = rest.includes('--4k') ? 2 : 1;
+const GEN = 1920 * OLCEK, YUK = 1080 * OLCEK;
 const X264 = ['-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', String(FPS)];
 
 function zamanlamaOku() {
@@ -35,7 +38,7 @@ function zamanlamaOku() {
 }
 
 async function sayfaAc(tarayici) {
-  const sayfa = await tarayici.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  const sayfa = await tarayici.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: mod === 'video' ? OLCEK : 1 });
   const hatalar = [];
   sayfa.on('pageerror', (e) => hatalar.push(String(e)));
   sayfa.on('console', (m) => { if (m.type() === 'error') hatalar.push(m.text()); });
@@ -149,7 +152,7 @@ async function video() {
         const s = is.seg;
         const sure = is.kare / FPS;
         execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(s.kirp || 0), '-i', path.join(BOLUM, s.dosya), '-t', String(sure), '-an',
-          '-vf', `scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=${FPS},tpad=stop_mode=clone:stop_duration=2,fade=t=in:st=0:d=0.5,fade=t=out:st=${Math.max(0, sure - 0.6)}:d=0.6`,
+          '-vf', `scale=${GEN}:${YUK}:force_original_aspect_ratio=increase,crop=${GEN}:${YUK},fps=${FPS},tpad=stop_mode=clone:stop_duration=2,fade=t=in:st=0:d=0.5,fade=t=out:st=${Math.max(0, sure - 0.6)}:d=0.6`,
           '-frames:v', String(is.kare), ...X264, is.dosya]);
         bitenKare += is.kare;
         continue;

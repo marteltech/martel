@@ -18,6 +18,9 @@ Her bölüm `bolumler/NNN-kisa-ad/senaryo.json` dosyasıyla tanımlanır. `node 
 | `son_muzik` | hayır | Kapanış kartının müziği (varsayılan `kutlama`). |
 | `klipler` | hayır | Yapay zekâ ile sinematik açılış/kapanış planı (aşağıda). |
 | `kapak_sahne`, `kapak_an` | hayır | Kapak resmi için sahne indeksi (0'dan) ve o sahnedeki an (0-1). |
+| `seri` | hayır | Dizi kimliği (ör. `"lalu"`). Ana müzik motifi dizi boyunca aynı kalır; `lalu` için açılış kartı La ve Lu'nun gökkuşağı önünde el sallamasıdır. Bkz. `kanal/LA-LU.md`. |
+| `hedef_dk` | hayır | Hedef süre (dk). Verilirse doğrulayıcı hedef ± 1 dk arası kabul eder (yoksa 2-5 dk). |
+| `mirilti` | hayır | `false`: karakter mırıltısı yok; gülme/evet/hayır/şaşkınlık tepkileri çalgı motifleriyle (ksilofon, çan, piyano) verilir. La & Lu'da zorunlu. |
 
 ## Karakterler
 
@@ -28,7 +31,9 @@ Her bölüm `bolumler/NNN-kisa-ad/senaryo.json` dosyasıyla tanımlanır. `node 
 }
 ```
 
-- **tur**: `tavsan, ayi, tilki, kedi, kopek, kirpi, sincap, kaplumbaga, kurbaga, kus, civciv, baykus, fil, cocuk`
+- **tur**: `tavsan, ayi, tilki, kedi, kopek, kirpi, sincap, kaplumbaga, kurbaga, kus, civciv, baykus, fil, zurafa, flamingo, cocuk`
+- `zurafa` ve `flamingo` özel gövdelidir (uzun boyun, büyük kirpikli gözler). `zurafa` `aksesuar: ["atki", "canta"]` destekler (`canta_renk`);
+  `flamingo` `aksesuar: ["sapka"]` ile çiçekli hasır şapka takar (bant/çiçek rengi `aksesuar_renk`), dururken tek ayak üstünde durur (`tek_ayak: false` kapatır).
 - **renk**, **gobek**, **goz_renk**: `#rrggbb`. **aksesuar**: `fiyonk, sapka, atki, gozluk, canta` (+ `aksesuar_renk`).
 - **cocuk** için: `sac_tipi` (`kisa, uzun, atkuyrugu`), `sac`, `kiyafet`, `pantolon`, `renk` (ten).
 - **olcek**: boyut çarpanı. **kurk**: `false` ise tüy dokusu kapatılır.
@@ -62,7 +67,8 @@ Her bölüm `bolumler/NNN-kisa-ad/senaryo.json` dosyasıyla tanımlanır. `node 
 - **muzik**: sahnenin duygusu → `neseli, sakin, gizemli, uzgun, heyecanli, kutlama, komik`. Müzik hikâyenin
   anlatıcısıdır: duygu değiştiğinde müzik de değişir (geçişte otomatik arp süslemesi çalar).
 - **ortam** (isteğe bağlı): `kuslar, circir, yagmur, ruzgar, dalga, yok`. Verilmezse arka plana göre seçilir.
-- **efektler** (isteğe bağlı): `[{ "tip": ..., "an": 0-1, "ses": 0-1 }]`; tipler: `pop, boing, parilti, vuus, zil, vurgu, davul, alkis`.
+- **efektler** (isteğe bağlı): `[{ "tip": ..., "an": 0-1, "ses": 0-1 }]`; tipler: `pop, boing, parilti, vuus, zil, vurgu, davul, alkis, kanat, su, sihir`.
+  `sihir` büyülü çan dizisi (kapı açılması, dönüşüm), `su` su sıçraması, `kanat` kanat çırpma.
   `vurgu` dramatik bir an için büyük akor; `davul` gerilim; `alkis` sevinç.
 - **arkaplan**: `cayir, orman, bahce, koy, dag, deniz, kar, ev_ici` (vektör dekor; yapay zekâ görseli yoksa kullanılır).
 - **zaman**: `sabah, gunduz, aksam, gece` · **hava**: `"", yagmur, kar, yaprak`
@@ -83,7 +89,14 @@ Her bölüm `bolumler/NNN-kisa-ad/senaryo.json` dosyasıyla tanımlanır. `node 
 
 ### Nesneler
 
-`agac, elma_agaci, cam, ev, cicek, mantar, kaya, cali, cit, havuc, elma, sepet, bal, fener, kardan_adam, gol, yatak, masa, top, kelebek, yildiz, gokkusagi, kopru`
+`agac, elma_agaci, cam, ev, cicek, mantar, kaya, cali, cit, havuc, elma, sepet, bal, fener, kardan_adam, gol, yatak, masa, top, kelebek, yildiz, gokkusagi, daire, kare, ucgen, sekil_kapisi, kopru`
+
+Eğitici nesneler:
+- `daire`, `kare`, `ucgen`: gülen yüzlü parlak şekiller (varsayılan renkler kırmızı / mavi / sarı; `renk` ile değişir).
+  `yuzer: true` havada süzülür, `yuz: false` yüzsüz. Balon içeriği ve `tasi` nesnesi olarak da kullanılabilir.
+- `sekil_kapisi`: üç yuvalı (daire, kare, üçgen) büyülü ahşap kapı. `dolu: ["daire"]` baştan dolu yuvalar;
+  `dolu_an: {"kare": 0.6}` yuva sahnenin o anında "pop" ile dolar; `parla: "ucgen"` boş yuva ışıldar (sıradaki görev);
+  `acik_an: 0.8` kapı altın ışıkla açılır. Sahneler arası süreklilik için önceki sahnede dolan yuvaları `dolu` listesine yazın.
 
 ## Oyuncular ve hareketler
 

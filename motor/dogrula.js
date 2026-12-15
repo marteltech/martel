@@ -17,7 +17,7 @@ const aralik = (v, a, b, yer) => { if (v != null && (typeof v !== 'number' || v 
 
 const MUZIKLER = ['neseli', 'sakin', 'gizemli', 'uzgun', 'heyecanli', 'kutlama', 'komik'];
 const ORTAMLAR = ['kuslar', 'circir', 'yagmur', 'ruzgar', 'dalga', 'yok'];
-const EFEKTLER = ['pop', 'boing', 'parilti', 'vuus', 'zil', 'vurgu', 'davul', 'alkis'];
+const EFEKTLER = ['pop', 'boing', 'parilti', 'vuus', 'zil', 'vurgu', 'davul', 'alkis', 'kanat', 'su', 'sihir'];
 const BPM = { neseli: 104, sakin: 72, gizemli: 80, uzgun: 64, heyecanli: 132, kutlama: 116, komik: 112 };
 for (const alan of ['baslik', 'ders', 'karakterler', 'sahneler']) if (!s[alan]) hatalar.push(`"${alan}" alanı eksik`);
 bilinmeyen(s.son_muzik, MUZIKLER, 'son_muzik');
@@ -37,7 +37,12 @@ for (const [id, k] of Object.entries(karakterler)) {
 }
 
 const sahneler = s.sahneler || [];
-if (sahneler.length < 6 || sahneler.length > 16) uyarilar.push(`Sahne sayısı ${sahneler.length}; 8-14 arası önerilir.`);
+// "hedef_dk" verilirse (ör. 7) süre sınırları ona göre: hedef ± 1 dk; yoksa 2-5 dk
+const hedef = typeof s.hedef_dk === 'number' ? s.hedef_dk : null;
+const enAz = hedef ? (hedef - 1) * 60 : 120, enCok = hedef ? (hedef + 1) * 60 : 300;
+const sahneUst = hedef ? Math.max(16, Math.round(hedef * 3.5)) : 16;
+if (sahneler.length < 6 || sahneler.length > sahneUst) uyarilar.push(`Sahne sayısı ${sahneler.length}; ${hedef ? `${Math.round(hedef * 2.5)}-${sahneUst}` : '8-14'} arası önerilir.`);
+if (s.mirilti !== false && s.seri === 'lalu') hatalar.push('La & Lu dizisinde insan sesine benzeyen hiçbir ses olmamalı: "mirilti": false ekleyin.');
 let toplamSure = 0;
 const kullanilan = new Set();
 sahneler.forEach((sh, i) => {
@@ -102,8 +107,9 @@ for (const id of Object.keys(karakterler)) if (!kullanilan.has(id)) uyarilar.pus
 // süre: sahneler (ölçüye yuvarlanmış) + açılış ~5 sn + kapanış ~6 sn + klipler
 const klipSure = Object.keys(s.klipler || {}).length * 8;
 const tahmin = toplamSure + 11 + klipSure;
-if (tahmin < 120) uyarilar.push(`Toplam süre ${(tahmin / 60).toFixed(1)} dk; hedef 2-5 dk (3 dk civarı ideal). Sahne süresi ekleyin.`);
-if (tahmin > 300) hatalar.push(`Toplam süre ${(tahmin / 60).toFixed(1)} dk; 5 dakikayı aşıyor.`);
+if (tahmin < enAz) uyarilar.push(`Toplam süre ${(tahmin / 60).toFixed(1)} dk; hedef ${hedef ? hedef + ' dk' : '2-5 dk (3 dk civarı ideal)'}. Sahne süresi ekleyin.`);
+if (tahmin > enCok) hatalar.push(`Toplam süre ${(tahmin / 60).toFixed(1)} dk; ${(enCok / 60).toFixed(0)} dakikayı aşıyor.`);
+if (s.mirilti === false) sahneler.forEach((sh, i) => (sh.oyuncular || []).forEach((o) => { if (o.konusuyor || (o.hareketler || []).some((h) => h.tip === 'konus')) uyarilar.push(`sahneler[${i}]: "mirilti": false iken "konus"/"konusuyor" ses çıkarmaz, yalnızca ağız oynar; jestle anlatmayı tercih edin`); }));
 const bayt = JSON.stringify(s);
 if (/"(baslik_anlatimi|son_anlatimi|anlatim_hizi|kapak_yazisi)"/.test(bayt)) uyarilar.push('Eski anlatım alanları (baslik_anlatimi, son_anlatimi, anlatim_hizi, kapak_yazisi) artık kullanılmıyor; silin.');
 

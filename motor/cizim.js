@@ -367,8 +367,75 @@
       renkler.forEach((rk, i) => { const rr = 420 - i * 26; g += `<path d="M${-rr} 0 A ${rr} ${rr} 0 0 1 ${rr} 0" stroke="${rk}" stroke-width="27" fill="none"/>`; });
       return g + '</g>';
     },
+    // ---- eğitici şekiller (yüzlü, parlak): daire, kare, ucgen. "yuz": false ile yüzsüz
+    daire: (o, c) => sekilCiz('daire', o, c),
+    kare: (o, c) => sekilCiz('kare', o, c),
+    ucgen: (o, c) => sekilCiz('ucgen', o, c),
+    // sihirli şekil kapısı: üç yuva (daire, kare, ucgen). "dolu": ["daire"] baştan dolu yuvalar,
+    // "dolu_an": {"kare": 0.6} sahnenin o anında yuvaya oturur, "parla": "ucgen" yuva ışıldar, "acik_an": 0.8 kapı açılır (ışık)
+    sekil_kapisi: (o, c) => sekilKapisi(o, c),
     kopru: (o, c) => `<g transform="translate(${f1(o.px)} ${f1(o.py)}) scale(${f1(o.s * 100) / 100})"><ellipse cx="0" cy="0" rx="260" ry="40" fill="${ton('#5c9fbf', c.isik)}"/><path d="M-220 -10 Q 0 -120 220 -10 L220 10 Q 0 -96 -220 10 Z" fill="${ton('#a1662f', c.isik)}"/><path d="M-200 -40 Q 0 -150 200 -40" stroke="${ton('#8d5a3b', c.isik)}" stroke-width="10" fill="none"/><path d="M-160 -12 V-62 M-80 -50 V-100 M0 -66 V-116 M80 -50 V-100 M160 -12 V-62" stroke="${ton('#8d5a3b', c.isik)}" stroke-width="8"/></g>`,
   };
+
+
+  const SEKIL_RENK = { daire: '#ef4444', kare: '#3b82f6', ucgen: '#facc15' };
+  function sekilYol(tur, r) {
+    if (tur === 'daire') return `<circle cx="0" cy="0" r="${r}"/>`;
+    if (tur === 'kare') return `<rect x="${-r * 0.9}" y="${-r * 0.9}" width="${r * 1.8}" height="${r * 1.8}" rx="${r * 0.22}"/>`;
+    return `<path d="M0 ${f1(-r * 1.08)} L${f1(r * 1.05)} ${f1(r * 0.78)} L${f1(-r * 1.05)} ${f1(r * 0.78)} Z" stroke-linejoin="round" stroke-width="${f1(r * 0.24)}"/>`;
+  }
+  function sekilCiz(tur, o, c) {
+    const renk = ton(o.renk || SEKIL_RENK[tur], c.isik * 0.5), r = 46;
+    const zip = o.yuzer ? Math.sin(c.t * 2.2 + o.px * 0.01) * 10 : 0;
+    const yuz = o.yuz !== false;
+    let g = `<g transform="translate(${f1(o.px)} ${f1(o.py)}) scale(${f1(o.s * 100) / 100})">`;
+    if (!o.yuzer && !o.yuvada) g += `<ellipse cx="0" cy="2" rx="${r}" ry="9" fill="#000" opacity="0.15"/>`;
+    g += `<g transform="translate(0 ${f1(-r - 4 + zip + (o.yuvada ? r + 4 : 0))})">`;
+    if (o.parla) g += `<circle r="${r * 1.9}" fill="url(#gunesP)" opacity="${f1(0.6 + 0.3 * Math.sin(c.t * 5))}"/>`;
+    g += `<g fill="${G(renk)}" stroke="${G(renk)}">${sekilYol(tur, r)}</g>`;
+    g += `<g fill="#fff" stroke="#fff" opacity="0.35" transform="translate(${-r * 0.3} ${-r * 0.32}) scale(0.28)">${sekilYol('daire', r)}</g>`;
+    if (yuz) {
+      const ey = tur === 'ucgen' ? 10 : -6, kirp = ((c.t + o.px * 0.003) % 3) < 0.12;
+      g += kirp ? `<path d="M-20 ${ey} h12 M8 ${ey} h12" stroke="#2b1d16" stroke-width="4" stroke-linecap="round"/>`
+        : `<circle cx="-14" cy="${ey}" r="7" fill="#2b1d16"/><circle cx="14" cy="${ey}" r="7" fill="#2b1d16"/><circle cx="-12" cy="${ey - 3}" r="2.5" fill="#fff"/><circle cx="16" cy="${ey - 3}" r="2.5" fill="#fff"/>`;
+      g += `<path d="M-10 ${ey + 14} Q 0 ${ey + 24} 10 ${ey + 14}" stroke="#2b1d16" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="-26" cy="${ey + 12}" rx="7" ry="4" fill="#ff8a80" opacity="0.6"/><ellipse cx="26" cy="${ey + 12}" rx="7" ry="4" fill="#ff8a80" opacity="0.6"/>`;
+    }
+    return g + '</g></g>';
+  }
+  function sekilKapisi(o, c) {
+    const p = c.p != null ? c.p : 0;
+    const dolu = new Set([].concat(o.dolu || []));
+    const an = o.dolu_an || {};
+    const acik = o.acik_an != null ? clamp((p - o.acik_an) / 0.12, 0, 1) : (dolu.size >= 3 && o.acik ? 1 : 0);
+    const odun = ton('#a86b3c', c.isik), odunK = ton('#7a4a26', c.isik);
+    let g = `<g transform="translate(${f1(o.px)} ${f1(o.py)}) scale(${f1(o.s * 100) / 100})">`;
+    g += `<ellipse cx="0" cy="4" rx="330" ry="30" fill="#000" opacity="0.15"/>`;
+    if (acik > 0) g += `<circle cx="0" cy="-260" r="${f1(300 + 40 * Math.sin(c.t * 3))}" fill="url(#gunesP)" opacity="${f1(acik)}"/>`;
+    // direkler ve kemer
+    g += `<rect x="-300" y="-430" width="56" height="430" rx="18" fill="${G(odun)}"/><rect x="244" y="-430" width="56" height="430" rx="18" fill="${G(odun)}"/>`;
+    g += `<path d="M-310 -420 Q 0 -560 310 -420 L310 -380 Q 0 -515 -310 -380 Z" fill="${G(odunK)}"/>`;
+    for (const [x, y, rk] of [[-250, -470, '#ef4444'], [0, -500, '#facc15'], [250, -470, '#3b82f6'], [-130, -495, '#22c55e'], [130, -495, '#a855f7']]) g += `<circle cx="${x}" cy="${y}" r="13" fill="${rk}"/><circle cx="${x - 4}" cy="${y - 4}" r="4" fill="#fff" opacity="0.6"/>`;
+    // pano
+    g += `<rect x="-250" y="-360" width="500" height="250" rx="34" fill="${G(ton('#c98a52', c.isik))}" stroke="${odunK}" stroke-width="10"/>`;
+    g += `<path d="M-240 -300 H240 M-240 -230 H240 M-240 -160 H240" stroke="${odunK}" stroke-width="3" opacity="0.35"/>`;
+    // yaprak süsleri
+    for (const [x, y, a] of [[-280, -400, -30], [-250, -385, 20], [280, -400, 30], [250, -385, -20]]) g += `<ellipse cx="${x}" cy="${y}" rx="28" ry="12" fill="${ton('#4caf50', c.isik)}" transform="rotate(${a} ${x} ${y})"/>`;
+    const yuvalar = [['daire', -160], ['kare', 0], ['ucgen', 160]];
+    for (const [tur, x] of yuvalar) {
+      const y = -235;
+      let oran = dolu.has(tur) ? 1 : 0;
+      if (an[tur] != null) oran = clamp((p - an[tur]) / 0.06, 0, 1);
+      const parla = o.parla === tur && oran < 1;
+      if (parla) g += `<g transform="translate(${x} ${y})"><circle r="${f1(78 + 8 * Math.sin(c.t * 6))}" fill="url(#gunesP)"/></g>`;
+      g += `<g transform="translate(${x} ${y})" fill="${ton('#5b3a1e', c.isik)}" stroke="${ton('#5b3a1e', c.isik)}">${sekilYol(tur, 50)}</g>`;
+      g += `<g transform="translate(${x} ${y})" fill="none" stroke="${parla ? '#fff59d' : ton('#e8c08f', c.isik)}" stroke-width="${parla ? 8 : 5}" stroke-dasharray="${parla ? '14 10' : '0'}" opacity="0.9">${sekilYol(tur, 56).replace(/stroke-width="[^"]*"/, '')}</g>`;
+      if (oran > 0) {
+        const pop = oran < 1 ? 1.25 * Math.sin(oran * Math.PI * 0.75) / Math.sin(Math.PI * 0.75) : 1;
+        g += `<g transform="translate(${x} ${y}) scale(${f1(pop * 100) / 100})">${sekilCiz(tur, { px: 0, py: 0, s: 0.96, yuvada: true, parla: acik > 0 }, c)}</g>`;
+      }
+    }
+    return g + '</g>';
+  }
 
   // ---------- karakterler ----------
   const TURLER = {
@@ -385,6 +452,8 @@
     civciv: { renk: '#ffe14d', gobek: '#fff59d', ic: '#ffe14d', kulak: 'yok', kuyruk: 'yok', burun: '#ff9800', olcek: 0.5, gaga: true, kanat: true },
     baykus: { renk: '#8d6e63', gobek: '#d7ccc8', ic: '#5d4037', kulak: 'tuy', kuyruk: 'kus', burun: '#ffb300', olcek: 0.85, gaga: true, kanat: true, buyuk_goz: true, goz: '#e0a800' },
     fil: { renk: '#90a4ae', gobek: '#b0bec5', ic: '#f8bbd0', kulak: 'fil', kuyruk: 'kisa', burun: '#78909c', olcek: 1.35, hortum: true },
+    zurafa: { renk: '#f7c234', gobek: '#fde6a4', ic: '#f6a7a0', kulak: 'yok', kuyruk: 'yok', burun: '#6d3f1f', olcek: 1.0, ozel: 'zurafa', benek: '#b8692a', toynak: '#6b3c1c', yele: '#8a4a22', goz: '#6b3e1e', bas_ust: 590 },
+    flamingo: { renk: '#f77fae', gobek: '#ffc1d8', ic: '#f77fae', kulak: 'yok', kuyruk: 'yok', burun: '#2b2523', olcek: 0.9, ozel: 'flamingo', bacak: '#f06a9c', goz: '#5a3424', bas_ust: 610 },
     cocuk: { renk: '#f1c27d', gobek: '#f1c27d', ic: '#e0a96d', kulak: 'insan', kuyruk: 'yok', burun: '#e0a96d', olcek: 1.15, insan: true, kiyafet: '#ef5350', pantolon: '#3f51b5', sac: '#4e342e', sac_tipi: 'kisa', goz: '#5a3a1e' },
   };
 
@@ -504,6 +573,8 @@
     const durum = st.ifade || 'normal';
     let s = '';
 
+    if (tp.ozel === 'zurafa') return zurafaGovde(d, tp, st);
+    if (tp.ozel === 'flamingo') return flamingoGovde(d, tp, st);
     if (tp.gaga) return kusGovde(d, tp, st, renk, bak, t, bob, nefes, kirp, durum, titre);
 
     // gölge
@@ -643,6 +714,190 @@
     return s + '</g>';
   }
 
+  // ---------- La & Lu dizisi: zürafa ve flamingo (özel gövdeler) ----------
+  // Her ikisi de sağa bakacak biçimde çizilir; yön için tüm gövde scale(bak,1) ile aynalanır.
+  function kirpikler(x, y, rx, yan) {
+    // yan: -1 sol göz (kirpikler sola), 1 sağ göz
+    const ux = x + yan * rx * 0.78, uy = y - rx * 0.62;
+    return `<path d="M${f1(ux)} ${f1(uy)} l ${yan * 9} -7 M${f1(ux - yan * rx * 0.3)} ${f1(uy - rx * 0.32)} l ${yan * 6} -10" stroke="#2b1d16" stroke-width="4" stroke-linecap="round"/>`;
+  }
+  function gozCifti(x1, x2, y, durum, kirp, irisRenk, buyuk, gul) {
+    // bu dizide "mutlu" gözler açık ve parlak kalır (büyük, canlı gözler); kahkahada (gul) kapanır
+    const gd = durum === 'mutlu' && !gul ? 'normal' : durum;
+    let s = goz(x1, y, gd, 1, buyuk, kirp, irisRenk) + goz(x2, y, gd, 1, buyuk, kirp, irisRenk);
+    if (!kirp && gd !== 'uyuyor' && gd !== 'mutlu') s += kirpikler(x1, y, buyuk ? 22 : 16, -1) + kirpikler(x2, y, buyuk ? 22 : 16, 1);
+    if (gd === 'normal' && durum === 'mutlu') s += `<path d="M${x1 - 20} ${y + 20} Q ${x1} ${y + 12} ${x1 + 20} ${y + 20} M${x2 - 20} ${y + 20} Q ${x2} ${y + 12} ${x2 + 20} ${y + 20}" stroke="#000" stroke-opacity="0.18" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    if (durum === 'uzgun') s += `<path d="M${x1 - 18} ${y - 30} L${x1 + 10} ${y - 36} M${x2 - 10} ${y - 36} L${x2 + 18} ${y - 30}" stroke="#2b1d16" stroke-width="5" stroke-linecap="round"/>`;
+    if (durum === 'kizgin') s += `<path d="M${x1 - 18} ${y - 38} L${x1 + 10} ${y - 28} M${x2 - 10} ${y - 28} L${x2 + 18} ${y - 38}" stroke="#2b1d16" stroke-width="6" stroke-linecap="round"/>`;
+    if (durum === 'saskin' || durum === 'korkmus') s += `<path d="M${x1 - 18} ${y - 40} Q ${x1} ${y - 50} ${x1 + 14} ${y - 40} M${x2 - 14} ${y - 40} Q ${x2} ${y - 50} ${x2 + 18} ${y - 40}" stroke="#2b1d16" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    return s;
+  }
+  // kol/kanat açıları (karakterGovde ile aynı mantık: negatif = öne/yukarı)
+  function kolAcilari(st, t, yur) {
+    let on = st.yuruyor ? -Math.sin(yur) * 22 : -Math.sin(t * 2 + st.faz) * 3 - 6;
+    let arka = st.yuruyor ? Math.sin(yur) * 22 : Math.sin(t * 2 + st.faz) * 3 - 4;
+    if (st.el_salla) on = -150 + Math.sin(t * 12) * 22;
+    if (st.kollar_yukari) { on = -165; arka = -150; }
+    if (st.dans) { on = -120 + Math.sin(t * 6) * 40; arka = -110 + Math.sin(t * 6 + 1) * 40; }
+    if (st.isaret) on = -88 + Math.sin(t * 3) * 3;
+    if (st.saril) { on = -75; arka = -68; }
+    if (st.tasi) { on = -42; arka = -36; }
+    if (st.agla) { on = -150; arka = -140; }
+    return { on, arka };
+  }
+
+  function zurafaGovde(d, tp, st) {
+    const t = st.t, bak = st.yon;
+    const renk = d.renk || tp.renk, acik = d.gobek || tp.gobek, benek = tp.benek, toynak = tp.toynak;
+    const yur = st.yuruyor ? st.adim : 0;
+    const bob = (st.yuruyor ? -Math.abs(Math.sin(yur)) * 10 : 0) + (st.gul ? -Math.abs(Math.sin(t * 12)) * 6 : 0);
+    const titre = st.titre ? Math.sin(t * 40) * 3 : (st.agla ? Math.sin(t * 22) * 1.5 : 0);
+    const dans = st.dans ? Math.sin(t * 6) * 7 : 0;
+    const nefes = Math.sin(t * 2.2 + st.faz) * 0.012;
+    const kirp = ((t + st.faz * 3) % 3.6) < 0.13;
+    const durum = st.ifade || 'normal';
+    const ak = [].concat(d.aksesuar || []);
+    const { on, arka } = kolAcilari(st, t, yur);
+    const solA = st.yuruyor ? Math.max(0, Math.sin(yur)) * 18 : 0, sagA = st.yuruyor ? Math.max(0, Math.sin(yur + Math.PI)) * 18 : 0;
+    const B = (cx, cy, rx, ry, a = 0) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${benek}" transform="rotate(${a} ${cx} ${cy})"/>`;
+    const bacak = (x, kalk, koyu) => `<g transform="translate(0 ${f1(-kalk)})"><path d="M${x - 15} -128 Q ${x - 17} -60 ${x - 14} -14 L${x + 14} -14 Q ${x + 17} -60 ${x + 15} -128 Z" fill="${G(ton(renk, koyu))}"/>${B(x - 2, -80, 7, 9, 10)}<path d="M${x - 17} -18 Q ${x - 19} 0 ${x - 6} 0 L${x + 20} 0 Q ${x + 24} -4 ${x + 17} -18 Z" fill="${G(toynak)}"/></g>`;
+    const kol = (x, y, aci, koyu) => `<g transform="rotate(${f1(aci)} ${x} ${y})"><rect x="${x - 12}" y="${y - 6}" width="24" height="84" rx="12" fill="${G(ton(renk, koyu))}"/>${B(x + 1, y + 34, 6, 7)}<path d="M${x - 13} ${y + 68} Q ${x - 14} ${y + 88} ${x} ${y + 90} Q ${x + 14} ${y + 88} ${x + 13} ${y + 68} Z" fill="${G(toynak)}"/></g>`;
+    let s = `<ellipse cx="0" cy="2" rx="${f1(84 * st.golge)}" ry="${f1(18 * st.golge)}" fill="url(#golgeG)"/>`;
+    s += `<g transform="scale(${bak} 1)"><g transform="translate(${f1(titre)} 0) rotate(${f1(dans * 0.6)} 0 -60)">`;
+    // kuyruk
+    const ks = Math.sin(t * 3.5) * 12;
+    s += `<g transform="rotate(${f1(ks)} -50 -150)"><path d="M-50 -150 Q -86 -130 -92 -84" stroke="${ton(renk, -0.1)}" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="-93" cy="-74" rx="13" ry="20" fill="${G(toynak)}"/></g>`;
+    // arka bacak ve sırt çantası
+    s += bacak(-26, solA, -0.12);
+    s += `<g transform="translate(0 ${f1(bob)})">`;
+    if (ak.includes('canta')) {
+      const cr = d.canta_renk || '#2f78c4';
+      s += `<g transform="rotate(-8 -64 -200)"><rect x="-104" y="-262" width="66" height="92" rx="20" fill="${G(cr)}"/><rect x="-98" y="-214" width="54" height="40" rx="12" fill="${ton(cr, 0.12)}"/><path d="M-100 -238 h58" stroke="${ton(cr, -0.3)}" stroke-width="4"/><path d="M-71 -206 l5 10 11 1 -8 7 3 11 -11 -6 -10 6 3 -11 -8 -7 11 -1 Z" fill="#ffd54f" stroke="#f9a825" stroke-width="2" stroke-linejoin="round"/></g>`;
+    }
+    s += kol(-22, -236, arka, -0.1);
+    // gövde
+    s += `<g transform="scale(1 ${f1((1 + nefes) * 1000) / 1000})" transform-origin="0 -90">`;
+    s += `<ellipse cx="0" cy="-165" rx="64" ry="84" fill="${G(renk)}"/>`;
+    s += `<ellipse cx="18" cy="-150" rx="36" ry="58" fill="${G(acik)}"/>`;
+    s += B(-36, -196, 15, 12, -10) + B(-44, -140, 11, 13, 20) + B(-18, -110, 15, 11, 5) + B(-20, -236, 11, 9) + B(-50, -100, 7, 8);
+    s += '</g>';
+    s += bacak(24, sagA, 0);
+    // boyun (hafif öne eğik) + yele
+    s += `<path d="M-36 -222 C -30 -300 -18 -360 -8 -412 L46 -404 C 40 -352 38 -292 40 -222 Z" fill="${G(renk, 'dikey')}"/>`;
+    s += `<path d="M-36 -222 C -30 -300 -18 -360 -8 -412 L4 -410 C -6 -360 -16 -300 -20 -222 Z" fill="${ton(renk, -0.14)}" opacity="0.5"/>`;
+    s += B(6, -262, 14, 11, -8) + B(24, -306, 11, 10) + B(-6, -318, 9, 11) + B(16, -350, 10, 9) + B(30, -384, 7, 7) + B(-2, -380, 7, 8);
+    s += `<path d="M-37 -236 C -31 -300 -20 -360 -10 -414" stroke="${tp.yele}" stroke-width="13" fill="none" stroke-linecap="round" stroke-dasharray="1 15"/><path d="M-35 -236 C -29 -300 -18 -360 -8 -414" stroke="${ton(tp.yele, 0.1)}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+    // atkı
+    if (ak.includes('atki')) {
+      const ar = d.aksesuar_renk || '#e53935', sal = Math.sin(t * 3) * 5;
+      s += `<path d="M30 -232 Q 46 -190 ${f1(52 + sal)} -138 L${f1(30 + sal)} -136 Q 26 -186 14 -228 Z" fill="${G(ton(ar, -0.06))}"/><path d="M${f1(30 + sal)} -136 l -2 14 M${f1(38 + sal)} -136 l 0 14 M${f1(46 + sal)} -137 l 2 14" stroke="${ton(ar, -0.1)}" stroke-width="4" stroke-linecap="round"/>`;
+      s += `<path d="M-44 -246 Q 6 -220 50 -240 L52 -214 Q 4 -192 -46 -220 Z" fill="${G(ar)}"/><path d="M-44 -233 Q 6 -208 51 -227" stroke="${ton(ar, -0.25)}" stroke-width="3" fill="none" opacity="0.6"/>`;
+    }
+    // baş
+    const basEgim = (durum === 'uzgun' ? 7 : 0) + Math.sin(t * 1.3 + st.faz) * 2 + (st.hayir ? Math.sin(t * 10) * 10 : 0);
+    const basY = st.evet ? Math.max(0, Math.sin(t * 9)) * 10 : 0;
+    s += `<g transform="translate(0 ${f1(basY)}) rotate(${f1(basEgim)} 18 -410) translate(18 -410) scale(1.14) translate(-18 410)">`;
+    const ks2 = Math.sin(t * 2.4 + st.faz) * 6;
+    // boynuzcuklar (ossikon)
+    s += `<path d="M-4 -488 L-12 -530 M42 -490 L50 -532" stroke="${G(renk)}" stroke-width="16" stroke-linecap="round"/><circle cx="-13" cy="-536" r="15" fill="${G(tp.yele)}"/><circle cx="51" cy="-538" r="15" fill="${G(tp.yele)}"/>`;
+    // kulaklar
+    s += `<g transform="rotate(${f1(-22 - ks2)} -24 -470)"><ellipse cx="-56" cy="-470" rx="36" ry="15" fill="${G(renk)}"/><ellipse cx="-58" cy="-470" rx="22" ry="7" fill="${tp.ic}"/></g>`;
+    s += `<g transform="rotate(${f1(22 + ks2)} 66 -472)"><ellipse cx="98" cy="-472" rx="36" ry="15" fill="${G(renk)}"/><ellipse cx="100" cy="-472" rx="22" ry="7" fill="${tp.ic}"/></g>`;
+    s += `<ellipse cx="22" cy="-448" rx="64" ry="58" fill="${G(renk)}"/>`;
+    s += B(-22, -470, 10, 8, -20) + B(64, -478, 7, 6) + B(-30, -432, 6, 7);
+    s += `<ellipse cx="30" cy="-408" rx="50" ry="34" fill="${G(acik)}"/>`;
+    s += `<ellipse cx="14" cy="-420" rx="5" ry="3.5" fill="${ton(toynak, 0.1)}"/><ellipse cx="46" cy="-420" rx="5" ry="3.5" fill="${ton(toynak, 0.1)}"/>`;
+    s += gozCifti(0, 50, -458, durum, kirp, d.goz_renk || tp.goz, true, st.gul);
+    s += `<ellipse cx="-22" cy="-424" rx="12" ry="7" fill="#ff8a80" opacity="${durum === 'mutlu' ? 0.65 : 0.38}"/><ellipse cx="74" cy="-424" rx="12" ry="7" fill="#ff8a80" opacity="${durum === 'mutlu' ? 0.65 : 0.38}"/>`;
+    s += agiz(30, -398, durum, st.konus_acik, 'zurafa');
+    if (st.gozyasi && (durum === 'uzgun')) s += `<path d="M0 -440 q -6 14 0 20 q 6 -6 0 -20" fill="#64b5f6"/><path d="M52 -440 q -6 14 0 20 q 6 -6 0 -20" fill="#64b5f6"/>`;
+    if (durum === 'uyuyor') s += `<g transform="translate(20 -260)">${uykuZ(t)}</g>`;
+    s += '</g>'; // baş
+    if (st.tasi && NESNELER[st.tasi.nesne]) s += NESNELER[st.tasi.nesne]({ px: 66, py: -170, s: st.tasi.olcek, renk: st.tasi.renk, dolu: st.tasi.dolu }, st.ctx || { t, isik: 0, r: rng(1), zaman: 'gunduz', ap: 'cayir' });
+    s += kol(34, -232, on, 0);
+    if (ak.includes('canta')) s += `<path d="M-30 -250 Q -2 -210 6 -150" stroke="${ton(d.canta_renk || '#2f78c4', -0.25)}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+    s += '</g></g></g>';
+    return s;
+  }
+
+  function flamingoGovde(d, tp, st) {
+    const t = st.t, bak = st.yon;
+    const renk = d.renk || tp.renk, koyu = ton(renk, -0.18), bacakR = tp.bacak;
+    const yur = st.yuruyor ? st.adim : 0;
+    const bob = (st.yuruyor ? -Math.abs(Math.sin(yur)) * 8 : 0) + (st.gul ? -Math.abs(Math.sin(t * 12)) * 6 : 0);
+    const titre = st.titre ? Math.sin(t * 40) * 3 : (st.agla ? Math.sin(t * 22) * 1.5 : 0);
+    const dans = st.dans ? Math.sin(t * 6) * 9 : 0;
+    const nefes = Math.sin(t * 2.4 + st.faz) * 0.015;
+    const kirp = ((t + st.faz * 3) % 3.2) < 0.13;
+    const durum = st.ifade || 'normal';
+    const ak = [].concat(d.aksesuar || []);
+    const { on, arka } = kolAcilari(st, t, yur);
+    let s = `<ellipse cx="0" cy="2" rx="${f1(60 * st.golge)}" ry="${f1(13 * st.golge)}" fill="url(#golgeG)"/>`;
+    s += `<g transform="scale(${bak} 1)"><g transform="translate(${f1(titre)} 0) rotate(${f1(dans * 0.6)} 0 -120)">`;
+    // bacaklar: dururken tek ayak (diğeri kıvrık), yürürken ikisi sırayla
+    const ayak = (x) => `<path d="M${x - 4} -6 L${x + 26} -4 L${x + 30} 4 L${x - 8} 4 Z" fill="${G(ton(bacakR, -0.08))}" stroke="${ton(bacakR, -0.2)}" stroke-width="3" stroke-linejoin="round"/>`;
+    const duzBacak = (xk, x, kalk) => `<g transform="translate(0 ${f1(-kalk)})"><path d="M${xk} -214 L${f1((xk + x) / 2)} -112 L${x} -6" stroke="${bacakR}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${f1((xk + x) / 2)}" cy="-112" r="9" fill="${ton(bacakR, -0.06)}"/>${ayak(x)}</g>`;
+    const tekAyak = !st.yuruyor && !st.dans && !(st.yZip > 1) && d.tek_ayak !== false && !st.isaret;
+    if (st.yuruyor) {
+      const a1 = Math.sin(yur) * 22, a2 = -a1;
+      s += duzBacak(-14, -14 + a1, Math.max(0, Math.sin(yur)) * 16);
+      s += `<g>${duzBacak(8, 8 + a2, Math.max(0, Math.sin(yur + Math.PI)) * 16)}</g>`;
+    } else if (tekAyak) {
+      s += `<path d="M-8 -214 L26 -142 L-14 -160" stroke="${ton(bacakR, -0.08)}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="-142" r="9" fill="${ton(bacakR, -0.12)}"/><path d="M-14 -160 l -18 -6 l 4 12 Z" fill="${ton(bacakR, -0.12)}"/>`;
+      s += duzBacak(4, 4, 0);
+    } else {
+      s += duzBacak(-16, -20, 0) + duzBacak(10, 14, 0);
+    }
+    s += `<g transform="translate(0 ${f1(bob)})">`;
+    // kuyruk tüyleri
+    s += `<g transform="rotate(${f1(Math.sin(t * 3) * 5)} -70 -262)"><ellipse cx="-104" cy="-272" rx="34" ry="11" fill="${G(koyu)}" transform="rotate(-18 -104 -272)"/><ellipse cx="-100" cy="-256" rx="30" ry="10" fill="${G(ton(renk, -0.1))}" transform="rotate(-4 -100 -256)"/><ellipse cx="-96" cy="-242" rx="24" ry="9" fill="${G(koyu)}" transform="rotate(10 -96 -242)"/></g>`;
+    // arka kanat
+    const kanat = (aci, koyuluk, opak) => {
+      let g = `<g transform="rotate(${f1(aci)} -4 -284)" opacity="${opak}"><path d="M20 -292 C -20 -312 -86 -300 -112 -262 C -84 -240 -20 -236 18 -256 Z" fill="${G(ton(renk, koyuluk))}"/>`;
+      for (let i = 0; i < 4; i++) g += `<ellipse cx="${-92 + i * 18}" cy="${-252 + i * 2}" rx="20" ry="8" fill="${ton(renk, koyuluk - 0.1)}" transform="rotate(${-10 + i * 6} ${-92 + i * 18} ${-252 + i * 2})"/>`;
+      return g + `<path d="M10 -284 C -24 -296 -64 -290 -88 -272" stroke="${ton(renk, 0.25)}" stroke-width="5" fill="none" opacity="0.6" stroke-linecap="round"/></g>`;
+    };
+    s += kanat(-arka * 0.68, -0.12, 0.95);
+    // gövde
+    s += `<g transform="rotate(-8 -6 -256) scale(${f1((1 + nefes) * 1000) / 1000})" transform-origin="-6 -256"><ellipse cx="-6" cy="-256" rx="80" ry="58" fill="${G(renk)}"/><ellipse cx="14" cy="-238" rx="44" ry="30" fill="${ton(renk, 0.18)}" opacity="0.7"/></g>`;
+    // boyun (S)
+    const bs = Math.sin(t * 1.6 + st.faz) * 4 + (st.evet ? Math.max(0, Math.sin(t * 9)) * 10 : 0);
+    const hx = 32 + (st.hayir ? Math.sin(t * 10) * 8 : 0), hy = -458 + bs + (durum === 'uzgun' ? 14 : 0);
+    const boyun = `M52 -282 C 104 -322 6 -366 ${f1(hx - 6)} ${f1(hy + 34)}`;
+     s += `<path d="${boyun}" stroke="${ton(renk, -0.08)}" stroke-width="34" fill="none" stroke-linecap="round"/><path d="${boyun}" stroke="${ton(renk, 0.1)}" stroke-width="16" fill="none" stroke-linecap="round" transform="translate(4 -2)"/>`;
+    // baş
+    const egim = (durum === 'uzgun' ? 10 : 0) + Math.sin(t * 1.2 + st.faz) * 2;
+    s += `<g transform="rotate(${f1(egim)} ${f1(hx)} ${f1(hy)})">`;
+    s += `<circle cx="${f1(hx)}" cy="${f1(hy)}" r="54" fill="${G(renk)}"/>`;
+    // gaga (açık uç siyah, kıvrık)
+    const ac = st.konus_acik > 0.15 ? st.konus_acik * 10 : (durum === 'saskin' ? 8 : 0);
+    s += `<g transform="translate(${f1(hx)} ${f1(hy)})">`;
+    s += `<path d="M22 ${f1(16 + ac * 0.3)} Q 56 ${f1(22 + ac)} 66 ${f1(52 + ac)} Q 52 ${f1(36 + ac)} 18 ${f1(30 + ac * 0.3)} Z" fill="${G('#f6dccb')}"/><path d="M60 ${f1(40 + ac)} Q 68 ${f1(46 + ac)} 66 ${f1(56 + ac)} Q 58 ${f1(46 + ac)} 54 ${f1(42 + ac)} Z" fill="#2b2523"/>`;
+    s += `<path d="M18 -8 Q 70 -10 80 28 Q 82 46 72 60 Q 66 34 44 22 Q 30 16 16 20 Z" fill="${G('#fbe6d8')}"/><path d="M68 10 Q 82 26 80 44 Q 78 56 72 60 Q 70 40 60 28 Z" fill="#2b2523"/><path d="M22 0 Q 50 -2 62 12" stroke="#fff" stroke-width="4" fill="none" opacity="0.6" stroke-linecap="round"/>`;
+    if (durum === 'mutlu' || st.gul) s += `<path d="M14 22 Q 20 30 28 26" stroke="#7a2e22" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    s += '</g>';
+    s += gozCifti(f1(hx - 22), f1(hx + 18), f1(hy - 10), durum, kirp, d.goz_renk || tp.goz, true, st.gul);
+    s += `<ellipse cx="${f1(hx - 34)}" cy="${f1(hy + 20)}" rx="10" ry="6" fill="#ff4f7b" opacity="${durum === 'mutlu' ? 0.55 : 0.3}"/>`;
+    if (st.gozyasi && durum === 'uzgun') s += `<path d="M${f1(hx - 20)} ${f1(hy + 10)} q -6 14 0 20 q 6 -6 0 -20" fill="#64b5f6"/>`;
+    // hasır şapka + çiçek
+    if (ak.includes('sapka')) {
+      const bant = d.aksesuar_renk || '#7e57c2';
+      s += `<g transform="rotate(-12 ${f1(hx)} ${f1(hy - 40)})"><ellipse cx="${f1(hx)}" cy="${f1(hy - 38)}" rx="76" ry="17" fill="${G('#e9c477')}"/><path d="M${f1(hx - 40)} ${f1(hy - 40)} Q ${f1(hx - 40)} ${f1(hy - 92)} ${f1(hx)} ${f1(hy - 94)} Q ${f1(hx + 40)} ${f1(hy - 92)} ${f1(hx + 40)} ${f1(hy - 40)} Z" fill="${G('#efcd86')}"/><path d="M${f1(hx - 41)} ${f1(hy - 56)} Q ${f1(hx)} ${f1(hy - 48)} ${f1(hx + 41)} ${f1(hy - 56)} L${f1(hx + 40)} ${f1(hy - 42)} Q ${f1(hx)} ${f1(hy - 34)} ${f1(hx - 40)} ${f1(hy - 42)} Z" fill="${bant}"/>`;
+      for (let i = 0; i < 7; i++) s += `<path d="M${f1(hx - 66 + i * 22)} ${f1(hy - 34)} l 8 -5" stroke="#c9a157" stroke-width="3" stroke-linecap="round"/>`;
+      const cx = hx + 28, cy = hy - 56;
+      for (let i = 0; i < 5; i++) s += `<ellipse cx="${f1(cx)}" cy="${f1(cy - 11)}" rx="8" ry="12" fill="${ton(bant, 0.25)}" transform="rotate(${i * 72} ${f1(cx)} ${f1(cy)})"/>`;
+      s += `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="7" fill="#ffd54f"/><ellipse cx="${f1(cx + 18)}" cy="${f1(cy + 12)}" rx="12" ry="5" fill="#66bb6a" transform="rotate(30 ${f1(cx + 18)} ${f1(cy + 12)})"/></g>`;
+    }
+    if (durum === 'uyuyor') s += `<g transform="translate(${f1(hx)} ${f1(hy + 220)})">${uykuZ(t)}</g>`;
+    s += '</g>'; // baş
+    if (st.tasi && NESNELER[st.tasi.nesne]) s += NESNELER[st.tasi.nesne]({ px: 80, py: -250, s: st.tasi.olcek, renk: st.tasi.renk, dolu: st.tasi.dolu }, st.ctx || { t, isik: 0, r: rng(1), zaman: 'gunduz', ap: 'cayir' });
+    // ön kanat (el sallama, işaret, kollar yukarı burada)
+    const kanatA = st.ucuyor ? 70 + Math.sin(t * 14) * 50 : -on * 0.68;
+    s += kanat(kanatA, 0, 1);
+    s += '</g></g></g>';
+    return s;
+  }
+
   // ---------- hareket çözümleme ----------
   const HAREKETLER = ['uzan', 'kalk', 'yuru', 'kos', 'zipla', 'el_salla', 'ifade', 'konus', 'don', 'dans', 'titre', 'uc', 'kollar_yukari', 'gozyasi', 'kaybol', 'gorun', 'balon', 'tasi', 'isaret_et', 'saril', 'evet', 'hayir', 'gul', 'agla'];
 
@@ -733,7 +988,7 @@
       if (st.ifade === 'uyuyor' && st.uzan >= 0.3) out += `<g transform="translate(${f1(px - st.yon * 240 * olcek - 40 * olcek)} ${f1(tabanY + 70 * olcek)}) scale(${f1(olcek * 100) / 100})">${uykuZ(t)}</g>`;
     }
     if (st.balon && st.gorunurluk > 0.5) {
-      const basUst = st.tp.gaga ? 250 : (st.tp.kulak === 'uzun' ? 390 : 310);
+      const basUst = st.tp.bas_ust || (st.tp.gaga ? 250 : (st.tp.kulak === 'uzun' ? 390 : 310));
       const bx = lerp(px + st.yon * 60 * olcek, px - st.yon * 200 * olcek, st.uzan), by = lerp(tabanY - basUst * olcek - yukari - 40, tabanY - 230 * olcek, st.uzan);
       out += balonCiz(st.balon, bx, by, st.yon, t, ctx);
     }
@@ -810,7 +1065,7 @@
   function nesneHazirla(n, ap) {
     const derinlik = clamp(n.derinlik != null ? n.derinlik : 0.4, 0, 1);
     return {
-      tur: n.tur, renk: n.renk,
+      tur: n.tur, renk: n.renk, dolu: n.dolu, dolu_an: n.dolu_an, parla: n.parla, acik_an: n.acik_an, acik: n.acik, yuzer: n.yuzer, yuz: n.yuz,
       px: (n.x != null ? n.x : 0.5) * W,
       py: (ap === 'ev_ici' ? ZEMIN - 20 : ZEMIN) - derinlik * 140 + (n.y || 0) * -600,
       s: (n.olcek || 1) * (1 - derinlik * 0.4),
@@ -846,7 +1101,7 @@
       s += zeminCiz(ap, zaman, t, rng(tohum + 3), isik);
       s += `<rect x="0" y="${ZEMIN - 130}" width="${W}" height="${H - ZEMIN + 130}" fill="url(#zeminKoyu)"/>`;
     }
-    const ctx = { t, isik, r: rng(tohum + 4), zaman, ap };
+    const ctx = { t, isik, r: rng(tohum + 4), zaman, ap, p };
     const nesneler = (sahne.nesneler || []).map((n) => nesneHazirla(n, ap));
     const oyuncular = (sahne.oyuncular || []).slice();
     // derinliğe göre sırala: arka nesneler, oyuncular, ön nesneler
@@ -964,8 +1219,19 @@
     if (seg.tip === 'sahne') return sahneCiz(senaryo, sahneler[seg.i], seg.i, t, seg.sure);
     if (seg.tip === 'baslik') {
       // açılış: ilk sahnenin dekoru (karaktersiz) + kanalın gülen yıldız logosu
-      const ilk = Object.assign({}, sahneler[0] || {}, { kamera: { zoom_bas: 1.12, zoom_bit: 1.0 }, oyuncular: [] });
       const giris = clamp(t / 0.9, 0, 1), cikis = clamp((seg.sure - t) / 0.8, 0, 1);
+      if (senaryo.seri === 'lalu') {
+        // La & Lu dizisinin sabit açılışı: gökkuşağı belirir, La ve Lu pırıltıyla çıkıp el sallar (yazısız tanıtım)
+        const kar = senaryo.karakterler || {};
+        const la = Object.keys(kar).find((k) => kar[k].tur === 'zurafa'), lu = Object.keys(kar).find((k) => kar[k].tur === 'flamingo');
+        const oy = [];
+        if (la) oy.push({ karakter: la, x: 0.4, ifade: 'mutlu', hareketler: [{ tip: 'gorun', bas: 0.05, bit: 0.2 }, { tip: 'el_salla', bas: 0.3, bit: 0.95 }] });
+        if (lu) oy.push({ karakter: lu, x: 0.6, yon: 'sol', ifade: 'mutlu', hareketler: [{ tip: 'gorun', bas: 0.15, bit: 0.3 }, { tip: 'zipla', kez: 2, yukseklik: 70, bas: 0.35, bit: 0.6 }, { tip: 'el_salla', bas: 0.6, bit: 0.95 }] });
+        const ilk = Object.assign({}, sahneler[0] || {}, { kamera: { zoom_bas: 1.1, zoom_bit: 1.0, odak_y: 0.6 }, oyuncular: oy,
+          nesneler: [{ tur: 'gokkusagi', x: 0.5, derinlik: 0.9, olcek: 1.6, gorun: 0.02 }] });
+        return sahneCiz(senaryo, ilk, 0, t, seg.sure, { ust: parilti(t, rng(7)) });
+      }
+      const ilk = Object.assign({}, sahneler[0] || {}, { kamera: { zoom_bas: 1.12, zoom_bit: 1.0 }, oyuncular: [] });
       const sc = (giris < 1 ? 1.1 * Math.sin(giris * Math.PI * 0.8) / Math.sin(Math.PI * 0.8) : 1) * cikis;
       const ust = parilti(t, rng(7)) + (sc > 0.01 ? logoCiz(W / 2, H * 0.42, sc, t) : '');
       return sahneCiz(senaryo, ilk, 0, t, seg.sure, { ust, p: 0 });
@@ -975,7 +1241,7 @@
       const sonSahne = sahneler[sahneler.length - 1] || {};
       const oyuncular = (sonSahne.oyuncular || []).map((o) => Object.assign({}, o, { hareketler: (o.hareketler || []).concat([{ tip: 'el_salla', bas: 0, bit: 1 }, { tip: 'ifade', ifade: 'mutlu', bas: 0 }]) }));
       const donmus = Object.assign({}, sonSahne, { kamera: { zoom_bas: 1.0, zoom_bit: 1.06 }, oyuncular });
-      const ust = kalpler(t, rng(9)) + parilti(t, rng(10)) + logoCiz(W - 170, 170, 0.45, t);
+      const ust = kalpler(t, rng(9)) + parilti(t, rng(10)) + (senaryo.seri === 'lalu' ? '' : logoCiz(W - 170, 170, 0.45, t));
       return sahneCiz(senaryo, donmus, sahneler.length - 1, t, seg.sure, { ust, gecis: 0.8, p: 1 });
     }
     return '';
