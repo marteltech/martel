@@ -163,8 +163,17 @@ async function video() {
       for (let f = is.ilk; f < is.son; f++) {
         const t = f / FPS;
         let seg = z.segmentler.find((s) => t >= s.bas && t < s.bas + s.sure) || z.segmentler[z.segmentler.length - 1];
-        await sayfa.evaluate(([seg, t]) => window.ciz(seg, t), [seg, Math.min(seg.sure, t - seg.bas)]);
-        const buf = await sayfa.screenshot({ type: 'jpeg', quality: 93 });
+        let buf = null;
+        for (let deneme = 0; !buf; deneme++) {
+          try {
+            await sayfa.evaluate(([seg, t]) => window.ciz(seg, t), [seg, Math.min(seg.sure, t - seg.bas)]);
+            buf = await sayfa.screenshot({ type: 'jpeg', quality: 93 });
+          } catch (e) {
+            if (deneme >= 3) throw e;
+            console.error(`  kare ${f} yakalanamadı (deneme ${deneme + 1}), yeniden deneniyor: ${e.message.split('\n')[0]}`);
+            if (deneme >= 1) { try { await tarayici.close(); } catch {} tarayici = await chromium.launch(); sayfa = await sayfaAc(tarayici); }
+          }
+        }
         if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
         bitenKare++;
       }
