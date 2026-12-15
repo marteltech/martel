@@ -85,7 +85,7 @@ Her bölüm `bolumler/NNN-kisa-ad/senaryo.json` dosyasıyla tanımlanır. `node 
 - `derinlik`: 0 = ön (büyük), 1 = en arka. Karakterler 0-0.3, ağaçlar 0.3-0.7.
 - Aynı derinlikteki karakterler arasında en az **0.15** x farkı (fil/ayı için 0.2).
 - `yukseklik` (oyuncu): yerden yükseklik 0-0.6 (dal, uçuş).
-- Nesnelerde `y` (yükseltme), `olcek`, `dolu` (sepet için), `katman: "on"` (karakterin önünde), `bulanik: true` (ön planda odak dışı), `gorun` (0-1, belirme anı).
+- Nesnelerde `y` (yükseltme), `olcek`, `dolu` (sepet için), `katman: "on"` (karakterin önünde), `bulanik: true` (ön planda odak dışı), `gorun` (0-1, belirme anı), `kaybol` (0-1, kaybolma anı; ör. karakter nesneyi eline alınca, aynı ana `parilti` efekti koyun). Balonda `ev`, `gokkusagi` gibi büyük nesneler otomatik küçülür, şekiller iri çizilir.
 
 ### Nesneler
 

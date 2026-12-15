@@ -389,7 +389,7 @@
     const zip = o.yuzer ? Math.sin(c.t * 2.2 + o.px * 0.01) * 10 : 0;
     const yuz = o.yuz !== false;
     let g = `<g transform="translate(${f1(o.px)} ${f1(o.py)}) scale(${f1(o.s * 100) / 100})">`;
-    if (!o.yuzer && !o.yuvada) g += `<ellipse cx="0" cy="2" rx="${r}" ry="9" fill="#000" opacity="0.15"/>`;
+    if (!o.yuzer && !o.yuvada && !o.tasiniyor) g += `<ellipse cx="0" cy="2" rx="${r}" ry="9" fill="#000" opacity="0.15"/>`;
     g += `<g transform="translate(0 ${f1(-r - 4 + zip + (o.yuvada ? r + 4 : 0))})">`;
     if (o.parla) g += `<circle r="${r * 1.9}" fill="url(#gunesP)" opacity="${f1(0.6 + 0.3 * Math.sin(c.t * 5))}"/>`;
     g += `<g fill="${G(renk)}" stroke="${G(renk)}">${sekilYol(tur, r)}</g>`;
@@ -813,8 +813,9 @@
     if (st.gozyasi && (durum === 'uzgun')) s += `<path d="M0 -440 q -6 14 0 20 q 6 -6 0 -20" fill="#64b5f6"/><path d="M52 -440 q -6 14 0 20 q 6 -6 0 -20" fill="#64b5f6"/>`;
     if (durum === 'uyuyor') s += `<g transform="translate(20 -260)">${uykuZ(t)}</g>`;
     s += '</g>'; // baş
-    if (st.tasi && NESNELER[st.tasi.nesne]) s += NESNELER[st.tasi.nesne]({ px: 66, py: -170, s: st.tasi.olcek, renk: st.tasi.renk, dolu: st.tasi.dolu }, st.ctx || { t, isik: 0, r: rng(1), zaman: 'gunduz', ap: 'cayir' });
     s += kol(34, -232, on, 0);
+    // taşınan nesne öne uzanan kolun ucunda, her şeyin önünde
+    if (st.tasi && NESNELER[st.tasi.nesne]) s += NESNELER[st.tasi.nesne]({ px: 80, py: -160, tasiniyor: true, s: st.tasi.olcek, renk: st.tasi.renk, dolu: st.tasi.dolu }, st.ctx || { t, isik: 0, r: rng(1), zaman: 'gunduz', ap: 'cayir' });
     if (ak.includes('canta')) s += `<path d="M-30 -250 Q -2 -210 6 -150" stroke="${ton(d.canta_renk || '#2f78c4', -0.25)}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
     s += '</g></g></g>';
     return s;
@@ -890,7 +891,7 @@
     }
     if (durum === 'uyuyor') s += `<g transform="translate(${f1(hx)} ${f1(hy + 220)})">${uykuZ(t)}</g>`;
     s += '</g>'; // baş
-    if (st.tasi && NESNELER[st.tasi.nesne]) s += NESNELER[st.tasi.nesne]({ px: 80, py: -250, s: st.tasi.olcek, renk: st.tasi.renk, dolu: st.tasi.dolu }, st.ctx || { t, isik: 0, r: rng(1), zaman: 'gunduz', ap: 'cayir' });
+    if (st.tasi && NESNELER[st.tasi.nesne]) s += NESNELER[st.tasi.nesne]({ px: 80, py: -250, tasiniyor: true, s: st.tasi.olcek, renk: st.tasi.renk, dolu: st.tasi.dolu }, st.ctx || { t, isik: 0, r: rng(1), zaman: 'gunduz', ap: 'cayir' });
     // ön kanat (el sallama, işaret, kollar yukarı burada)
     const kanatA = st.ucuyor ? 70 + Math.sin(t * 14) * 50 : -on * 0.68;
     s += kanat(kanatA, 0, 1);
@@ -1007,6 +1008,8 @@
     gunes: () => `<circle r="20" fill="url(#logoG)"/><g stroke="#ffb300" stroke-width="5" stroke-linecap="round"><path d="M0 -30 V-40 M0 30 V40 M-30 0 H-40 M30 0 H40 M21 21 L28 28 M-21 21 L-28 28 M21 -21 L28 -28 M-21 -21 L-28 -28"/></g>`,
     uyku: () => `<path d="M-20 -24 H8 L-20 4 H8" stroke="#5c6bc0" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M8 4 H26 L8 24 H26" stroke="#5c6bc0" stroke-width="5" fill="none" stroke-linejoin="round"/>`,
   };
+  // büyük nesneler balona sığacak kadar küçülür; eğitici şekiller balonda iri ve net görünür
+  const BALON_NESNE = { ev: { s: 0.25, py: 42 }, gokkusagi: { s: 0.15, py: 28 }, daire: { s: 0.95, py: 42 }, kare: { s: 0.95, py: 42 }, ucgen: { s: 0.9, py: 40 } };
   function balonCiz(b, x, y, yon, t, ctx) {
     const q = b.sure > 0 ? clamp((b.ilerleme * b.sure) / 0.25, 0, 1) : 1;
     const qq = clamp((1 - b.ilerleme) * b.sure / 0.2, 0, 1);
@@ -1023,7 +1026,7 @@
     }
     const ic = b.icerik;
     if (SEMBOLLER[ic]) s += `<g transform="scale(1.25)">${SEMBOLLER[ic](t)}</g>`;
-    else if (NESNELER[ic]) s += NESNELER[ic]({ px: 0, py: 30, s: 0.55 }, Object.assign({}, ctx, { isik: 0 }));
+    else if (NESNELER[ic]) { const bo = BALON_NESNE[ic] || { s: 0.55, py: 30 }; s += NESNELER[ic]({ px: 0, py: bo.py, s: bo.s }, Object.assign({}, ctx, { isik: 0 })); }
     return s + '</g>';
   }
 
@@ -1072,6 +1075,7 @@
       on: n.katman === 'on',
       derinlik,
       gorun: typeof n.gorun === 'number' ? n.gorun : null,
+      kaybol: typeof n.kaybol === 'number' ? n.kaybol : null,
       bulanik: !!n.bulanik,
     };
   }
@@ -1106,11 +1110,12 @@
     const oyuncular = (sahne.oyuncular || []).slice();
     // derinliğe göre sırala: arka nesneler, oyuncular, ön nesneler
     const katman = [];
-    // isteğe bağlı "gorun": nesne sahnenin bu anında (0-1) belirir; yoksa hep görünür
+    // isteğe bağlı "gorun" / "kaybol": nesne sahnenin bu anında (0-1) belirir / kaybolur; yoksa hep görünür
     const nesneCiz = (n) => {
       const svg = NESNELER[n.tur] ? NESNELER[n.tur](n, ctx) : '';
-      if (n.gorun == null || !svg) return svg;
-      const op = clamp((p - n.gorun) / 0.04, 0, 1);
+      if ((n.gorun == null && n.kaybol == null) || !svg) return svg;
+      let op = n.gorun == null ? 1 : clamp((p - n.gorun) / 0.04, 0, 1);
+      if (n.kaybol != null) op = Math.min(op, 1 - clamp((p - n.kaybol) / 0.04, 0, 1));
       if (op <= 0.001) return '';
       return op >= 0.999 ? svg : `<g opacity="${f1(op * 100) / 100}">${svg}</g>`;
     };

@@ -1,0 +1,3142 @@
+{
+  "baslik": "La & Lu ve Sihirli Şekil Kapısı",
+  "baslik_en": "La & Lu and the Magic Shape Gate",
+  "bolum_no": 2,
+  "seri": "lalu",
+  "hedef_dk": 7,
+  "mirilti": false,
+  "ders": "Her şeklin kendine özgü bir biçimi vardır: daire yuvarlaktır, karenin dört eşit kenarı, üçgenin üç köşesi vardır; acele etmeden bakınca doğru şekli buluruz.",
+  "son_muzik": "kutlama",
+  "kapak_sahne": 17,
+  "kapak_an": 0.7,
+  "karakterler": {
+    "la": {
+      "tur": "zurafa",
+      "ad": "La",
+      "ad_en": "La",
+      "aksesuar": [
+        "atki",
+        "canta"
+      ],
+      "aksesuar_renk": "#e53935",
+      "canta_renk": "#2f78c4"
+    },
+    "lu": {
+      "tur": "flamingo",
+      "ad": "Lu",
+      "ad_en": "Lu",
+      "aksesuar": [
+        "sapka"
+      ],
+      "aksesuar_renk": "#8e44c9"
+    }
+  },
+  "sahneler": [
+    {
+      "aciklama": "Güneşli çayır. La sol taraftan neşeyle yürüyerek gelir, etrafa bakar, güneşi düşler ve mutlulukla başını sallar.",
+      "sure": 14,
+      "muzik": "neseli",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.06,
+        "odak_x": 0.45,
+        "odak_y": 0.55
+      },
+      "nesneler": [
+        {
+          "tur": "agac",
+          "x": 0.82,
+          "derinlik": 0.55,
+          "olcek": 1.1
+        },
+        {
+          "tur": "cicek",
+          "x": 0.2,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.62,
+          "derinlik": 0.08,
+          "renk": "#ab47bc"
+        },
+        {
+          "tur": "kelebek",
+          "x": 0.55,
+          "derinlik": 0.2
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": -0.15,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.4,
+              "bas": 0.0,
+              "bit": 0.4
+            },
+            {
+              "tip": "balon",
+              "icerik": "gunes",
+              "bas": 0.45,
+              "bit": 0.72
+            },
+            {
+              "tip": "evet",
+              "bas": 0.74,
+              "bit": 0.86
+            },
+            {
+              "tip": "gul",
+              "bas": 0.86,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "parilti",
+          "an": 0.45
+        }
+      ]
+    },
+    {
+      "aciklama": "Lu sağdan zıplaya zıplaya gelir. İki arkadaş birbirine el sallar, yan yana gelip sarılır, kalp balonu çıkar; Lu sevinçle dans eder.",
+      "sure": 16,
+      "muzik": "neseli",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.08,
+        "odak_x": 0.5,
+        "odak_y": 0.55
+      },
+      "nesneler": [
+        {
+          "tur": "agac",
+          "x": 0.82,
+          "derinlik": 0.55,
+          "olcek": 1.1
+        },
+        {
+          "tur": "cicek",
+          "x": 0.2,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.62,
+          "derinlik": 0.08,
+          "renk": "#ab47bc"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.4,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "el_salla",
+              "bas": 0.2,
+              "bit": 0.4
+            },
+            {
+              "tip": "yuru",
+              "x": 0.38,
+              "bas": 0.42,
+              "bit": 0.52
+            },
+            {
+              "tip": "saril",
+              "bas": 0.55,
+              "bit": 0.72
+            },
+            {
+              "tip": "balon",
+              "icerik": "kalp",
+              "bas": 0.6,
+              "bit": 0.8
+            },
+            {
+              "tip": "gul",
+              "bas": 0.82,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 1.15,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "zipla",
+              "kez": 2,
+              "yukseklik": 0.5,
+              "bas": 0.0,
+              "bit": 0.2
+            },
+            {
+              "tip": "yuru",
+              "x": 0.72,
+              "bas": 0.0,
+              "bit": 0.2
+            },
+            {
+              "tip": "el_salla",
+              "bas": 0.2,
+              "bit": 0.4
+            },
+            {
+              "tip": "yuru",
+              "x": 0.58,
+              "bas": 0.42,
+              "bit": 0.52
+            },
+            {
+              "tip": "saril",
+              "bas": 0.55,
+              "bit": 0.72
+            },
+            {
+              "tip": "dans",
+              "bas": 0.8,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "zil",
+          "an": 0.22
+        },
+        {
+          "tip": "parilti",
+          "an": 0.6
+        }
+      ]
+    },
+    {
+      "aciklama": "Lu uzakta bir şey fark eder: şaşırır, ünlem balonu çıkar ve sağı gösterir. La merakla soru balonuyla bakar; ikisi birlikte sağa yürüyüp çıkar.",
+      "sure": 14,
+      "muzik": "neseli",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.05,
+        "odak_x": 0.55,
+        "odak_y": 0.55
+      },
+      "nesneler": [
+        {
+          "tur": "agac",
+          "x": 0.82,
+          "derinlik": 0.55,
+          "olcek": 1.1
+        },
+        {
+          "tur": "cicek",
+          "x": 0.62,
+          "derinlik": 0.08,
+          "renk": "#ab47bc"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.38,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "balon",
+              "icerik": "soru",
+              "bas": 0.3,
+              "bit": 0.55
+            },
+            {
+              "tip": "don",
+              "yon": "sag",
+              "bas": 0.22,
+              "bit": 0.25
+            },
+            {
+              "tip": "yuru",
+              "x": 1.2,
+              "bas": 0.65,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.58,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "don",
+              "yon": "sag",
+              "bas": 0.02,
+              "bit": 0.05
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.06,
+              "bit": 0.6
+            },
+            {
+              "tip": "balon",
+              "icerik": "unlem",
+              "bas": 0.08,
+              "bit": 0.32
+            },
+            {
+              "tip": "isaret_et",
+              "bas": 0.3,
+              "bit": 0.55
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.6,
+              "bit": 1.0
+            },
+            {
+              "tip": "kos",
+              "x": 1.3,
+              "bas": 0.62,
+              "bit": 0.95
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "vurgu",
+          "an": 0.08
+        }
+      ]
+    },
+    {
+      "aciklama": "Çayırın ortasında kocaman, üç yuvalı sihirli şekil kapısı durur. La soldan, Lu sağdan yaklaşır; ikisi de şaşırır, ünlem balonu çıkar. La merakla kapıya bakar, soru balonu.",
+      "sure": 18,
+      "muzik": "gizemli",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.08,
+        "odak_x": 0.5,
+        "odak_y": 0.5
+      },
+      "nesneler": [
+        {
+          "tur": "sekil_kapisi",
+          "x": 0.5,
+          "derinlik": 0.4,
+          "olcek": 1.2
+        },
+        {
+          "tur": "cicek",
+          "x": 0.08,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.93,
+          "derinlik": 0.06,
+          "renk": "#ffb300"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": -0.15,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.2,
+              "bas": 0.0,
+              "bit": 0.3
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.32,
+              "bit": 0.6
+            },
+            {
+              "tip": "balon",
+              "icerik": "unlem",
+              "bas": 0.34,
+              "bit": 0.56
+            },
+            {
+              "tip": "balon",
+              "icerik": "soru",
+              "bas": 0.62,
+              "bit": 0.9
+            },
+            {
+              "tip": "isaret_et",
+              "bas": 0.65,
+              "bit": 0.9
+            },
+            {
+              "tip": "ifade",
+              "ifade": "normal",
+              "bas": 0.9,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 1.15,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.8,
+              "bas": 0.05,
+              "bit": 0.32
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.34,
+              "bit": 0.65
+            },
+            {
+              "tip": "balon",
+              "icerik": "unlem",
+              "bas": 0.36,
+              "bit": 0.58
+            },
+            {
+              "tip": "titre",
+              "bas": 0.6,
+              "bit": 0.66
+            },
+            {
+              "tip": "ifade",
+              "ifade": "normal",
+              "bas": 0.68,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "davul",
+          "an": 0.25
+        },
+        {
+          "tip": "vurgu",
+          "an": 0.34
+        },
+        {
+          "tip": "parilti",
+          "an": 0.7
+        }
+      ]
+    },
+    {
+      "aciklama": "Tur 1: Kapının daire yuvası ışıldar. La daire balonuyla düşünür ve yuvayı gösterir; Lu da daire balonuyla evet der ve zıplar: kırmızı bir daire bulmalılar.",
+      "sure": 14,
+      "muzik": "gizemli",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.1,
+        "odak_x": 0.42,
+        "odak_y": 0.45
+      },
+      "nesneler": [
+        {
+          "tur": "sekil_kapisi",
+          "x": 0.5,
+          "derinlik": 0.4,
+          "olcek": 1.2,
+          "parla": "daire"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.08,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.93,
+          "derinlik": 0.06,
+          "renk": "#ffb300"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.2,
+          "derinlik": 0.1,
+          "ifade": "normal",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.0,
+              "bit": 0.2
+            },
+            {
+              "tip": "balon",
+              "icerik": "daire",
+              "bas": 0.15,
+              "bit": 0.55
+            },
+            {
+              "tip": "isaret_et",
+              "bas": 0.3,
+              "bit": 0.55
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.58,
+              "bit": 1.0
+            },
+            {
+              "tip": "evet",
+              "bas": 0.6,
+              "bit": 0.75
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.8,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "balon",
+              "icerik": "daire",
+              "bas": 0.55,
+              "bit": 0.85
+            },
+            {
+              "tip": "evet",
+              "bas": 0.6,
+              "bit": 0.72
+            },
+            {
+              "tip": "zipla",
+              "kez": 1,
+              "yukseklik": 0.4,
+              "bas": 0.82,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "parilti",
+          "an": 0.08
+        },
+        {
+          "tip": "zil",
+          "an": 0.15
+        }
+      ]
+    },
+    {
+      "aciklama": "Lu aceleyle koşup gider ve mavi bir kareyle döner; kareyi daire yuvasına uzatır ama sığmaz. Lu başını hayır diye sallar, boing! Şaşkın kalır; La gülümseyerek başını sallar.",
+      "sure": 18,
+      "muzik": "komik",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.06,
+        "odak_x": 0.5,
+        "odak_y": 0.5
+      },
+      "nesneler": [
+        {
+          "tur": "sekil_kapisi",
+          "x": 0.5,
+          "derinlik": 0.4,
+          "olcek": 1.2,
+          "parla": "daire"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.08,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.93,
+          "derinlik": 0.06,
+          "renk": "#ffb300"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.2,
+          "derinlik": 0.1,
+          "ifade": "normal",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.55,
+              "bit": 0.75
+            },
+            {
+              "tip": "hayir",
+              "bas": 0.62,
+              "bit": 0.74
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.76,
+              "bit": 1.0
+            },
+            {
+              "tip": "gul",
+              "bas": 0.85,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.8,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "kos",
+              "x": 1.2,
+              "bas": 0.0,
+              "bit": 0.18
+            },
+            {
+              "tip": "tasi",
+              "nesne": "kare",
+              "olcek": 0.9,
+              "bas": 0.25,
+              "bit": 1.0
+            },
+            {
+              "tip": "kos",
+              "x": 0.45,
+              "bas": 0.25,
+              "bit": 0.42
+            },
+            {
+              "tip": "hayir",
+              "bas": 0.55,
+              "bit": 0.66
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.56,
+              "bit": 0.85
+            },
+            {
+              "tip": "yuru",
+              "x": 0.8,
+              "bas": 0.67,
+              "bit": 0.8
+            },
+            {
+              "tip": "balon",
+              "icerik": "soru",
+              "bas": 0.68,
+              "bit": 0.86
+            },
+            {
+              "tip": "gul",
+              "bas": 0.88,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "vuus",
+          "an": 0.05
+        },
+        {
+          "tip": "vuus",
+          "an": 0.28
+        },
+        {
+          "tip": "boing",
+          "an": 0.56
+        },
+        {
+          "tip": "boing",
+          "an": 0.64
+        }
+      ]
+    },
+    {
+      "aciklama": "La'nın aklına fikir gelir (ampul) ve zıplar. Kocaman kayanın yanında gülen kırmızı daireyi görür, gösterir; Lu sevinçle kollarını açar.",
+      "sure": 18,
+      "muzik": "heyecanli",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.1,
+        "odak_x": 0.45,
+        "odak_y": 0.55
+      },
+      "nesneler": [
+        {
+          "tur": "kaya",
+          "x": 0.72,
+          "derinlik": 0.3,
+          "olcek": 2.2
+        },
+        {
+          "tur": "daire",
+          "x": 0.56,
+          "derinlik": 0.2,
+          "olcek": 1.5
+        },
+        {
+          "tur": "cali",
+          "x": 0.92,
+          "derinlik": 0.35
+        },
+        {
+          "tur": "cicek",
+          "x": 0.42,
+          "derinlik": 0.1,
+          "renk": "#ffb300"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": -0.15,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "balon",
+              "icerik": "ampul",
+              "bas": 0.0,
+              "bit": 0.2
+            },
+            {
+              "tip": "zipla",
+              "kez": 1,
+              "yukseklik": 0.35,
+              "bas": 0.12,
+              "bit": 0.22
+            },
+            {
+              "tip": "yuru",
+              "x": 0.32,
+              "bas": 0.24,
+              "bit": 0.5
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.5,
+              "bit": 0.75
+            },
+            {
+              "tip": "isaret_et",
+              "bas": 0.52,
+              "bit": 0.78
+            },
+            {
+              "tip": "balon",
+              "icerik": "daire",
+              "bas": 0.55,
+              "bit": 0.78
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.78,
+              "bit": 1.0
+            },
+            {
+              "tip": "evet",
+              "bas": 0.8,
+              "bit": 0.92
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": -0.3,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "kos",
+              "x": 0.12,
+              "bas": 0.25,
+              "bit": 0.5
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.55,
+              "bit": 0.75
+            },
+            {
+              "tip": "balon",
+              "icerik": "unlem",
+              "bas": 0.56,
+              "bit": 0.74
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.76,
+              "bit": 1.0
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.8,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "vurgu",
+          "an": 0.06
+        },
+        {
+          "tip": "davul",
+          "an": 0.3
+        },
+        {
+          "tip": "vurgu",
+          "an": 0.52
+        },
+        {
+          "tip": "parilti",
+          "an": 0.53
+        }
+      ]
+    },
+    {
+      "aciklama": "Lu kırmızı daireyi taşıyarak kapıya getirir ve yuvayı gösterir; daire 'pop' diye yuvasına oturur, sihirli çanlar çalar. İkisi zıplayıp dans eder.",
+      "sure": 18,
+      "muzik": "kutlama",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.08,
+        "odak_x": 0.42,
+        "odak_y": 0.48
+      },
+      "nesneler": [
+        {
+          "tur": "sekil_kapisi",
+          "x": 0.5,
+          "derinlik": 0.4,
+          "olcek": 1.2,
+          "parla": "daire",
+          "dolu_an": {
+            "daire": 0.4
+          }
+        },
+        {
+          "tur": "cicek",
+          "x": 0.08,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.93,
+          "derinlik": 0.06,
+          "renk": "#ffb300"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.2,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "isaret_et",
+              "bas": 0.25,
+              "bit": 0.38
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.4,
+              "bit": 0.5
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.5,
+              "bit": 1.0
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.44,
+              "bit": 0.56
+            },
+            {
+              "tip": "zipla",
+              "kez": 2,
+              "yukseklik": 0.4,
+              "bas": 0.6,
+              "bit": 0.72
+            },
+            {
+              "tip": "dans",
+              "bas": 0.74,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 1.15,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "tasi",
+              "nesne": "daire",
+              "olcek": 0.9,
+              "bas": 0.0,
+              "bit": 0.4
+            },
+            {
+              "tip": "yuru",
+              "x": 0.45,
+              "bas": 0.0,
+              "bit": 0.3
+            },
+            {
+              "tip": "yuru",
+              "x": 0.78,
+              "bas": 0.41,
+              "bit": 0.52
+            },
+            {
+              "tip": "don",
+              "yon": "sol",
+              "bas": 0.57,
+              "bit": 0.58
+            },
+            {
+              "tip": "zipla",
+              "kez": 2,
+              "yukseklik": 0.5,
+              "bas": 0.6,
+              "bit": 0.72
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.72,
+              "bit": 0.8
+            },
+            {
+              "tip": "dans",
+              "bas": 0.8,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "pop",
+          "an": 0.4
+        },
+        {
+          "tip": "sihir",
+          "an": 0.41
+        },
+        {
+          "tip": "alkis",
+          "an": 0.6
+        },
+        {
+          "tip": "parilti",
+          "an": 0.42
+        }
+      ]
+    },
+    {
+      "aciklama": "Tur 2: Daire yerinde gülümser. Şimdi kare yuvası ışıldar. La kare balonuyla düşünür, yuvayı gösterir; Lu kare balonuyla evet der ve zıplar.",
+      "sure": 14,
+      "muzik": "gizemli",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.1,
+        "odak_x": 0.5,
+        "odak_y": 0.45
+      },
+      "nesneler": [
+        {
+          "tur": "sekil_kapisi",
+          "x": 0.5,
+          "derinlik": 0.4,
+          "olcek": 1.2,
+          "dolu": [
+            "daire"
+          ],
+          "parla": "kare"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.08,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.93,
+          "derinlik": 0.06,
+          "renk": "#ffb300"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.2,
+          "derinlik": 0.1,
+          "ifade": "normal",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.0,
+              "bit": 0.2
+            },
+            {
+              "tip": "balon",
+              "icerik": "kare",
+              "bas": 0.15,
+              "bit": 0.55
+            },
+            {
+              "tip": "isaret_et",
+              "bas": 0.3,
+              "bit": 0.55
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.58,
+              "bit": 1.0
+            },
+            {
+              "tip": "evet",
+              "bas": 0.6,
+              "bit": 0.75
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.8,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "balon",
+              "icerik": "kare",
+              "bas": 0.55,
+              "bit": 0.85
+            },
+            {
+              "tip": "evet",
+              "bas": 0.6,
+              "bit": 0.72
+            },
+            {
+              "tip": "zipla",
+              "kez": 1,
+              "yukseklik": 0.4,
+              "bas": 0.82,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "parilti",
+          "an": 0.08
+        },
+        {
+          "tip": "zil",
+          "an": 0.15
+        }
+      ]
+    },
+    {
+      "aciklama": "Lu yine aceleyle koşar, sarı bir üçgenle döner; üçgen kare yuvasına sığmaz. Hayır, boing! Lu şaşırır; ikisi birlikte güler.",
+      "sure": 18,
+      "muzik": "komik",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.06,
+        "odak_x": 0.5,
+        "odak_y": 0.5
+      },
+      "nesneler": [
+        {
+          "tur": "sekil_kapisi",
+          "x": 0.5,
+          "derinlik": 0.4,
+          "olcek": 1.2,
+          "dolu": [
+            "daire"
+          ],
+          "parla": "kare"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.08,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.93,
+          "derinlik": 0.06,
+          "renk": "#ffb300"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.2,
+          "derinlik": 0.1,
+          "ifade": "normal",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.55,
+              "bit": 0.75
+            },
+            {
+              "tip": "hayir",
+              "bas": 0.62,
+              "bit": 0.74
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.76,
+              "bit": 1.0
+            },
+            {
+              "tip": "gul",
+              "bas": 0.84,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.8,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "kos",
+              "x": 1.2,
+              "bas": 0.0,
+              "bit": 0.18
+            },
+            {
+              "tip": "tasi",
+              "nesne": "ucgen",
+              "olcek": 0.9,
+              "bas": 0.25,
+              "bit": 1.0
+            },
+            {
+              "tip": "kos",
+              "x": 0.53,
+              "bas": 0.25,
+              "bit": 0.42
+            },
+            {
+              "tip": "hayir",
+              "bas": 0.55,
+              "bit": 0.66
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.56,
+              "bit": 0.85
+            },
+            {
+              "tip": "yuru",
+              "x": 0.8,
+              "bas": 0.67,
+              "bit": 0.8
+            },
+            {
+              "tip": "balon",
+              "icerik": "soru",
+              "bas": 0.68,
+              "bit": 0.86
+            },
+            {
+              "tip": "gul",
+              "bas": 0.88,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "vuus",
+          "an": 0.05
+        },
+        {
+          "tip": "vuus",
+          "an": 0.28
+        },
+        {
+          "tip": "boing",
+          "an": 0.56
+        },
+        {
+          "tip": "boing",
+          "an": 0.64
+        }
+      ]
+    },
+    {
+      "aciklama": "La'nın aklına fikir gelir (ampul). Çalıların arkasından mavi kare gülümseyerek bakar; La gösterir, Lu sevinçle zıplar ve kollarını açar.",
+      "sure": 18,
+      "muzik": "heyecanli",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.1,
+        "odak_x": 0.45,
+        "odak_y": 0.55
+      },
+      "nesneler": [
+        {
+          "tur": "kare",
+          "x": 0.6,
+          "derinlik": 0.32,
+          "olcek": 1.5,
+          "y": 0.08
+        },
+        {
+          "tur": "cali",
+          "x": 0.53,
+          "derinlik": 0.25,
+          "olcek": 1.2
+        },
+        {
+          "tur": "cali",
+          "x": 0.7,
+          "derinlik": 0.27,
+          "olcek": 1.3
+        },
+        {
+          "tur": "agac",
+          "x": 0.88,
+          "derinlik": 0.6
+        },
+        {
+          "tur": "cicek",
+          "x": 0.4,
+          "derinlik": 0.1,
+          "renk": "#f06292"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": -0.15,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "balon",
+              "icerik": "ampul",
+              "bas": 0.0,
+              "bit": 0.2
+            },
+            {
+              "tip": "zipla",
+              "kez": 1,
+              "yukseklik": 0.35,
+              "bas": 0.12,
+              "bit": 0.22
+            },
+            {
+              "tip": "yuru",
+              "x": 0.32,
+              "bas": 0.24,
+              "bit": 0.5
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.5,
+              "bit": 0.75
+            },
+            {
+              "tip": "isaret_et",
+              "bas": 0.52,
+              "bit": 0.78
+            },
+            {
+              "tip": "balon",
+              "icerik": "kare",
+              "bas": 0.55,
+              "bit": 0.78
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.78,
+              "bit": 1.0
+            },
+            {
+              "tip": "evet",
+              "bas": 0.8,
+              "bit": 0.92
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": -0.3,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "kos",
+              "x": 0.12,
+              "bas": 0.25,
+              "bit": 0.5
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.55,
+              "bit": 0.75
+            },
+            {
+              "tip": "balon",
+              "icerik": "unlem",
+              "bas": 0.56,
+              "bit": 0.74
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.76,
+              "bit": 1.0
+            },
+            {
+              "tip": "zipla",
+              "kez": 1,
+              "yukseklik": 0.4,
+              "bas": 0.78,
+              "bit": 0.9
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.9,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "vurgu",
+          "an": 0.06
+        },
+        {
+          "tip": "davul",
+          "an": 0.3
+        },
+        {
+          "tip": "vurgu",
+          "an": 0.52
+        },
+        {
+          "tip": "parilti",
+          "an": 0.53
+        }
+      ]
+    },
+    {
+      "aciklama": "Lu mavi kareyi kapıya getirir, yuvayı gösterir; kare 'pop' diye yerine oturur, sihirli çanlar çalar. Aynı sevinç: zıplama ve dans.",
+      "sure": 18,
+      "muzik": "kutlama",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.08,
+        "odak_x": 0.5,
+        "odak_y": 0.48
+      },
+      "nesneler": [
+        {
+          "tur": "sekil_kapisi",
+          "x": 0.5,
+          "derinlik": 0.4,
+          "olcek": 1.2,
+          "dolu": [
+            "daire"
+          ],
+          "parla": "kare",
+          "dolu_an": {
+            "kare": 0.4
+          }
+        },
+        {
+          "tur": "cicek",
+          "x": 0.08,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.93,
+          "derinlik": 0.06,
+          "renk": "#ffb300"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.2,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "isaret_et",
+              "bas": 0.25,
+              "bit": 0.38
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.4,
+              "bit": 0.5
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.5,
+              "bit": 1.0
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.44,
+              "bit": 0.56
+            },
+            {
+              "tip": "zipla",
+              "kez": 2,
+              "yukseklik": 0.4,
+              "bas": 0.6,
+              "bit": 0.72
+            },
+            {
+              "tip": "dans",
+              "bas": 0.74,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 1.15,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "tasi",
+              "nesne": "kare",
+              "olcek": 0.9,
+              "bas": 0.0,
+              "bit": 0.4
+            },
+            {
+              "tip": "yuru",
+              "x": 0.53,
+              "bas": 0.0,
+              "bit": 0.3
+            },
+            {
+              "tip": "yuru",
+              "x": 0.78,
+              "bas": 0.41,
+              "bit": 0.52
+            },
+            {
+              "tip": "don",
+              "yon": "sol",
+              "bas": 0.57,
+              "bit": 0.58
+            },
+            {
+              "tip": "zipla",
+              "kez": 2,
+              "yukseklik": 0.5,
+              "bas": 0.6,
+              "bit": 0.72
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.72,
+              "bit": 0.8
+            },
+            {
+              "tip": "dans",
+              "bas": 0.8,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "pop",
+          "an": 0.4
+        },
+        {
+          "tip": "sihir",
+          "an": 0.41
+        },
+        {
+          "tip": "alkis",
+          "an": 0.6
+        },
+        {
+          "tip": "parilti",
+          "an": 0.42
+        }
+      ]
+    },
+    {
+      "aciklama": "Tur 3: Daire ve kare yerinde. Şimdi üçgen yuvası ışıldar. La üçgen balonuyla düşünür ve gösterir; Lu üçgen balonuyla evet der ve zıplar.",
+      "sure": 14,
+      "muzik": "gizemli",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.1,
+        "odak_x": 0.58,
+        "odak_y": 0.45
+      },
+      "nesneler": [
+        {
+          "tur": "sekil_kapisi",
+          "x": 0.5,
+          "derinlik": 0.4,
+          "olcek": 1.2,
+          "dolu": [
+            "daire",
+            "kare"
+          ],
+          "parla": "ucgen"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.08,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.93,
+          "derinlik": 0.06,
+          "renk": "#ffb300"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.2,
+          "derinlik": 0.1,
+          "ifade": "normal",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.0,
+              "bit": 0.2
+            },
+            {
+              "tip": "balon",
+              "icerik": "ucgen",
+              "bas": 0.15,
+              "bit": 0.55
+            },
+            {
+              "tip": "isaret_et",
+              "bas": 0.3,
+              "bit": 0.55
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.58,
+              "bit": 1.0
+            },
+            {
+              "tip": "evet",
+              "bas": 0.6,
+              "bit": 0.75
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.8,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "balon",
+              "icerik": "ucgen",
+              "bas": 0.55,
+              "bit": 0.85
+            },
+            {
+              "tip": "evet",
+              "bas": 0.6,
+              "bit": 0.72
+            },
+            {
+              "tip": "zipla",
+              "kez": 1,
+              "yukseklik": 0.4,
+              "bas": 0.82,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "parilti",
+          "an": 0.08
+        },
+        {
+          "tip": "zil",
+          "an": 0.15
+        }
+      ]
+    },
+    {
+      "aciklama": "Lu üçüncü kez aceleyle koşar, bu sefer yeşil bir daireyle döner; daire üçgen yuvasına sığmaz. Hayır, boing! Lu şaşırır, sonra kendine güler; La da güler.",
+      "sure": 18,
+      "muzik": "komik",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.06,
+        "odak_x": 0.5,
+        "odak_y": 0.5
+      },
+      "nesneler": [
+        {
+          "tur": "sekil_kapisi",
+          "x": 0.5,
+          "derinlik": 0.4,
+          "olcek": 1.2,
+          "dolu": [
+            "daire",
+            "kare"
+          ],
+          "parla": "ucgen"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.08,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.93,
+          "derinlik": 0.06,
+          "renk": "#ffb300"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.2,
+          "derinlik": 0.1,
+          "ifade": "normal",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.55,
+              "bit": 0.75
+            },
+            {
+              "tip": "hayir",
+              "bas": 0.62,
+              "bit": 0.74
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.76,
+              "bit": 1.0
+            },
+            {
+              "tip": "gul",
+              "bas": 0.84,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.8,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "kos",
+              "x": 1.2,
+              "bas": 0.0,
+              "bit": 0.18
+            },
+            {
+              "tip": "tasi",
+              "nesne": "daire",
+              "olcek": 0.9,
+              "bas": 0.25,
+              "bit": 1.0,
+              "renk": "#22c55e"
+            },
+            {
+              "tip": "kos",
+              "x": 0.62,
+              "bas": 0.25,
+              "bit": 0.42
+            },
+            {
+              "tip": "hayir",
+              "bas": 0.55,
+              "bit": 0.66
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.56,
+              "bit": 0.85
+            },
+            {
+              "tip": "yuru",
+              "x": 0.8,
+              "bas": 0.67,
+              "bit": 0.8
+            },
+            {
+              "tip": "balon",
+              "icerik": "soru",
+              "bas": 0.68,
+              "bit": 0.86
+            },
+            {
+              "tip": "gul",
+              "bas": 0.88,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "vuus",
+          "an": 0.05
+        },
+        {
+          "tip": "vuus",
+          "an": 0.28
+        },
+        {
+          "tip": "boing",
+          "an": 0.56
+        },
+        {
+          "tip": "boing",
+          "an": 0.64
+        }
+      ]
+    },
+    {
+      "aciklama": "Sarı üçgen yüksek bir ağaç dalında gülümser. Lu altında üç kez zıplar ama yetişemez; kısa bir an üzülür (üzgün balonu).",
+      "sure": 18,
+      "muzik": "uzgun",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.06,
+        "odak_x": 0.5,
+        "odak_y": 0.4
+      },
+      "nesneler": [
+        {
+          "tur": "agac",
+          "x": 0.6,
+          "derinlik": 0.35,
+          "olcek": 2.8
+        },
+        {
+          "tur": "ucgen",
+          "x": 0.6,
+          "derinlik": 0.15,
+          "y": 0.95,
+          "olcek": 1.0
+        },
+        {
+          "tur": "cicek",
+          "x": 0.15,
+          "derinlik": 0.05,
+          "renk": "#ffb300"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.2,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "isaret_et",
+              "bas": 0.0,
+              "bit": 0.18
+            },
+            {
+              "tip": "balon",
+              "icerik": "ucgen",
+              "bas": 0.0,
+              "bit": 0.18
+            },
+            {
+              "tip": "ifade",
+              "ifade": "normal",
+              "bas": 0.75,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.44,
+          "derinlik": 0.1,
+          "ifade": "normal",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.52,
+              "bas": 0.0,
+              "bit": 0.12
+            },
+            {
+              "tip": "zipla",
+              "kez": 3,
+              "yukseklik": 0.4,
+              "bas": 0.18,
+              "bit": 0.62
+            },
+            {
+              "tip": "ifade",
+              "ifade": "uzgun",
+              "bas": 0.64,
+              "bit": 1.0
+            },
+            {
+              "tip": "balon",
+              "icerik": "uzgun",
+              "bas": 0.68,
+              "bit": 0.95
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "davul",
+          "an": 0.15
+        },
+        {
+          "tip": "boing",
+          "an": 0.62
+        }
+      ]
+    },
+    {
+      "aciklama": "La'nın aklına fikir gelir (ampul). Ağacın altına yürür, uzun boynuyla dala uzanır, kollarını kaldırıp üçgeni alır; üçgen artık La'nın elindedir. Lu sevinçle zıplar.",
+      "sure": 18,
+      "muzik": "heyecanli",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.08,
+        "odak_x": 0.58,
+        "odak_y": 0.4
+      },
+      "nesneler": [
+        {
+          "tur": "agac",
+          "x": 0.6,
+          "derinlik": 0.35,
+          "olcek": 2.8
+        },
+        {
+          "tur": "ucgen",
+          "x": 0.6,
+          "derinlik": 0.15,
+          "y": 0.95,
+          "olcek": 1.0,
+          "kaybol": 0.74
+        },
+        {
+          "tur": "cicek",
+          "x": 0.15,
+          "derinlik": 0.05,
+          "renk": "#ffb300"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.2,
+          "derinlik": 0.12,
+          "ifade": "normal",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "balon",
+              "icerik": "ampul",
+              "bas": 0.05,
+              "bit": 0.25
+            },
+            {
+              "tip": "zipla",
+              "kez": 1,
+              "yukseklik": 0.3,
+              "bas": 0.18,
+              "bit": 0.28
+            },
+            {
+              "tip": "yuru",
+              "x": 0.57,
+              "bas": 0.3,
+              "bit": 0.52
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.55,
+              "bit": 0.74
+            },
+            {
+              "tip": "tasi",
+              "nesne": "ucgen",
+              "olcek": 0.9,
+              "bas": 0.74,
+              "bit": 1.0
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.76,
+              "bit": 1.0
+            },
+            {
+              "tip": "evet",
+              "bas": 0.86,
+              "bit": 0.98
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.52,
+          "derinlik": 0.1,
+          "ifade": "uzgun",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.05,
+              "bit": 0.3
+            },
+            {
+              "tip": "yuru",
+              "x": 0.8,
+              "bas": 0.25,
+              "bit": 0.4
+            },
+            {
+              "tip": "don",
+              "yon": "sol",
+              "bas": 0.42,
+              "bit": 0.45
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.6,
+              "bit": 1.0
+            },
+            {
+              "tip": "zipla",
+              "kez": 2,
+              "yukseklik": 0.5,
+              "bas": 0.7,
+              "bit": 0.85
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.86,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "vurgu",
+          "an": 0.08
+        },
+        {
+          "tip": "davul",
+          "an": 0.35
+        },
+        {
+          "tip": "parilti",
+          "an": 0.74
+        },
+        {
+          "tip": "alkis",
+          "an": 0.88
+        }
+      ]
+    },
+    {
+      "aciklama": "La daldan aldığı üçgeni gururla kapıya taşır ve üçgen yuvasının önüne tutar; Lu yuvayı gösterir. Üçgen 'pop' diye oturur, sihirli çanlar çalar. Üç yuva da dolu! İkisi zıplayıp dans eder.",
+      "sure": 18,
+      "muzik": "kutlama",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.08,
+        "odak_x": 0.55,
+        "odak_y": 0.48
+      },
+      "nesneler": [
+        {
+          "tur": "sekil_kapisi",
+          "x": 0.5,
+          "derinlik": 0.4,
+          "olcek": 1.2,
+          "dolu": [
+            "daire",
+            "kare"
+          ],
+          "parla": "ucgen",
+          "dolu_an": {
+            "ucgen": 0.4
+          }
+        },
+        {
+          "tur": "cicek",
+          "x": 0.08,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.93,
+          "derinlik": 0.06,
+          "renk": "#ffb300"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": -0.15,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "tasi",
+              "nesne": "ucgen",
+              "olcek": 0.9,
+              "bas": 0.0,
+              "bit": 0.4
+            },
+            {
+              "tip": "yuru",
+              "x": 0.53,
+              "bas": 0.02,
+              "bit": 0.3
+            },
+            {
+              "tip": "yuru",
+              "x": 0.2,
+              "bas": 0.41,
+              "bit": 0.52
+            },
+            {
+              "tip": "don",
+              "yon": "sag",
+              "bas": 0.59,
+              "bit": 0.6
+            },
+            {
+              "tip": "zipla",
+              "kez": 2,
+              "yukseklik": 0.4,
+              "bas": 0.6,
+              "bit": 0.72
+            },
+            {
+              "tip": "dans",
+              "bas": 0.74,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.8,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "isaret_et",
+              "bas": 0.2,
+              "bit": 0.36
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.4,
+              "bit": 0.5
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.5,
+              "bit": 1.0
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.44,
+              "bit": 0.56
+            },
+            {
+              "tip": "zipla",
+              "kez": 2,
+              "yukseklik": 0.5,
+              "bas": 0.6,
+              "bit": 0.72
+            },
+            {
+              "tip": "dans",
+              "bas": 0.74,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "pop",
+          "an": 0.4
+        },
+        {
+          "tip": "sihir",
+          "an": 0.41
+        },
+        {
+          "tip": "alkis",
+          "an": 0.6
+        },
+        {
+          "tip": "parilti",
+          "an": 0.42
+        }
+      ]
+    },
+    {
+      "aciklama": "Üç şekil birlikte ışıldar, kapı altın bir ışıkla açılır ve arkasında kocaman bir gökkuşağı belirir. La ve Lu şaşkınlıkla bakar, sonra sevinçle kollarını kaldırır.",
+      "sure": 20,
+      "muzik": "heyecanli",
+      "arkaplan": "cayir",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a wide sunny meadow with soft green grass, scattered wildflowers, a few round bushes and gentle rolling hills under a bright blue sky, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.12,
+        "odak_x": 0.5,
+        "odak_y": 0.42
+      },
+      "nesneler": [
+        {
+          "tur": "gokkusagi",
+          "x": 0.5,
+          "derinlik": 0.9,
+          "olcek": 1.6,
+          "gorun": 0.5
+        },
+        {
+          "tur": "sekil_kapisi",
+          "x": 0.5,
+          "derinlik": 0.4,
+          "olcek": 1.2,
+          "dolu": [
+            "daire",
+            "kare",
+            "ucgen"
+          ],
+          "acik_an": 0.3
+        },
+        {
+          "tur": "cicek",
+          "x": 0.08,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.93,
+          "derinlik": 0.06,
+          "renk": "#ffb300"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.2,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.3,
+              "bit": 0.6
+            },
+            {
+              "tip": "balon",
+              "icerik": "unlem",
+              "bas": 0.32,
+              "bit": 0.55
+            },
+            {
+              "tip": "isaret_et",
+              "bas": 0.5,
+              "bit": 0.65
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.62,
+              "bit": 1.0
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.7,
+              "bit": 0.9
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.8,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.3,
+              "bit": 0.6
+            },
+            {
+              "tip": "balon",
+              "icerik": "gokkusagi",
+              "bas": 0.34,
+              "bit": 0.57
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.62,
+              "bit": 1.0
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.7,
+              "bit": 0.85
+            },
+            {
+              "tip": "zipla",
+              "kez": 1,
+              "yukseklik": 0.5,
+              "bas": 0.85,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "davul",
+          "an": 0.15
+        },
+        {
+          "tip": "sihir",
+          "an": 0.3
+        },
+        {
+          "tip": "vurgu",
+          "an": 0.32
+        },
+        {
+          "tip": "parilti",
+          "an": 0.5
+        },
+        {
+          "tip": "alkis",
+          "an": 0.72
+        }
+      ]
+    },
+    {
+      "aciklama": "Kapının ardındaki şekil bahçesi: havada gülen daire, kare ve üçgenler süzülür, gökkuşağı parlar. La ve Lu içeri yürür, etrafa hayranlıkla bakar ve dans eder.",
+      "sure": 18,
+      "muzik": "neseli",
+      "arkaplan": "bahce",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a cheerful magical flower garden with colorful flower beds, neatly trimmed round hedges, a soft winding path and gentle hills in the distance, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.06,
+        "odak_x": 0.5,
+        "odak_y": 0.5
+      },
+      "nesneler": [
+        {
+          "tur": "gokkusagi",
+          "x": 0.5,
+          "derinlik": 0.9,
+          "olcek": 1.6
+        },
+        {
+          "tur": "daire",
+          "x": 0.3,
+          "derinlik": 0.5,
+          "y": 0.45,
+          "yuzer": true
+        },
+        {
+          "tur": "kare",
+          "x": 0.5,
+          "derinlik": 0.5,
+          "y": 0.55,
+          "yuzer": true
+        },
+        {
+          "tur": "ucgen",
+          "x": 0.7,
+          "derinlik": 0.5,
+          "y": 0.45,
+          "yuzer": true
+        },
+        {
+          "tur": "cicek",
+          "x": 0.1,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.9,
+          "derinlik": 0.05,
+          "renk": "#ab47bc"
+        },
+        {
+          "tur": "kelebek",
+          "x": 0.6,
+          "derinlik": 0.3
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": -0.15,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.35,
+              "bas": 0.0,
+              "bit": 0.35
+            },
+            {
+              "tip": "ifade",
+              "ifade": "saskin",
+              "bas": 0.36,
+              "bit": 0.55
+            },
+            {
+              "tip": "balon",
+              "icerik": "yildiz",
+              "bas": 0.38,
+              "bit": 0.6
+            },
+            {
+              "tip": "ifade",
+              "ifade": "mutlu",
+              "bas": 0.6,
+              "bit": 1.0
+            },
+            {
+              "tip": "dans",
+              "bas": 0.7,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": -0.3,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "yuru",
+              "x": 0.6,
+              "bas": 0.05,
+              "bit": 0.4
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.42,
+              "bit": 0.6
+            },
+            {
+              "tip": "balon",
+              "icerik": "kalp",
+              "bas": 0.45,
+              "bit": 0.65
+            },
+            {
+              "tip": "dans",
+              "bas": 0.7,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "parilti",
+          "an": 0.1
+        },
+        {
+          "tip": "sihir",
+          "an": 0.4
+        }
+      ]
+    },
+    {
+      "aciklama": "Eşleştirme oyunu 1: La gökyüzünü gösterir, güneş balonu çıkar. Lu düşünür ve daire balonu çıkarır; La evet der, havadaki daire parlar. Güneş bir dairedir!",
+      "sure": 18,
+      "muzik": "neseli",
+      "arkaplan": "bahce",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a cheerful magical flower garden with colorful flower beds, neatly trimmed round hedges, a soft winding path and gentle hills in the distance, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.06,
+        "odak_x": 0.5,
+        "odak_y": 0.45
+      },
+      "nesneler": [
+        {
+          "tur": "gokkusagi",
+          "x": 0.5,
+          "derinlik": 0.9,
+          "olcek": 1.6
+        },
+        {
+          "tur": "daire",
+          "x": 0.5,
+          "derinlik": 0.4,
+          "y": 0.6,
+          "yuzer": true,
+          "olcek": 1.3
+        },
+        {
+          "tur": "cicek",
+          "x": 0.1,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.9,
+          "derinlik": 0.05,
+          "renk": "#ab47bc"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.3,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "isaret_et",
+              "bas": 0.08,
+              "bit": 0.4
+            },
+            {
+              "tip": "balon",
+              "icerik": "gunes",
+              "bas": 0.1,
+              "bit": 0.42
+            },
+            {
+              "tip": "evet",
+              "bas": 0.7,
+              "bit": 0.82
+            },
+            {
+              "tip": "gul",
+              "bas": 0.86,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.7,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "balon",
+              "icerik": "daire",
+              "bas": 0.45,
+              "bit": 0.72
+            },
+            {
+              "tip": "isaret_et",
+              "bas": 0.48,
+              "bit": 0.7
+            },
+            {
+              "tip": "zipla",
+              "kez": 2,
+              "yukseklik": 0.4,
+              "bas": 0.78,
+              "bit": 0.92
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "zil",
+          "an": 0.1
+        },
+        {
+          "tip": "zil",
+          "an": 0.45
+        },
+        {
+          "tip": "parilti",
+          "an": 0.72
+        },
+        {
+          "tip": "alkis",
+          "an": 0.8
+        }
+      ]
+    },
+    {
+      "aciklama": "Eşleştirme oyunu 2: Bahçedeki küçük evin önünde La kare balonuyla pencereyi, Lu üçgen balonuyla çatıyı gösterir; ikisi de evet der, havadaki kare ve üçgen parlar.",
+      "sure": 20,
+      "muzik": "neseli",
+      "arkaplan": "bahce",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a cheerful magical flower garden with colorful flower beds, neatly trimmed round hedges, a soft winding path and gentle hills in the distance, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.08,
+        "odak_x": 0.5,
+        "odak_y": 0.45
+      },
+      "nesneler": [
+        {
+          "tur": "ev",
+          "x": 0.5,
+          "derinlik": 0.45,
+          "olcek": 1.6
+        },
+        {
+          "tur": "kare",
+          "x": 0.36,
+          "derinlik": 0.4,
+          "y": 0.75,
+          "yuzer": true
+        },
+        {
+          "tur": "ucgen",
+          "x": 0.64,
+          "derinlik": 0.4,
+          "y": 0.75,
+          "yuzer": true
+        },
+        {
+          "tur": "cicek",
+          "x": 0.1,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.9,
+          "derinlik": 0.05,
+          "renk": "#ab47bc"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.2,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "balon",
+              "icerik": "ev",
+              "bas": 0.08,
+              "bit": 0.42
+            },
+            {
+              "tip": "isaret_et",
+              "bas": 0.1,
+              "bit": 0.42
+            },
+            {
+              "tip": "balon",
+              "icerik": "kare",
+              "bas": 0.45,
+              "bit": 0.7
+            },
+            {
+              "tip": "evet",
+              "bas": 0.5,
+              "bit": 0.62
+            },
+            {
+              "tip": "dans",
+              "bas": 0.85,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.8,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "isaret_et",
+              "bas": 0.45,
+              "bit": 0.75
+            },
+            {
+              "tip": "balon",
+              "icerik": "ucgen",
+              "bas": 0.5,
+              "bit": 0.78
+            },
+            {
+              "tip": "evet",
+              "bas": 0.72,
+              "bit": 0.82
+            },
+            {
+              "tip": "zipla",
+              "kez": 2,
+              "yukseklik": 0.4,
+              "bas": 0.84,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "zil",
+          "an": 0.45
+        },
+        {
+          "tip": "zil",
+          "an": 0.52
+        },
+        {
+          "tip": "parilti",
+          "an": 0.7
+        },
+        {
+          "tip": "alkis",
+          "an": 0.85
+        }
+      ]
+    },
+    {
+      "aciklama": "Dans partisi: daire, kare ve üçgen havada süzülürken La ve Lu dans eder, zıplar, kollarını kaldırır ve kahkahayla güler.",
+      "sure": 20,
+      "muzik": "kutlama",
+      "arkaplan": "bahce",
+      "zaman": "gunduz",
+      "hava": "",
+      "yz_arkaplan": "a cheerful magical flower garden with colorful flower beds, neatly trimmed round hedges, a soft winding path and gentle hills in the distance, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.08,
+        "odak_x": 0.5,
+        "odak_y": 0.5
+      },
+      "nesneler": [
+        {
+          "tur": "gokkusagi",
+          "x": 0.5,
+          "derinlik": 0.9,
+          "olcek": 1.6
+        },
+        {
+          "tur": "daire",
+          "x": 0.25,
+          "derinlik": 0.5,
+          "y": 0.5,
+          "yuzer": true
+        },
+        {
+          "tur": "kare",
+          "x": 0.5,
+          "derinlik": 0.5,
+          "y": 0.62,
+          "yuzer": true
+        },
+        {
+          "tur": "ucgen",
+          "x": 0.75,
+          "derinlik": 0.5,
+          "y": 0.5,
+          "yuzer": true
+        },
+        {
+          "tur": "yildiz",
+          "x": 0.12,
+          "derinlik": 0.6,
+          "y": 0.6
+        },
+        {
+          "tur": "yildiz",
+          "x": 0.88,
+          "derinlik": 0.6,
+          "y": 0.6
+        },
+        {
+          "tur": "kelebek",
+          "x": 0.5,
+          "derinlik": 0.3
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.38,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "dans",
+              "bas": 0.0,
+              "bit": 0.3
+            },
+            {
+              "tip": "zipla",
+              "kez": 2,
+              "yukseklik": 0.4,
+              "bas": 0.32,
+              "bit": 0.45
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.48,
+              "bit": 0.6
+            },
+            {
+              "tip": "dans",
+              "bas": 0.62,
+              "bit": 0.88
+            },
+            {
+              "tip": "gul",
+              "bas": 0.88,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.6,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "dans",
+              "bas": 0.0,
+              "bit": 0.3
+            },
+            {
+              "tip": "zipla",
+              "kez": 2,
+              "yukseklik": 0.5,
+              "bas": 0.32,
+              "bit": 0.45
+            },
+            {
+              "tip": "kollar_yukari",
+              "bas": 0.48,
+              "bit": 0.6
+            },
+            {
+              "tip": "dans",
+              "bas": 0.62,
+              "bit": 0.88
+            },
+            {
+              "tip": "gul",
+              "bas": 0.88,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "alkis",
+          "an": 0.05
+        },
+        {
+          "tip": "parilti",
+          "an": 0.3
+        },
+        {
+          "tip": "kanat",
+          "an": 0.5
+        },
+        {
+          "tip": "alkis",
+          "an": 0.62
+        },
+        {
+          "tip": "parilti",
+          "an": 0.9
+        }
+      ]
+    },
+    {
+      "aciklama": "Gün batımı. Gökkuşağı yumuşakça parlar. La ve Lu yan yana gelip sarılır, kalp balonu çıkar; sonra izleyiciye dönüp el sallarlar.",
+      "sure": 22,
+      "muzik": "sakin",
+      "arkaplan": "bahce",
+      "zaman": "aksam",
+      "hava": "",
+      "yz_arkaplan": "a cheerful magical flower garden with colorful flower beds, neatly trimmed round hedges, a soft winding path and gentle hills in the distance, open grassy space in the middle foreground",
+      "kamera": {
+        "zoom_bas": 1.0,
+        "zoom_bit": 1.1,
+        "odak_x": 0.5,
+        "odak_y": 0.5
+      },
+      "nesneler": [
+        {
+          "tur": "gokkusagi",
+          "x": 0.5,
+          "derinlik": 0.9,
+          "olcek": 1.6
+        },
+        {
+          "tur": "daire",
+          "x": 0.2,
+          "derinlik": 0.5,
+          "y": 0.5,
+          "yuzer": true
+        },
+        {
+          "tur": "kare",
+          "x": 0.5,
+          "derinlik": 0.55,
+          "y": 0.85,
+          "yuzer": true
+        },
+        {
+          "tur": "ucgen",
+          "x": 0.8,
+          "derinlik": 0.5,
+          "y": 0.5,
+          "yuzer": true
+        },
+        {
+          "tur": "cicek",
+          "x": 0.1,
+          "derinlik": 0.05,
+          "renk": "#f06292"
+        },
+        {
+          "tur": "cicek",
+          "x": 0.9,
+          "derinlik": 0.05,
+          "renk": "#ab47bc"
+        }
+      ],
+      "oyuncular": [
+        {
+          "karakter": "la",
+          "x": 0.38,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sag",
+          "hareketler": [
+            {
+              "tip": "saril",
+              "bas": 0.1,
+              "bit": 0.4
+            },
+            {
+              "tip": "balon",
+              "icerik": "kalp",
+              "bas": 0.15,
+              "bit": 0.45
+            },
+            {
+              "tip": "evet",
+              "bas": 0.48,
+              "bit": 0.58
+            },
+            {
+              "tip": "el_salla",
+              "bas": 0.62,
+              "bit": 1.0
+            }
+          ]
+        },
+        {
+          "karakter": "lu",
+          "x": 0.58,
+          "derinlik": 0.1,
+          "ifade": "mutlu",
+          "yon": "sol",
+          "hareketler": [
+            {
+              "tip": "saril",
+              "bas": 0.1,
+              "bit": 0.4
+            },
+            {
+              "tip": "balon",
+              "icerik": "kalp",
+              "bas": 0.2,
+              "bit": 0.48
+            },
+            {
+              "tip": "gul",
+              "bas": 0.48,
+              "bit": 0.58
+            },
+            {
+              "tip": "el_salla",
+              "bas": 0.62,
+              "bit": 1.0
+            }
+          ]
+        }
+      ],
+      "efektler": [
+        {
+          "tip": "parilti",
+          "an": 0.15
+        },
+        {
+          "tip": "zil",
+          "an": 0.62
+        },
+        {
+          "tip": "parilti",
+          "an": 0.9
+        }
+      ]
+    }
+  ]
+}

@@ -70,6 +70,7 @@ sahneler.forEach((sh, i) => {
     aralik(n.x, -0.2, 1.2, `${yer}.nesneler[${j}].x`);
     aralik(n.derinlik, 0, 1, `${yer}.nesneler[${j}].derinlik`);
     aralik(n.gorun, 0, 1, `${yer}.nesneler[${j}].gorun`);
+    aralik(n.kaybol, 0, 1, `${yer}.nesneler[${j}].kaybol`);
   });
   const oyuncular = sh.oyuncular || [];
   if (!oyuncular.length) uyarilar.push(`${yer}: sahnede hiç karakter yok`);
