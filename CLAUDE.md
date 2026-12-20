@@ -17,6 +17,24 @@ Dünyanın her yerindeki 3-7 yaş çocuklar için **konuşmasız ve yazısız**,
 
 Tüm akış: `/yeni-bolum [konu]` (`.claude/skills/yeni-bolum/SKILL.md`).
 
+### Kurucu ekip (10 kişi): yeni proje ve iş kurma
+
+| Ajan | Rol |
+|---|---|
+| `genel-mudur` | Brief, **iş dağılımı** (`gorev-dagilimi.md`), tutarlılık denetimi, `IS-PLANI.md` |
+| `pazar-arastirmaci` | Pazar büyüklüğü, rakipler, hedef müşteri, doğrulama deneyleri |
+| `is-modeli-stratejisti` | Değer önerisi, iş modeli kanvası, gelir modeli, fiyat, birim ekonomisi |
+| `urun-yoneticisi` | MVP kapsamı, kullanıcı hikâyeleri, metrikler, yol haritası |
+| `teknik-mimar` | Teknoloji ve mimari, maliyet, çalışan proje iskeleti (`proje/`) |
+| `marka-tasarimci` | İsim, marka kimliği, SVG logo |
+| `pazarlama-uzmani` | Konumlandırma, kanallar, lansman, 90 günlük içerik takvimi |
+| `satis-is-gelistirme` | İlk 10 müşteri, satış süreci, ortaklıklar, operasyon |
+| `finans-uzmani` | Kuruluş bütçesi, 12/36 aylık projeksiyon, başabaş, finansman |
+| `hukuk-uyum` | Şirket türü, kuruluş, vergi, KVKK, marka tescili, sözleşmeler |
+
+Akış: `/yeni-is [iş fikri]` (`.claude/skills/yeni-is/SKILL.md`). Çıktılar `isler/NNN-ad/`, liste `isler/ARSIV.md`.
+Hukuki ve mali çıktılar ön hazırlıktır; avukat ve mali müşavirle doğrulanmalıdır.
+
 ## Yapı
 
 - `motor/`: `cizim.js` (çizim), `render.js` (video), `muzik.py` (müzik/efekt/zamanlama), `yz.py` (Imagen/Veo), `birlestir.sh`, `dogrula.js`. Biçim: `motor/SENARYO.md`.
