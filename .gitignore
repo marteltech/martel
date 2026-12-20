@@ -6,3 +6,6 @@ bolumler/*/kontrol/
 __pycache__/
 node_modules/
 bolumler/*/gorseller/*.mp4
+finans/veri/
+finans/portfoy.csv
+finans/raporlar/

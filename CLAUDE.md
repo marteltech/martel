@@ -31,3 +31,9 @@ Tüm akış: `/yeni-bolum [konu]` (`.claude/skills/yeni-bolum/SKILL.md`).
 - Videolar YouTube'a **otomatik yüklenmez**; kanal sahibi kontrol edip yükler.
 - İçerik özgün; var olan çizgi film/marka karakterleri kullanılmaz. Çocuk güvenliği: şiddet, korkutucu öğe, tehlikeli davranış yok.
 - Yapay zekâ ücretlidir: bölüm başına en fazla 3-4 yeni mekân ve 2 klip; kütüphanedeki mekânları tercih et.
+
+## Finans ve borsa komutları (kanaldan bağımsız)
+
+`finans/finans.py` (yalnızca standart kütüphane) ve şu komutlar: `/hisse SEMBOL`, `/piyasa`, `/portfoy`, `/karsilastir S1 S2`, `/finans-hesap`.
+Veri: Yahoo Finance (`query1.finance.yahoo.com`) ve TCMB (`www.tcmb.gov.tr`) — ortam ağında açık olmalı; yoksa `--csv` ile yerel veri.
+Kişisel portföy `finans/portfoy.csv` git'e girmez. Çıktılar yatırım tavsiyesi değildir.
