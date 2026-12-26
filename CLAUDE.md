@@ -20,6 +20,7 @@ Tüm akış: `/yeni-bolum [konu]` (`.claude/skills/yeni-bolum/SKILL.md`).
 ## Yapı
 
 - `motor/`: `cizim.js` (çizim), `render.js` (video), `muzik.py` (müzik/efekt/zamanlama), `yz.py` (Imagen/Veo), `birlestir.sh`, `dogrula.js`. Biçim: `motor/SENARYO.md`.
+- `motor/b3d/`: ücretsiz 3B kukla animasyonu (Blender Cycles): `atolye.py` (malzeme, karakter, dekor), `cek.py`/`cek_hepsi.sh` (kare çekimi), `kurgu.py` (video, kapak). Örnek: `bolumler/002-usuyen-ay/film.py`, `ses.py`.
 - `bolumler/NNN-ad/`: `hikaye.md`, `senaryo.json`, `zamanlama.json`, `youtube.md`, `gorseller/`; üretilenler `cikti/` (git'e girmez).
 - `varliklar/arkaplanlar/`: yapay zekâ mekân kütüphanesi (bölümler arasında tekrar kullanılır).
 - `bolumler/ARSIV.md`: bölümler, kalıcı karakterler, mekân kütüphanesi.

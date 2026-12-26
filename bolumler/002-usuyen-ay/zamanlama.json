@@ -1,0 +1,71 @@
+{
+ "segmentler": [
+  {
+   "tip": "plan",
+   "ad": "oda",
+   "bas": 0,
+   "sure": 10
+  },
+  {
+   "tip": "plan",
+   "ad": "hapsu",
+   "bas": 10,
+   "sure": 10
+  },
+  {
+   "tip": "plan",
+   "ad": "fikir",
+   "bas": 20,
+   "sure": 10
+  },
+  {
+   "tip": "plan",
+   "ad": "kutu",
+   "bas": 30,
+   "sure": 12
+  },
+  {
+   "tip": "plan",
+   "ad": "bulutlar",
+   "bas": 42,
+   "sure": 10
+  },
+  {
+   "tip": "plan",
+   "ad": "balina",
+   "bas": 52,
+   "sure": 14
+  },
+  {
+   "tip": "plan",
+   "ad": "seker",
+   "bas": 66,
+   "sure": 12
+  },
+  {
+   "tip": "plan",
+   "ad": "varis",
+   "bas": 78,
+   "sure": 12
+  },
+  {
+   "tip": "plan",
+   "ad": "saril",
+   "bas": 90,
+   "sure": 14
+  },
+  {
+   "tip": "plan",
+   "ad": "uyku",
+   "bas": 104,
+   "sure": 12
+  },
+  {
+   "tip": "plan",
+   "ad": "donus",
+   "bas": 116,
+   "sure": 16
+  }
+ ],
+ "toplam": 132
+}

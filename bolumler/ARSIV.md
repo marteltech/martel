@@ -3,6 +3,7 @@
 | No | Başlık (TR / EN) | Ana karakterler | Ders | Mekânlar | Tarih | Durum |
 |---|---|---|---|---|---|---|
 | 001 | Üç Arkadaş ve Elma Ağacı / Three Friends and the Apple Tree | Fındık / Hazel (sincap), Dikencik / Prickles (kirpi), Bal / Honey (ayı) | Birlikte çalışınca en zor işler bile kolaylaşır. (yardımlaşma) | bahce (sabah, gündüz, akşam), ev_ici (akşam); vektör dekor, yapay zekâ görseli yok | 2026-12-14 | Onaylandı, konuşmasız sürüm (yükleme bekliyor) |
+| 002 | Üşüyen Ay / The Chilly Moon | Ada (çocuk), Pofuduk / Fluff (peluş tavşan), Ay Dede, Gök Balinası | Sevdiğin şeyi paylaşmak herkesi ısıtır. (şefkat) | 3B: Ada'nın odası, bulut denizi, şeker gezegenleri, Ay'ın yanı | 2026-12-26 | Üretildi (sahip kontrolü bekliyor) |
 
 ## Kalıcı karakterler
 
@@ -20,6 +21,8 @@ Birden fazla bölümde kullanılabilecek karakterler. Yeniden kullanırken `kara
   ```json
   "bal": { "tur": "ayi", "ad": "Bal", "ad_en": "Honey", "renk": "#8d5524", "aksesuar": "sapka", "aksesuar_renk": "#fbc02d" }
   ```
+
+- **Ada, Pofuduk, Ay Dede, Gök Balinası** (3B, ilk: 002): `motor/b3d/atolye.py` içindeki `Ada`, `Tavsan`, `Ay`, `Balina`, `Roket` sınıfları.
 
 ## Mekân kütüphanesi
 
