@@ -6,13 +6,13 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 B = Path(sys.argv[1]).resolve(); K = B / 'cikti'; KP = sys.argv[sys.argv.index('--kapak') + 1] if '--kapak' in sys.argv else None
 PL = ast.literal_eval(re.search(r'PLANLAR = (\[.*?\)\])', (B / 'film.py').read_text(encoding='utf-8'), re.S).group(1))
-RENK = ('scale=1920:1080:flags=lanczos,format=gbrp,eq=contrast=1.07:saturation=1.22:brightness=0.005,unsharp=5:5:0.45:3:3:0.0,split[a][b];'
-        '[b]curves=all=\'0/0 0.62/0 0.85/0.55 1/1\',scale=480:270,gblur=sigma=11,scale=1920:1080:flags=bicubic[g];[a][g]blend=all_mode=screen:all_opacity=0.42,vignette=PI/5.2')
+RENK = ('scale=1920:1080:flags=lanczos,format=yuv444p,eq=contrast=1.07:saturation=1.12:brightness=0.02:gamma=1.07,unsharp=5:5:0.45:3:3:0.0,format=gbrp,split[a][b];'   # ışıma RGB'de karışmalı, YUV'da renk mora kayar
+        '[b]curves=all=\'0/0 0.62/0 0.85/0.55 1/1\',format=gbrp,scale=480:270,gblur=sigma=11,scale=1920:1080:flags=bicubic,format=gbrp[g];[a][g]blend=all_mode=screen:all_opacity=0.42,format=yuv444p,vignette=PI/9')
 def ff(*a): subprocess.run(['ffmpeg', '-y', '-v', 'error', *map(str, a)], check=True)
 def plan(q):
     ad, s, ac, kap = q; N = len(list((K / 'kareler' / ad).glob('[0-9]*.png'))); assert N == s * 12, f'{ad}: {N}/{s * 12} kare'
-    f = RENK + ',fps=24,noise=alls=3:allf=t' + (f',fade=t=in:st=0:d={ac}' if ac else '') + (f',fade=t=out:st={s - kap}:d={kap}' if kap else '') + ',format=yuv420p'
-    ff('-framerate', 12, '-i', K / 'kareler' / ad / '%04d.png', '-filter_complex', f, '-frames:v', s * 24, '-c:v', 'libx264', '-preset', 'medium', '-crf', 17, '-threads', 2, K / f'p_{ad}.mp4')
+    f = RENK + ',fps=24,tpad=stop_mode=clone:stop_duration=1,noise=alls=3:allf=t' + (f',fade=t=in:st=0:d={ac}' if ac else '') + (f',fade=t=out:st={s - kap}:d={kap}' if kap else '') + ',scale=in_color_matrix=bt601:out_color_matrix=bt709:out_range=tv,format=yuv420p'
+    ff('-framerate', 12, '-i', K / 'kareler' / ad / '%04d.png', '-filter_complex', f, '-frames:v', s * 24, '-c:v', 'libx264', '-preset', 'medium', '-crf', 17, '-threads', 2, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', K / f'p_{ad}.mp4')
 with ThreadPoolExecutor(2) as h: list(h.map(plan, PL))
 (K / 'liste.txt').write_text(''.join(f"file 'p_{p[0]}.mp4'\n" for p in PL))
 ff('-f', 'concat', '-safe', 0, '-i', K / 'liste.txt', '-i', B / 'ses/muzik.wav', '-i', B / 'ses/efekt.wav', '-filter_complex',
