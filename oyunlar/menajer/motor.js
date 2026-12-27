@@ -132,7 +132,7 @@ function newGame(me, own, tier) {
   G.L = firstLeagues(me, tier); [G.tier, G.gi] = where(me); act().forEach(fillSquad); takeOver(me); startSeason(); act().forEach(autoXI); return G; }
 function takeOver(t) {
   const [tr, g] = where(t); if (tr !== G.tier || g !== G.gi) { activate(tr, g); G.fix = fixOf(act()); G.res = Array(G.week).fill(null); }
-  const s = strength(t); G.me = t; G.watch = []; G.fav = []; G.debt = []; G.pay = []; G.bol = -1; G.red = 0; G.conf = 60; G.offers = []; G.market = []; G.po = null; G.form = [];
+  const s = strength(t); G.me = t; G.watch = []; G.fav = []; G.ekip = G.aday = G.eg = null; G.debt = []; G.pay = []; G.bol = -1; G.red = 0; G.conf = 60; G.offers = []; G.market = []; G.po = null; G.form = [];
   G.cash = Math.round(5 * 1.17 ** (s - 70) * 100) / 100; G.cap = cap0(t, tr, s); G.sey = [0, 0, 0]; G.ist = newIst(); G.acad = tr < 1 ? 3 : tr < 4 ? 2 : 1; G.sc = tr < 1 ? 3 : tr < 4 ? 2 : 1;
   for (const k in TAK) tac(t)[k] = TAK[k][2]; if (G.fix.length) gunKur(); if (G.fix.length && G.week >= HAFTA()) { finishOthers(); startPO(); } cupCheck(); }
 const strength = t => isAct(t) ? avg(squad(t).map(p => p.p).sort((a, b) => b - a).slice(0, 14)) : G.s[t];
@@ -377,12 +377,14 @@ function endWeek(M) {
     squad(s.t).forEach(p => { const pl = s.played.has(p.id); if (pl) { p.gp++; played.add(p.id); }
       p.m = clamp(p.m + r * (s.t === me && drb ? 8 : 4) + (pl ? 2 : p.p > strength(s.t) ? -3 : 0) + (62 - p.m) * .1 - (unhappy(p) ? 3 : 0), 10, 100); }); }));
   // iyileşme ve gelişim
+  const eAnt = 1 + EK('ant') * .08, eKon = EK('kon') * .027, eDok = EK('dok') * .12;
   Object.values(G.P).forEach(p => { const my = p.t === me, an = my ? G.ant : 'dengeli';
-    p.c = Math.min(100, p.c + (100 - p.c) * (an === 'kondisyon' ? .72 : .55) + 6 - Math.max(0, p.a - 30) * .6);
+    p.c = Math.min(100, p.c + (100 - p.c) * Math.min(.9, (an === 'kondisyon' ? .72 : .55) + (my ? eKon : 0)) + 6 - Math.max(0, p.a - 30) * .6);
+    if (my && p.inj > 1 && rnd() < eDok) p.inj--;
     if (p.inj && --p.inj === 0 && my) news(p.n + ' iyileşti, takımla çalışmaya başladı.');
     if (p.sus) p.sus--;
     const grp = an === 'hucum' && (p.pos === 'F' || p.pos === 'O') || an === 'savunma' && (p.pos === 'D' || p.pos === 'K') || an === 'genc' && p.a < 23;
-    const up = (p.a < 24 ? .1 : p.a < 29 ? .035 : 0) * (played.has(p.id) ? 1.5 : .7) * (grp ? 1.8 : an === 'dengeli' ? 1.1 : .7);
+    const up = (p.a < 24 ? .1 : p.a < 29 ? .035 : 0) * (played.has(p.id) ? 1.5 : .7) * (grp ? 1.8 : an === 'dengeli' ? 1.1 : .7) * (my ? eAnt : 1);
     if (p.p < p.pot) p.p = Math.min(p.pot, p.p + up * rnd() * 2); else if (grp && p.a < 31 && p.p < 90) p.p += .015;
     if (p.a > 31) p.p -= .03 * (p.a - 31); });
   // para
@@ -392,7 +394,7 @@ function endWeek(M) {
   G.week++; G.gun = cts(W) + 1;
   if (M) M.S[k].xi.concat(squad(me).map(p => p.id)).filter((x, i, a) => a.indexOf(x) === i).forEach(id => { const p = G.P[id], e = t => M.ev.some(e => t.includes(e.tip) && e.a === id); if (!p || p.t !== me) return;
     if (p.inj && e(['sakat'])) news(p.n + ' sakatlandı, ' + p.inj + ' hafta yok.', 1); else if (p.sus && e(['sari', 'kirmizi'])) news(p.n + ' cezalı, bir maç yok.', 1); });
-  cover(); fixXI(me); scoutWeek(); rivalWeek(); makeOffers(); fillMarket();
+  cover(); fixXI(me); scoutWeek(); rivalWeek(); makeOffers(); fillMarket(); ekipHafta();
   if (G.week === HAFTA() / 2 && squad(me).length < 28) { const y = youth(); news('Altyapıdan ' + y.n + ' (' + PN[y.pos].toLowerCase() + ', ' + y.a + ' yaş) A takıma katıldı.'); }
   if (G.week === HAFTA() / 2 || G.week === HAFTA() - 4) { const n = expiring().length; if (n) news(n + ' oyuncunun sözleşmesi sezon sonunda bitiyor.', 1); }
   cupCheck();
@@ -402,7 +404,7 @@ function endWeek(M) {
 
 // Dönem kapalıyken kadro tükenmesin: oynayabilecek oyuncu azalırsa altyapıdan takviye gelir
 function cover() { const l = () => squad(G.me).filter(usable), up = pos => news('Kadro daraldı. Altyapıdan ' + youth(pos).n + ' acil olarak A takıma çıktı.'); if (!l().some(p => p.pos === 'K')) up('K'); while (l().length < 13) up(); }
-function youth(pos) { const p = newP(G.me, pos || pick(['K', 'D', 'D', 'O', 'O', 'F']), strength(G.me) - 8 + G.acad * 1.2, ri(16, 18), 1); p.pot = clamp(p.p + 8 + rnd() * (8 + G.acad * 3) + (rnd() < .05 ? 10 : 0), p.p, 94); p.until = G.year + 2; return p; }
+function youth(pos) { const p = newP(G.me, pos || pick(['K', 'D', 'D', 'O', 'O', 'F']), strength(G.me) - 8 + G.acad * 1.2, ri(16, 18), 1); p.pot = clamp(p.p + 8 + rnd() * (8 + G.acad * 3) + (rnd() < .05 ? 10 : 0) + EK('alt'), p.p, 94); p.until = G.year + 2; return p; }
 // Sezonu kapatır: ödül, yükselme ve düşme, yeni gruplar, yaşlanma, biten sözleşmeler
 function endSeason() {
   cupCheck(true);
@@ -432,7 +434,7 @@ function endSeason() {
     tune(t); });
   h.y1 = squad(me).length > 26 ? [] : [youth(), youth()].map(p => p.n);
   if (!squad(me).some(p => p.pos === 'K')) newP(me, 'K', strength(me) - 5, 22);
-  h.tier2 = G.tier; h.g2 = G.gi; startSeason(); G.conf = conf; act().forEach(autoXI);
+  h.tier2 = G.tier; h.g2 = G.gi; startSeason(); G.conf = conf; act().forEach(autoXI); ekipSezon();
   if (yon) news((yon > 0 ? 'Yükseldik! ' : 'Küme düştük. ') + 'Yeni lig: ' + kisa(G.tier, G.gi) + '.', yon < 0); return h; }
 // Kovulunca gelen iş teklifleri: biraz daha mütevazı dört ilçe
 const jobs = () => { const s = strength(G.me) - 3; return shuf(BASE.map((_, i) => i).filter(i => i !== G.me)).sort((a, b) => Math.round(Math.abs(G.s[a] - s) / 2) - Math.round(Math.abs(G.s[b] - s) / 2)).slice(0, 4); };
@@ -461,7 +463,7 @@ const known = p => mine(p) ? 3 : Math.min(3, (p.k || 0) + (isAct(p.t) ? 1 : 0));
 function rng(p) { const w = [7, 4, 2, 0][known(p)], c = p.p + (p.sb || 0) * w; return { lo: Math.round(c - w), hi: Math.round(c + w), mid: c }; }
 const hemsehri = p => p.h === BASE[G.me].g; // hemşehri: kulübün ilinden
 function watch(id) { const i = G.watch.indexOf(id); if (i >= 0) { G.watch.splice(i, 1); return 'İzleme bırakıldı'; } if (G.watch.length >= G.sc) return 'Bütün gözlemcilerin görevde (' + G.sc + ')'; G.watch.push(id); return 'Gözlemci yola çıktı'; }
-function scoutWeek() { G.watch = G.watch.filter(id => { const p = G.P[id]; if (!p || mine(p) || !G.market.some(m => m.id === id)) return false; p.k = (p.k || 0) + (G.sc > 3 ? 2 : 1); if (known(p) < 3) return true; news('Gözlemci raporu: ' + p.n + ', güç ' + Math.round(p.p) + (p.pot - p.p > 7 ? ', gelişimi çok parlak.' : '.')); return false; }); }
+function scoutWeek() { G.watch = G.watch.filter(id => { const p = G.P[id]; if (!p || mine(p) || !G.market.some(m => m.id === id)) return false; p.k = (p.k || 0) + (G.sc > 3 ? 2 : 1) * (rnd() < EK('goz') * .12 ? 2 : 1); if (known(p) < 3) return true; news('Gözlemci raporu: ' + p.n + ', güç ' + Math.round(p.p) + (p.pot - p.p > 7 ? ', gelişimi çok parlak.' : '.')); return false; }); }
 const scCost = () => Math.round(G.sc * LIG[G.tier].acad * .8 * 1000) / 1000;
 
 // Oyuncuyu kulübünden alır; satan kulüp grubundaysa yerine yedek üretir

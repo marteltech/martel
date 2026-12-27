@@ -7,8 +7,6 @@ const PDUR = { '': 'Hepsi', fav: 'Listemdekiler', izle: 'İzlettiklerim', serbes
 const sade = x => x.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/ə/g, 'e');
 const gelisim = p => { const pot = p.pot - p.p; return known(p) < 2 ? 'İzletince belli olur' : p.a > 31 ? 'Düşüşte' : pot > 9 ? 'Çok yüksek' : pot > 4 ? 'Yüksek' : pot > 1 ? 'Sınırlı' : 'Zirvesinde'; };
 const listeBtn = p => `<button data-a="fav" data-v="${p.id}" aria-pressed="${G.fav.includes(p.id)}">${G.fav.includes(p.id) ? '★ Listemden çıkar' : '☆ Listeme ekle'}</button><button data-a="kars" data-v="${p.id}">Karşılaştır</button>`;
-// Mevkisinde ilk 11'deki en zayıf oyuncunun gücü
-const ilk11 = pos => { const x = tac(G.me).xi.map(P).filter(p => p && p.t === G.me && p.pos === pos).map(p => p.p); return x.length ? Math.min(...x) : 0; };
 const pazarHam = () => G.market.filter(m => tf === 'kir' ? m.kir : !m.kir && !m.opt);
 function pazarSec() {
   const E = Object.fromEntries('KDOF'.split('').map(k => [k, ilk11(k)])), ort = strength(G.me), q = sade(PF.q.trim()), T = PF.plig === '' ? null : tierMap(), y = YSIN[PF.pyas], son = p => -Math.max(0, p.pot - p.p);
@@ -25,7 +23,7 @@ function pazarListe() { const l = pazarSec(), top = pazarHam().length, kir = tf 
 const pazarSay = () => ['pyas', 'pguc', 'pfiy', 'puyr', 'plig', 'pdur'].filter(k => PF[k] !== '').length;
 function pazarPanel() { const sel = (k, ad, o) => `<label class="f">${ad}<select data-c="${k}">${o.map(([v, n]) => `<option value="${v}" ${PF[k] === String(v) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`, ent = Object.entries, H = ['', 'Hepsi'], U = [...new Set(pazarHam().map(m => uyruk(P(m.id))).filter(u => u !== 'TR'))].sort((a, b) => ULKE[a][0].localeCompare(ULKE[b][0], 'tr'));
   if (PF.puyr.length === 2 && !U.includes(PF.puyr)) PF.puyr = '';
-  return `<div class="pzr"><label class="f">Oyuncu, takım ya da ülke ara<input type="text" id="pq" value="${esc(PF.q)}" autocomplete="off" enterkeyhint="search"></label><div class="pz2">${sel('pmev', 'Mevki', [H, ...ent(PN)])}${sel('psir', 'Sıralama', ent(PSIR))}</div>
+  return `${tf === 'al' ? traOneri() : ''}<div class="pzr"><label class="f">Oyuncu, takım ya da ülke ara<input type="text" id="pq" value="${esc(PF.q)}" autocomplete="off" enterkeyhint="search"></label><div class="pz2">${sel('pmev', 'Mevki', [H, ...ent(PN)])}${sel('psir', 'Sıralama', ent(PSIR))}</div>
   <details id="pzd" ${PF.acik || pazarSay() ? 'open' : ''}><summary>Filtreler <span id="pzs">${pazarSay() ? '(' + pazarSay() + ')' : ''}</span></summary><div class="pz2">${sel('pyas', 'Yaş', ent(PYAS).sort((a, b) => a[0] - b[0]))}${sel('pguc', 'Güç', ent(PGUC))}${sel('pfiy', 'Bedel', ent(PFIY))}${sel('pdur', 'Durum', ent(PDUR))}${sel('puyr', 'Milliyet', [H, ['yerli', 'Yerli'], ['yab', 'Yabancı'], ...U.map(u => [u, ULKE[u][0]])])}${sel('plig', 'Kulübünün ligi', [H, ...LIG.map((l, i) => [i, l.n])])}</div><button data-a="psil" style="margin-top:10px">Filtreleri temizle</button>
   <div style="margin-top:14px">${bolSel()}</div><p class="soft">Gözlemciler: ${G.watch.length} / ${G.sc} görevde. İzlettiğin oyuncunun güç aralığı her hafta daralır.</p></details></div>`; }
 function pazarYenile() { const t = $('#tl'); if (!t) return; t.innerHTML = pazarListe(); $('#pzs').textContent = pazarSay() ? '(' + pazarSay() + ')' : ''; }

@@ -118,3 +118,9 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 
 - Satılık listesinde 48, kiralık listesinde 14 oyuncu tutulur (`motor.js`, `PAZAR`, `KIRPAZ`); her hafta bir bölümü yenilenir. Listeye alınan (`G.fav`) ve izletilen oyuncu yenilenmede düşmez ama başka kulübe gidebilir.
 - Arama, mevki, yaş, güç, bedel, durum, milliyet ve lig filtreleri; yedi sıralama; kendi oyuncunla karşılaştırma (`pazar.js`). Sıralama ve karşılaştırma yalnızca gözlemcinin bildiği tahmini gücü kullanır.
+
+## Çalışanlar
+
+- Yedi görev vardır: yardımcı antrenör, kondisyoner, doktor, transfer sorumlusu, baş gözlemci, altyapı sorumlusu, sözleşme sorumlusu (`ekip.js`, `ROL`). Her görevde bir kişi, kulüpte en fazla 8 kişi. Her kişinin her görevde 1-5 becerisi vardır, etki göreve atandığı becerisiyle ölçülür.
+- Maaş lig düzeyine göre belirlenir, kasadan ödenir, oyuncu maaş tavanına girmez. İşten çıkarma dört haftalık maaş tutar. Sezon sonunda küçük bir ihtimalle ayrılırlar, 65 yaşından sonra emekli olurlar.
+- Transfer sorumlusu verilen tarife göre haftada en fazla bir oyuncu alır; bütçe, maaş tavanı ve transfer dönemi kuralları onun için de geçerlidir. Satışa yalnızca satış listesindeki oyuncular için karar verir.
