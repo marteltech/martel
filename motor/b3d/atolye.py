@@ -297,14 +297,14 @@ def sarmal():
 # ------------------------------------------------------------ yüz
 class Yuz:
     """Boncuk gözlü, kil ağızlı yüz. Baş: merkezde elipsoid (yarıçaplar R). Ayar: goz(0-1), gul(-1..1), ac(0-1), kas, bak(x,z)"""
-    def __init__(s, kok, R, cizgi='#3a2320', yanak='#f58a8a', goz_ac=.36, goz_yer=(.40, .02), goz_r=.13, agiz=(-.36, .27), kalin=.028, kas=True, agiz_renk=None, agiz_kalin=None):
+    def __init__(s, kok, R, cizgi='#3a2320', yanak='#f58a8a', goz_ac=.36, goz_yer=(.40, .02), goz_r=.13, agiz=(-.36, .27), kalin=.028, kas=True, agiz_renk=None, agiz_kalin=None, yanak_dus=.27):
         s.R = Vector(R); s.k = kok; s.g = []; koyu = malz('parlak', '#1a1016'); beyaz = malz('isik', '#ffffff', guc=1.6); cz = malz('kil', cizgi)
         s.goz_yer, s.goz_r, s.ag, s.kl = goz_yer, goz_r, agiz, kalin
         for y in (-1, 1):
             e = bos(kok); kure(koyu, (0, 0, 0), (goz_r * .82, goz_r * .42, goz_r * 1.12), e); a = kure(beyaz, (-goz_r * .26, -goz_r * .40, goz_r * .42), goz_r * .24, e, ince=12)
             b = kure(beyaz, (goz_r * .3, -goz_r * .34, -goz_r * .42), goz_r * .12, e, ince=12); s.g.append((e, Boru(cz, kalin, kok), Boru(cz, kalin * .95, kok) if kas else None, y))
         s.agiz = Boru(malz('kil', agiz_renk) if agiz_renk else cz, agiz_kalin or kalin, kok, 11); s.acik = Kumas(malz('kil', '#7a1f2b'), 21, 9, .006, kok); s.dil = kure(malz('kil', '#ff7f8f'), ebeveyn=kok)
-        for y in (-1, 1): p = s.p(y * goz_yer[0] * 1.62, goz_yer[1] - .27, -.02); q = kure(malz('kil', yanak), p, (.15 * R[0] / .5, .04 * R[0] / .5, .1 * R[0] / .5), kok); s._yon(q, y * goz_yer[0] * 1.62, goz_yer[1] - .27)
+        for y in (-1, 1): p = s.p(y * goz_yer[0] * 1.62, goz_yer[1] - yanak_dus, -.02); q = kure(malz('kil', yanak), p, (.15 * R[0] / .5, .04 * R[0] / .5, .1 * R[0] / .5), kok); s._yon(q, y * goz_yer[0] * 1.62, goz_yer[1] - yanak_dus)
     def p(s, a, e, h=0.):
         """yüzey noktası (a: sağa açı, e: yukarı açı)"""
         d = Vector((sin(a) * cos(e), -cos(a) * cos(e), sin(e))); return Vector((d.x * s.R.x, d.y * s.R.y, d.z * s.R.z)) + d * h

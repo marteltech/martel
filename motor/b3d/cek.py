@@ -17,7 +17,7 @@ def ac(plan):
     c.samples = a.ornek; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
     c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 3; c.sample_clamp_indirect = 3; c.caustics_reflective = c.caustics_refractive = False; c.seed = 0; c.denoising_prefilter = 'FAST'; c.denoising_quality = 'BALANCED'
     en = a.en or (640 if a.mod == 'dene' else 1280); r = S.render; r.use_persistent_data = True; r.resolution_x = en; r.resolution_y = en * 9 // 16; r.image_settings.file_format = 'PNG'; r.image_settings.compression = 20
-    S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Punchy'; S.view_settings.exposure = {'oda': .7, 'fikir': .75, 'kutu': .7, 'donus': .6}.get(plan, .95)
+    S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Punchy'; S.view_settings.exposure = getattr(F, 'POZLAMA', {'oda': .7, 'fikir': .75, 'kutu': .7, 'donus': .6}).get(plan, getattr(F, 'POZ', .95))
     if a.cekirdek: r.threads_mode = 'FIXED'; r.threads = a.cekirdek
     return poz, S
 

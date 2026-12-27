@@ -4,6 +4,7 @@
 |---|---|---|---|---|---|---|
 | 001 | Üç Arkadaş ve Elma Ağacı / Three Friends and the Apple Tree | Fındık / Hazel (sincap), Dikencik / Prickles (kirpi), Bal / Honey (ayı) | Birlikte çalışınca en zor işler bile kolaylaşır. (yardımlaşma) | bahce (sabah, gündüz, akşam), ev_ici (akşam); vektör dekor, yapay zekâ görseli yok | 2026-12-14 | Onaylandı, konuşmasız sürüm (yükleme bekliyor) |
 | 002 | Üşüyen Ay / The Chilly Moon | Ada (çocuk), Pofuduk / Fluff (peluş tavşan), Ay Dede, Gök Balinası | Sevdiğin şeyi paylaşmak herkesi ısıtır. (şefkat) | 3B: Ada'nın odası, bulut denizi, şeker gezegenleri, Ay'ın yanı | 2026-12-26 | Üretildi (sahip kontrolü bekliyor) |
+| 003 | Burnum Nerede? / Where's My Nose? | Kartopu / Snowy (kardan adam), Fıstık / Peanut (tavşan), Cik / Chip (kızılgerdan) | Paylaşınca yarım havuç da yeter; en güzeli birlikte gülmek. (paylaşmak, dostluk) | 3B: karlı tepe, kulübe, çam ormanı, tavşan yuvası | 2026-12-27 | Çekiliyor |
 
 ## Kalıcı karakterler
 
@@ -23,6 +24,7 @@ Birden fazla bölümde kullanılabilecek karakterler. Yeniden kullanırken `kara
   ```
 
 - **Ada, Pofuduk, Ay Dede, Gök Balinası** (3B, ilk: 002): `motor/b3d/atolye.py` içindeki `Ada`, `Tavsan`, `Ay`, `Balina`, `Roket` sınıfları.
+- **Kartopu, Fıstık, Cik** (3B, ilk: 003): `motor/b3d/kis.py` içindeki `KardanAdam`, `Tavsancik`, `Kizilgerdan` sınıfları. Çalgı sesleri: klarnet, obua, pikolo.
 
 ## Mekân kütüphanesi
 

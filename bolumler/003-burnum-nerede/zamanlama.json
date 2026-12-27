@@ -1,0 +1,65 @@
+{
+ "segmentler": [
+  {
+   "tip": "plan",
+   "ad": "acilis",
+   "bas": 0,
+   "sure": 12
+  },
+  {
+   "tip": "plan",
+   "ad": "dusus",
+   "bas": 12,
+   "sure": 12
+  },
+  {
+   "tip": "plan",
+   "ad": "yuvar",
+   "bas": 24,
+   "sure": 10
+  },
+  {
+   "tip": "plan",
+   "ad": "muz",
+   "bas": 34,
+   "sure": 8
+  },
+  {
+   "tip": "plan",
+   "ad": "boru",
+   "bas": 42,
+   "sure": 10
+  },
+  {
+   "tip": "plan",
+   "ad": "balon",
+   "bas": 52,
+   "sure": 16
+  },
+  {
+   "tip": "plan",
+   "ad": "ters",
+   "bas": 68,
+   "sure": 10
+  },
+  {
+   "tip": "plan",
+   "ad": "tavsan",
+   "bas": 78,
+   "sure": 16
+  },
+  {
+   "tip": "plan",
+   "ad": "takma",
+   "bas": 94,
+   "sure": 10
+  },
+  {
+   "tip": "plan",
+   "ad": "son",
+   "bas": 104,
+   "sure": 18
+  }
+ ],
+ "toplam": 122
+}
