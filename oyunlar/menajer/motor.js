@@ -173,7 +173,7 @@ const shiftAmt = d => d > 0 ? G.bt.tb * .2 : Math.max(0, room()) * .2 * HAFTA();
 function shiftBudget(d) { const x = shiftAmt(d); G.bt.tb -= d * x; G.bt.cap += d * x / HAFTA(); }
 
 // --- Transfer dönemleri ---
-// TFF'nin 2026-27 takvimi: profesyonel ligler 22 Haziran-4 Eylül ve 1 Ocak-5 Şubat, amatör (BAL) 31 Temmuz-13 Kasım ve 4 Ocak-26 Mart. Sonraki sezonlarda kapanış aynı sıradaki cumaya denk gelir
+// TFF'nin 2026-27 takvimi: profesyonel ligler 22 Haziran-4 Eylül ve 1 Ocak-5 Şubat, amatör (PGL) 31 Temmuz-13 Kasım ve 4 Ocak-26 Mart. Sonraki sezonlarda kapanış aynı sıradaki cumaya denk gelir
 const cuma = (y, ay, n) => { let d = Date.UTC(y, ay, 1) / 864e5; while ((d + 4) % 7 !== 5) d++; d += 7 * (n - 1); return new Date(d * 864e5).getUTCMonth() === ay ? d : d - 7; };
 const donemler = () => { const y = 2025 + G.year, g = (y, a, d) => Date.UTC(y, a, d) / 864e5; return G.tier < 5 ? [[g(y, 5, 22), cuma(y, 8, 1)], [g(y + 1, 0, 1), cuma(y + 1, 1, 1)]] : [[g(y, 6, 31), cuma(y, 10, 2)], [g(y + 1, 0, 4), cuma(y + 1, 2, 5)]]; };
 const acikDonem = w => w >= HAFTA() ? null : donemler().find(([a, b]) => haftaGun(w) <= b && cts(w) > a);

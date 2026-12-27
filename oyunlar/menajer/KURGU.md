@@ -17,9 +17,9 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 | 2. Lig | 36 | 2 × 18 | birinci | 2-5 | gruptan son 4 |
 | 3. Lig | 72 | 4 × 18 | birinci | 2-5 | gruptan son 4 |
 | 4. Lig | 72 | 4 × 18 | ilk 3 | 4-7 | gruptan son 4 |
-| BAL 1 | 256 | 16 × 16 | birinci | yok | gruptan son 2 |
-| BAL 2 | 256 | 16 × 16 | birinci | 2-5 | gruptan son 2 |
-| BAL 3 | 247 | 16 grup, 15 ya da 16 takımlı | birinci | 2-5 | yok |
+| PGL 1 (Profesyonelliğe Geçiş Ligi, eski adı BAL) | 256 | 16 × 16 | birinci | yok | gruptan son 2 |
+| PGL 2 | 256 | 16 × 16 | birinci | 2-5 | gruptan son 2 |
+| PGL 3 | 247 | 16 grup, 15 ya da 16 takımlı | birinci | 2-5 | yok |
 
 ## İlçeler Kupası
 
@@ -43,7 +43,7 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 - **Toplantı:** Her sezon başında (ve yeni kulüpte) yapılır. Kasanın %80'i, en çok bir sezonluk sponsor geliri kadarı üzerinden, transfer bütçesi ve maaş tavanı arasında bölünür. Kalan para kasada durur, tesislere harcanabilir.
 - **Söz:** Yönetimin hedefinden en çok iki basamak yükseğine söz verilebilir; her basamak için sezonluk sponsor gelirinin %12'si eklenir. Güven kaybı sezon içinde basamak başına %20, sezon sonunda %50 artar. Sezon ortasında gelen menajer söz veremez.
 - **Maaş tavanı:** Tavanı aşan sözleşme ve kiralama onaylanmaz; mevcut maaşı artırmayan uzatma serbesttir. Kulüp ekranından transfer bütçesi ile tavan arasında para kaydırılabilir. Satış gelirinin %70'i transfer bütçesine girer.
-- **Transfer dönemleri** (`motor.js` `donemler`, ekran `donem.js`): TFF’nin 2026-27 takvimi. Süper Lig - 4. Lig: 22 Haziran-4 Eylül ve 1 Ocak-5 Şubat. BAL (amatör takvim): 31 Temmuz-13 Kasım ve 4 Ocak-26 Mart. Sonraki sezonlarda kapanış aynı sıradaki cumaya denk gelir. İlk yarıda iki, ikinci yarıda bir milli maç arası vardır; ikinci yarı ocak ortasında başlar.
+- **Transfer dönemleri** (`motor.js` `donemler`, ekran `donem.js`): TFF’nin 2026-27 takvimi. Süper Lig - 4. Lig: 22 Haziran-4 Eylül ve 1 Ocak-5 Şubat. PGL (amatör takvim): 31 Temmuz-13 Kasım ve 4 Ocak-26 Mart. Sonraki sezonlarda kapanış aynı sıradaki cumaya denk gelir. İlk yarıda iki, ikinci yarıda bir milli maç arası vardır; ikinci yarı ocak ortasında başlar.
 - **Son hafta:** Kulüpler bedelde %6 iner, talipler ve gelen teklifler hızlanır. Dönem açıkken gruptaki rakipler de aralarında transfer yapar; hepsi “Biten transferler”de görünür.
 - **Ön sözleşme:** İkinci yarıda, sözleşmesi sezon sonunda biten oyuncuyla bonservissiz anlaşılır (maaş isteği %8 fazla, sezonda en fazla 3). Senin sözleşmesi biten oyuncularını da rakipler böyle alabilir.
 - Dönem dışında yalnızca serbest oyuncu alınır; satış, kiralama ve takas yapılamaz. Kiralık oyuncunun satın alma opsiyonu her zaman kullanılabilir.
@@ -65,13 +65,13 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 ## Takvim
 
 - İlk sezon Ağustos 2026'da başlar (15 Ağustos ya da sonraki ilk cumartesi). Devre arasında üç hafta maç yoktur.
-- Üst iki lig cuma-pazar, 2-4. Lig cumartesi ve pazar, BAL pazar 14.00'te oynar. Son üç haftada bütün maçlar aynı saattedir. Kupa çarşamba 20.00'dedir.
+- Üst iki lig cuma-pazar, 2-4. Lig cumartesi ve pazar, PGL pazar 14.00'te oynar. Son üç haftada bütün maçlar aynı saattedir. Kupa çarşamba 20.00'dedir.
 - Oyun maç gününe ilerletilir; haftalık gelir, gelişim ve teklifler maç haftası bitince işlenir.
 
 ## Oyuncu özellikleri
 
 - Her oyuncunun uydurma bir portresi, doğum tarihi, boyu, kilosu, ayağı, karakteri ve uğraşı vardır (`yuzler.js`). Hepsi oyuncunun adı ve kimliğinden hesaplanır, hep aynı kalır; gerçek kişilere benzetilmemiştir. Yaş sezon içinde doğum gününde artar, oyun hesapları sezon başı yaşını kullanır.
-- Saha oyuncularında 12, kalecilerde 9 özellik vardır (1-99). Güç, mevkinin beş ana özelliğinin ortalamasıdır; lig düzeyi yükseldikçe özellikler de aynı oranda yükselir (Süper Lig ortalaması 75, BAL 3 ortalaması 42).
+- Saha oyuncularında 12, kalecilerde 9 özellik vardır (1-99). Güç, mevkinin beş ana özelliğinin ortalamasıdır; lig düzeyi yükseldikçe özellikler de aynı oranda yükselir (Süper Lig ortalaması 75, PGL 3 ortalaması 42).
 - Potansiyel her özellik için ayrı hesaplanır: teknik ve zihin daha çok, fizik daha az gelişir. 30 yaşından sonra hız ve dayanıklılık düşer, oyun görüşü ve soğukkanlılık artar.
 - **İstisnalar:** 23 yaş altının yaklaşık %3'ü ligini aşan cevherdir. 31 yaş ve üstünün yaklaşık %4'ü alt lige inmiş eski yıldızdır. On beş oyuncudan birinin tek bir özelliği liginin çok üstündedir.
 - Maça etkisi: şut golü, refleks kurtarışı, soğukkanlılık penaltıyı, duran top serbest vuruşu, hız kontrayı, kafa korneri, dayanıklılık yorulmayı, oyun görüşü asisti, top kapma müdahaleyi etkiler.
@@ -94,7 +94,7 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 
 - 18 takımlı gruplarda sezon 34, diğerlerinde 30 haftadır. 15 takımlı grupta her takım sezonda iki hafta bay geçer.
 - Gruplar her sezon coğrafi sıraya göre yeniden kurulur, yakın iller bir araya gelir.
-- **Seyirci:** Ev sahibi ilçenin nüfusunun kademeye göre %2,5'i (BAL 3) ile %25'i (Süper Lig) arası maça gelir. Lig sırası, güven, derbi ve maçın önemi bunu değiştirir; stat kapasitesi sınırlar. Başlangıç statları da nüfusa göre büyür ya da küçülür. Nüfuslar yaklaşıktır (`nufus.js`, kaynak ve lisans dosyada).
+- **Seyirci:** Ev sahibi ilçenin nüfusunun kademeye göre %2,5'i (PGL 3) ile %25'i (Süper Lig) arası maça gelir. Lig sırası, güven, derbi ve maçın önemi bunu değiştirir; stat kapasitesi sınırlar. Başlangıç statları da nüfusa göre büyür ya da küçülür. Nüfuslar yaklaşıktır (`nufus.js`, kaynak ve lisans dosyada).
 - Derbi: ilk üç ligde aynı ilin ilçeleri, alt liglerde ezeli rakipler. Seyirci artar, sonucun etkisi büyür.
 - Play-off tek maçtır; beraberlikte penaltılara gidilir.
 - Yalnızca oyuncunun grubunda tüm kadrolar tutulur; öbür gruplar güç puanıyla simüle edilir.
@@ -114,7 +114,7 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 
 ## Milliyet
 
-- Oyuncuların çoğu Türk'tür. Yabancı payı lige göre artar: Süper Lig %45, 1. Lig %32, 2. Lig %16, BAL %3-5 (`uyruk.js`, `YORAN`). Altyapıdan yalnızca yerli oyuncu çıkar; yabancı sınırı kuralı yoktur.
+- Oyuncuların çoğu Türk'tür. Yabancı payı lige göre artar: Süper Lig %45, 1. Lig %32, 2. Lig %16, PGL %3-5 (`uyruk.js`, `YORAN`). Altyapıdan yalnızca yerli oyuncu çıkar; yabancı sınırı kuralı yoktur.
 - Yabancının memleketi yoktur, hemşehri sayılmaz. Adlar uydurmadır.
 
 ## Transfer listesi

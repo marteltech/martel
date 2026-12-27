@@ -32,9 +32,9 @@ const LIG = [
   { n: '2. Lig', g: 2, n2: 36, up: 1, po: 2, dn: 4, s: 64, bilet: 8, cap: 10000, para: .16, sp: .025, acad: .6, kural: 'Birinci yükselir, 2-5 arası play-off oynar, son 4 düşer.' },
   { n: '3. Lig', g: 4, n2: 72, up: 1, po: 2, dn: 4, s: 59, bilet: 6, cap: 6000, para: .09, sp: .016, acad: .35, kural: 'Birinci yükselir, 2-5 arası play-off oynar, son 4 düşer.' },
   { n: '4. Lig', g: 4, n2: 72, up: 3, po: 4, dn: 4, s: 55, bilet: 5, cap: 4000, para: .05, sp: .01, acad: .2, kural: 'İlk 3 yükselir, 4-7 arası play-off oynar, son 4 düşer.' },
-  { n: 'BAL 1', g: 16, n2: 256, up: 1, po: 0, dn: 2, s: 50, bilet: 3, cap: 2000, para: .025, sp: .006, acad: .1, kural: 'Yalnızca birinci yükselir, son 2 düşer.' },
-  { n: 'BAL 2', g: 16, n2: 256, up: 1, po: 2, dn: 2, s: 46, bilet: 2.5, cap: 1300, para: .015, sp: .004, acad: .06, kural: 'Birinci yükselir, 2-5 arası play-off oynar, son 2 düşer.' },
-  { n: 'BAL 3', g: 16, n2: 247, up: 1, po: 2, dn: 0, s: 42, bilet: 2, cap: 800, para: .01, sp: .003, acad: .04, kural: 'Birinci yükselir, 2-5 arası play-off oynar. En alt kademe, düşme yok.' }];
+  { n: 'PGL 1', g: 16, n2: 256, up: 1, po: 0, dn: 2, s: 50, bilet: 3, cap: 2000, para: .025, sp: .006, acad: .1, kural: 'Yalnızca birinci yükselir, son 2 düşer.' },
+  { n: 'PGL 2', g: 16, n2: 256, up: 1, po: 2, dn: 2, s: 46, bilet: 2.5, cap: 1300, para: .015, sp: .004, acad: .06, kural: 'Birinci yükselir, 2-5 arası play-off oynar, son 2 düşer.' },
+  { n: 'PGL 3', g: 16, n2: 247, up: 1, po: 2, dn: 0, s: 42, bilet: 2, cap: 800, para: .01, sp: .003, acad: .04, kural: 'Birinci yükselir, 2-5 arası play-off oynar. En alt kademe, düşme yok.' }];
 const GENEL = 'Fırtınalar,Boralar,Yıldırımlar,Şafaklar,Doruklar,Çınarlar,Kuzgunlar,Şahinler,Doğanlar,Vaşaklar,Geyikler,Tilkiler,Yaban Atları,Ceylanlar,Kunduzlar,Turnalar,Leylekler,Kırlangıçlar,Arılar,Demirciler,Marangozlar,Değirmenler,Çobanlar,Meşeler,Ardıçlar,Kavaklar,Pınarlar,Irmaklar,Kayalar,Kuleler,Meteorlar,Kutup Yıldızları,Gökkuşakları,Çelikler,Yelkenler,Papatyalar'.split(',');
 // Kulüp listesi. İlk 132 kulüp üst liglerden başlar, kalan 841 ilçe sabit bir karışımla dağıtılır.
 const BASE = [];
