@@ -24,6 +24,16 @@ Her ilçe bağlı olduğu ille yazılır: "Ardeşen (Rize)". Resmî ilçe sayıl
 - İlk dört turda yakın iller eşleşir, sonra kura serbesttir. Alt ligdeki ilçe ev sahibidir, final tarafsız sahadadır.
 - Turlar 2, 4, 7, 10, 13, 16, 19, 22, 25 ve 28. lig haftalarından sonra oynanır. Her tur para ödülü getirir.
 
+## Transfer
+
+- **Gözlemci:** Başka kulüplerin oyuncuları güç aralığıyla görünür; kendi grubundakiler daha dar aralıkla. İzlettikçe her hafta daralır, sonunda kesinleşir. Aynı anda gözlemci sayısı kadar (1-4) oyuncu izlenir. Gözlem bölgesi seçilirse listeye o ilden daha çok oyuncu girer.
+- **Teklif:** Peşin ya da iki taksit (kulüp %7 fazla ister, ikinci taksit sezon sonunda ödenir), sonraki satıştan %10-20 pay (bedeli düşürür) ve takas oyuncusu bir arada kullanılabilir.
+- **Talipler:** Başka ilçeler listedeki oyuncuya talip olabilir; fiyat %8 artar ve her hafta %40 olasılıkla oyuncuyu alırlar.
+- **Kiralama:** En fazla 5 kiralık alınır, 6 genç verilir. Maaş payı pazarlıkla belirlenir. Kiralık oyuncu sezon sonunda döner, satın alma opsiyonu vardır. Verilen genç devre arasından sonra geri çağrılabilir.
+- **Serbest kalma maddesi:** Oyuncu %7 az maaş ister; değerinin 1,8 katını ödeyen kulüp onu sormadan alır.
+- **Hemşehri:** Kulübün ilinden oyuncu %12 az maaş ister ve yüksek moralle başlar.
+- Satın alınan oyuncu 15 hafta satılamaz ve takas edilemez.
+
 ## Diğer kurallar
 
 - 18 takımlı gruplarda sezon 34, diğerlerinde 30 haftadır. 15 takımlı grupta her takım sezonda iki hafta bay geçer.
