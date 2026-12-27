@@ -45,7 +45,7 @@ const BASE = [];
   const var_ = new Set(BASE.map(c => c.il + '/' + c.n));
   ILLER.forEach((x, g) => { const dolu = new Set(BASE.filter(c => c.g === g).map(c => c.l)), havuz = x.lk.concat(GENEL.map((_, i) => GENEL[(i + g * 7) % GENEL.length])).filter(l => !dolu.has(l) && dolu.add(l)); let k = 0;
     x.ic.forEach(n => { if (!var_.has(x.il + '/' + n)) ekle(n, x.il, havuz[k++], g); }); });
-  BASE.forEach(c => { c.n = c.ad + ' (' + c.il + ')'; }); // her ilçe bağlı olduğu ille yazılır
+  BASE.forEach(c => { c.p = c.il; if (c.ad === 'Merkez') { c.ad = c.il; c.p = 'Merkez'; } c.n = c.ad + ' (' + c.p + ')'; }); // Ardeşen (Rize), merkez ilçede Rize (Merkez)
   let s = 1923; const rs = () => (s = s * 48271 % 2147483647) / 2147483647;
   const sira = BASE.map((_, i) => i).slice(132).map(i => [rs(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]); let j = 0;
   [...Array(132).keys(), ...sira].forEach((i, r) => { while (r >= j) { const t = LIG.findIndex((l, q) => r < LIG.slice(0, q + 1).reduce((a, x) => a + x.n2, 0)); BASE[i].tier = t; BASE[i].s = Math.round((LIG[t].s + ((i * 7) % 12 - 5.5) * .6) * 10) / 10; j++; } });
@@ -54,5 +54,5 @@ const BASE = [];
 const CLUBS = BASE.map(c => ({ ...c }));
 // Oyuncunun kendi kulübünde değiştirdiği lakap ve forma (eski kayıtlarda ilçe adı da olabilir)
 function applyOwn(o) { BASE.forEach((c, i) => CLUBS[i] = { ...c }); if (!o || !BASE[o.i] || !/^#[0-9a-f]{6}$/i.test(o.c) || !/^#[0-9a-f]{6}$/i.test(o.k) || !DESEN[o.d]) return;
-  Object.assign(CLUBS[o.i], { l: String(o.l).slice(0, 18), c: o.c, k: o.k, d: o.d }); if (o.n) { const ad = String(o.n).slice(0, 18), il = String(o.il || CLUBS[o.i].il).slice(0, 18); Object.assign(CLUBS[o.i], { ad, il, n: ad + ' (' + il + ')' }); } }
+  Object.assign(CLUBS[o.i], { l: String(o.l).slice(0, 18), c: o.c, k: o.k, d: o.d }); if (o.n) { const ad = String(o.n).slice(0, 18), il = String(o.il || CLUBS[o.i].il).slice(0, 18); Object.assign(CLUBS[o.i], { ad, il, p: il, n: ad + ' (' + il + ')' }); } }
 const kisa = (t, g) => LIG[t].n + (LIG[t].g > 1 ? ', ' + (g + 1) + '. grup' : '');

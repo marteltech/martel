@@ -1,6 +1,6 @@
 // Arayüz: sekmeler, kadro sahası, transfer pencereleri ve canlı maç.
 const $ = q => document.querySelector(q), KEY = 'kulube-menajer-1', esc = x => String(x).replace(/[<>&"']/g, '');
-const N = t => `${CLUBS[t].ad} <small class="il">(${CLUBS[t].il})</small>`;
+const N = t => `${CLUBS[t].ad} <small class="il">(${CLUBS[t].p})</small>`;
 const eur = v => { const a = Math.abs(v), s = v < 0 ? '−' : ''; return a >= 1 ? s + a.toLocaleString('tr-TR', { maximumFractionDigits: a < 10 ? 2 : 1 }) + ' mn €' : a > 0 && a < .001 ? s + Math.round(a * 1e6) + ' €' : s + (a * 1000).toLocaleString('tr-TR', { maximumFractionDigits: a < .1 ? 1 : 0 }) + ' bin €'; };
 let view = 'ana', selId = null, tf = 'al', mpos = '', L = null, sayT = 0, hafta = null, ls = null, ct = 5, cq = '', cil = '', cn = 24;
 const say = x => { $('#say').textContent = x; clearTimeout(sayT); sayT = setTimeout(() => $('#say').textContent = '', 2800); };

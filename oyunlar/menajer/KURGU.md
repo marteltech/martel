@@ -1,7 +1,7 @@
 # İlçeler Ligi: kurgu
 
 Bu ülkede futbolun kalbi ilçelerde atar. İl takımı yoktur; Türkiye'nin 973 ilçesinin tamamı sekiz kademede yarışır.
-Her ilçe bağlı olduğu ille yazılır: "Ardeşen (Rize)". Resmî ilçe sayılan 51 merkez ilçe de "Merkez (Rize)" biçiminde yer alır.
+Her ilçe bağlı olduğu ille yazılır: "Ardeşen (Rize)". Resmî ilçe sayılan 51 merkez ilçe de "Rize (Merkez)" biçiminde yer alır.
 
 İlçeler gerçektir. Kulüpler, lakaplar, renkler, ezeli rakipler ve oyuncular kurgusaldır.
 İlk 132 kulüp elle seçildi ve üst liglerden başlar; kalanların başlangıç kademesi sabit bir karışımla belirlenir.
