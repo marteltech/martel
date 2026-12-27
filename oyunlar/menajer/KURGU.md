@@ -43,7 +43,10 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 - **Toplantı:** Her sezon başında (ve yeni kulüpte) yapılır. Kasanın %80'i, en çok bir sezonluk sponsor geliri kadarı üzerinden, transfer bütçesi ve maaş tavanı arasında bölünür. Kalan para kasada durur, tesislere harcanabilir.
 - **Söz:** Yönetimin hedefinden en çok iki basamak yükseğine söz verilebilir; her basamak için sezonluk sponsor gelirinin %12'si eklenir. Güven kaybı sezon içinde basamak başına %20, sezon sonunda %50 artar. Sezon ortasında gelen menajer söz veremez.
 - **Maaş tavanı:** Tavanı aşan sözleşme ve kiralama onaylanmaz; mevcut maaşı artırmayan uzatma serbesttir. Kulüp ekranından transfer bütçesi ile tavan arasında para kaydırılabilir. Satış gelirinin %70'i transfer bütçesine girer.
-- **Transfer dönemleri:** Sezon başında 6, devre arasında 4 hafta. Dışında yalnızca serbest oyuncu alınır; satış, kiralama ve takas yapılamaz. Kiralık oyuncunun satın alma opsiyonu her zaman kullanılabilir.
+- **Transfer dönemleri** (`motor.js` `donemler`, ekran `donem.js`): TFF’nin 2026-27 takvimi. Süper Lig - 4. Lig: 22 Haziran-4 Eylül ve 1 Ocak-5 Şubat. BAL (amatör takvim): 31 Temmuz-13 Kasım ve 4 Ocak-26 Mart. Sonraki sezonlarda kapanış aynı sıradaki cumaya denk gelir. İlk yarıda iki, ikinci yarıda bir milli maç arası vardır; ikinci yarı ocak ortasında başlar.
+- **Son hafta:** Kulüpler bedelde %6 iner, talipler ve gelen teklifler hızlanır. Dönem açıkken gruptaki rakipler de aralarında transfer yapar; hepsi “Biten transferler”de görünür.
+- **Ön sözleşme:** İkinci yarıda, sözleşmesi sezon sonunda biten oyuncuyla bonservissiz anlaşılır (maaş isteği %8 fazla, sezonda en fazla 3). Senin sözleşmesi biten oyuncularını da rakipler böyle alabilir.
+- Dönem dışında yalnızca serbest oyuncu alınır; satış, kiralama ve takas yapılamaz. Kiralık oyuncunun satın alma opsiyonu her zaman kullanılabilir.
 - **Sponsor:** Sabit ödeme ya da %70 taban + lig galibiyeti başına %75 prim (başa baş noktası %40 galibiyet).
 - **Borç:** Kasa eksideyken oyuncu alınamaz ve güven her hafta düşer; satış listesindekilere dönem dışında da teklif gelir. Dört hafta üst üste ekside kalırsa yönetim borcu kapatacak en ucuz oyuncuyu değerinin %75'ine satar.
 - Oynayabilecek oyuncu 13'ün altına inerse ya da kaleci kalmazsa altyapıdan takviye gelir.

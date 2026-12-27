@@ -24,15 +24,20 @@ let G = null;
 
 // --- Takvim. Günler 1970'ten beri geçen gün sayısıdır; G.gun bugündür. İlk sezon 2026 ağustosunda başlar ---
 const ilkCts = y => { let d = Date.UTC(2025 + y, 7, 15) / 864e5; while ((d + 4) % 7 !== 6) d++; return d; };
-const cts = w => ilkCts(G.year) + 7 * (w + (w >= HAFTA() / 2 ? 3 : 0)); // haftanın cumartesisi, devre arasında üç hafta boşluk
+const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'], GN = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+// w. haftanın cumartesisi. İlk yarıda iki, ikinci yarıda bir milli maç arası vardır; ikinci yarı ocak ortasında başlar
+const ikiYari = y => { let d = Date.UTC(2026 + y, 0, 14) / 864e5; while ((d + 4) % 7 !== 6) d++; return d; };
+const cts = w => { const Y = HAFTA() / 2, i = w - Y; return i < 0 ? ilkCts(G.year) + 7 * (w + (w >= 6) + (w >= 12)) : ikiYari(G.year) + 7 * (i + (i >= 10)); };
+const milliAra = () => [cts(6) - 7, cts(12) - 7, cts(HAFTA() / 2 + 10) - 7];
+const haftaGun = w => w === HAFTA() / 2 ? cts(w) - 12 : w ? cts(w - 1) + 1 : cts(0) - 10; // w. hafta için çalışılmaya başlanan gün; devre arası ocak başında biter
 // Haftanın maçlarının gün ve saatleri, fikstür sırasıyla. z: başlangıç sırası. Son üç haftada bütün maçlar aynı saattedir
 function program(w) { const F = G.fix[w] || [], S = w >= HAFTA() - 3 ? [[99, 1, '17.00']] : G.tier < 2 ? [[1, -1, '20.00'], [3, 0, '16.00'], [3, 1, '16.00'], [99, 1, '20.00']] : G.tier < 5 ? [[4, 0, '14.00'], [99, 1, '14.00']] : [[99, 1, '14.00']];
   const own = F.findIndex(m => m.includes(G.me)), l = F.map((_, i) => (i + w) % F.length).filter(i => i !== own), out = []; if (own >= 0) l.splice(G.tier < 2 ? 1 + w % 6 : w % F.length, 0, own);
   l.forEach((i, n) => { let z = 0; while (n >= S[z][0]) n -= S[z++][0]; out[i] = { z, g: cts(w) + S[z][1], s: S[z][2] }; }); return out; }
 const benimMac = w => { const F = G.fix[w], i = F ? F.findIndex(m => m.includes(G.me)) : -1; return i < 0 ? { g: cts(w) + 1, s: '' } : program(w)[i]; };
-const kupaGun = r => cts(CUPW[r] - 1) + 4, poGun = r => cts(HAFTA() - 1) + 8 + 7 * r;
+const kupaGun = r => CUPW[r] === HAFTA() / 2 ? cts(CUPW[r]) - 3 : cts(CUPW[r] - 1) + 4, poGun = r => cts(HAFTA() - 1) + 8 + 7 * r;
 const siradaki = () => G.cup && G.cup.due ? { g: kupaGun(G.cup.r), s: '20.00' } : G.week < HAFTA() ? benimMac(G.week) : G.po && G.po.my ? { g: poGun(G.po.my.r), s: '19.00' } : null;
-const gunKur = () => { G.gun = G.week ? cts(G.week - 1) + 1 : cts(0) - 10; };
+const gunKur = () => { G.gun = haftaGun(G.week); };
 
 const act = () => G.L[G.tier][G.gi], isAct = t => act().includes(t), shuf = a => a.map(x => [rnd(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const squad = t => Object.values(G.P).filter(p => p.t === t);
@@ -50,13 +55,14 @@ const mwage = p => .0168 * 1.17 ** (p.p - 70);     // aynı güçteki oyuncunun 
 const contract = (p, extra) => { p.w = mwage(p) * (.9 + rnd() * .2); p.until = p.t < 0 ? 0 : G.year + extra; return p; };
 // Transfer sistemi alanları; eski kayıtlara eksikler eklenir
 const newIst = () => ({ o: 0, a: Array(12).fill(0), b: Array(12).fill(0), gd: Array(6).fill(0), yd: Array(6).fill(0), t0: 0 });
-function defaults(g) { g.ist ??= newIst(); if (g.gun == null && g.fix.length) gunKur(); g.sc ??= 1; g.watch ??= []; g.fav ??= []; g.debt ??= []; g.pay ??= []; g.bol ??= -1; g.red ??= 0; g.sey ??= [0, 0, 0]; Object.values(g.P).forEach(p => { p.sb ??= rnd() * 1.4 - .7; p.h ??= p.t >= 0 && rnd() < .4 ? BASE[p.t].g : ri(0, 80); if (p.u == null) { const u = ESKI[p.n.split(' ')[0]]; p.u = u || ''; if (u) p.h = -1; } }); }
+function defaults(g) { g.ist ??= newIst(); if (g.gun == null && g.fix.length) gunKur(); g.sc ??= 1; g.watch ??= []; g.fav ??= []; g.on ??= []; g.td ??= []; g.debt ??= []; g.pay ??= []; g.bol ??= -1; g.red ??= 0; g.sey ??= [0, 0, 0]; Object.values(g.P).forEach(p => { p.sb ??= rnd() * 1.4 - .7; p.h ??= p.t >= 0 && rnd() < .4 ? BASE[p.t].g : ri(0, 80); if (p.u == null) { const u = ESKI[p.n.split(' ')[0]]; p.u = u || ''; if (u) p.h = -1; } }); }
 function migrate(g) { const o = G; G = g; if (g.v < 3) g.P = Object.fromEntries(Object.entries(g.P).filter(([, p]) => p.t === g.me)); defaults(g); Object.values(g.P).forEach(p => { if (!(p.w > 0) || p.until == null) contract(p, ri(0, 3)); });
   if (g.v < 3) reseat(g);
   if (g.v === 3) { g.v = 4; // kupa eklendi, 4. Lig'den yükselen sayısı değişti
     if (!g.cup && g.week < CUPW[0]) newCup();
     if (g.po && g.tier === 4) startPO(); else if (g.po) g.L[4].forEach((_, i) => { const q = poTeams(4, i); g.po.up[4][i] = ko(ko(q[0], q[3]), ko(q[1], q[2])); }); }
   if (!g.bt) { const gl = g.goal; openMeet(); G.goal = gl; if (g.week >= HAFTA()) g.bt.open = 0; }
+  if (!g.tkv && g.fix.length) { gunKur(); g.tkv = 1; } // gerçek transfer takvimine geçiş
   applyOwn(g.own); G = o; return g; }
 
 // Eski kayıtlar: kulüp, oyuncular ve kasa korunur; kulüp yeni piramitte denk lige yerleşir ve o sezon baştan başlar
@@ -132,12 +138,12 @@ function newGame(me, own, tier) {
   G.L = firstLeagues(me, tier); [G.tier, G.gi] = where(me); act().forEach(fillSquad); takeOver(me); startSeason(); act().forEach(autoXI); return G; }
 function takeOver(t) {
   const [tr, g] = where(t); if (tr !== G.tier || g !== G.gi) { activate(tr, g); G.fix = fixOf(act()); G.res = Array(G.week).fill(null); }
-  const s = strength(t); G.me = t; G.watch = []; G.fav = []; G.ekip = G.aday = G.eg = null; G.debt = []; G.pay = []; G.bol = -1; G.red = 0; G.conf = 60; G.offers = []; G.market = []; G.po = null; G.form = [];
+  const s = strength(t); G.me = t; G.watch = []; G.fav = []; G.ekip = G.aday = G.eg = null; G.td = []; G.on = []; G.debt = []; G.pay = []; G.bol = -1; G.red = 0; G.conf = 60; G.offers = []; G.market = []; G.po = null; G.form = [];
   G.cash = Math.round(5 * 1.17 ** (s - 70) * 100) / 100; G.cap = cap0(t, tr, s); G.sey = [0, 0, 0]; G.ist = newIst(); G.acad = tr < 1 ? 3 : tr < 4 ? 2 : 1; G.sc = tr < 1 ? 3 : tr < 4 ? 2 : 1;
   for (const k in TAK) tac(t)[k] = TAK[k][2]; if (G.fix.length) gunKur(); if (G.fix.length && G.week >= HAFTA()) { finishOthers(); startPO(); } cupCheck(); }
 const strength = t => isAct(t) ? avg(squad(t).map(p => p.p).sort((a, b) => b - a).slice(0, 14)) : G.s[t];
 
-function startSeason() { G.sey = [0, 0, 0]; G.ist = newIst();
+function startSeason() { G.td = []; G.on = []; G.tkv = 1; G.sey = [0, 0, 0]; G.ist = newIst();
   G.week = 0; G.res = []; G.form = []; G.log = []; G.news = []; G.po = null; G.T = Object.fromEntries(act().map(t => [t, tac(t)])); G.L = G.L.map(l => l.map(shuf)); newTables(); G.fix = fixOf(act()); setTarget();
   Object.values(G.P).forEach(p => Object.assign(p, { g: 0, as: 0, rt: 0, rn: 0, mm: 0, cs: 0, gp: 0, y: 0, sus: 0, inj: 0, c: 100 }));
   newCup(); fillMarket(); gunKur(); }
@@ -166,10 +172,34 @@ const room = () => G.bt.cap - wageBill();
 const shiftAmt = d => d > 0 ? G.bt.tb * .2 : Math.max(0, room()) * .2 * HAFTA();
 function shiftBudget(d) { const x = shiftAmt(d); G.bt.tb -= d * x; G.bt.cap += d * x / HAFTA(); }
 
-// --- Transfer dönemleri: sezon başı 6, devre arası 4 hafta ---
-const winOpen = (w = G.week) => w < 6 || w >= HAFTA() / 2 && w < HAFTA() / 2 + 4;
-const winLeft = () => (G.week < 6 ? 6 : HAFTA() / 2 + 4) - G.week;
-const winText = () => winOpen() ? 'Transfer dönemi açık, ' + winLeft() + ' hafta kaldı.' : 'Transfer dönemi kapalı. ' + (G.week < HAFTA() / 2 ? HAFTA() / 2 - G.week + ' hafta sonra açılacak.' : 'Yeni sezonda açılacak.') + ' Şimdi yalnızca serbest oyuncu alabilirsin.';
+// --- Transfer dönemleri ---
+// TFF'nin 2026-27 takvimi: profesyonel ligler 22 Haziran-4 Eylül ve 1 Ocak-5 Şubat, amatör (BAL) 31 Temmuz-13 Kasım ve 4 Ocak-26 Mart. Sonraki sezonlarda kapanış aynı sıradaki cumaya denk gelir
+const cuma = (y, ay, n) => { let d = Date.UTC(y, ay, 1) / 864e5; while ((d + 4) % 7 !== 5) d++; d += 7 * (n - 1); return new Date(d * 864e5).getUTCMonth() === ay ? d : d - 7; };
+const donemler = () => { const y = 2025 + G.year, g = (y, a, d) => Date.UTC(y, a, d) / 864e5; return G.tier < 5 ? [[g(y, 5, 22), cuma(y, 8, 1)], [g(y + 1, 0, 1), cuma(y + 1, 1, 1)]] : [[g(y, 6, 31), cuma(y, 10, 2)], [g(y + 1, 0, 4), cuma(y + 1, 2, 5)]]; };
+const acikDonem = w => w >= HAFTA() ? null : donemler().find(([a, b]) => haftaGun(w) <= b && cts(w) > a);
+const winOpen = (w = G.week) => !!acikDonem(w), sonHafta = () => winOpen() && !winOpen(G.week + 1);
+const gunAd = g => { const d = new Date(g * 864e5); return d.getUTCDate() + ' ' + AY[d.getUTCMonth()] + ' ' + GN[d.getUTCDay()]; };
+function winText() { const d = acikDonem(G.week); if (d) return 'Transfer dönemi açık. Son gün ' + gunAd(d[1]) + ', ' + Math.max(0, d[1] - G.gun) + ' gün kaldı.';
+  const s = donemler().find(x => x[0] > G.gun); return 'Transfer dönemi kapalı. ' + (s ? 'Açılış ' + gunAd(s[0]) + '.' : 'Yeni sezonda açılacak.') + ' Şimdi yalnızca serbest oyuncu alabilirsin.'; }
+// Biten transferler: a eski, b yeni kulüp (-1 serbest), v bedel, k: kiralık ya da ön sözleşme
+const bitti = (p, a, b, v, k) => { G.td.unshift({ n: p.n, u: p.u, pos: p.pos, a, b, v, k, g: G.gun }); if (G.td.length > 60) { const i = G.td.findLastIndex(x => x.a !== G.me && x.b !== G.me); if (i >= 0) G.td.splice(i, 1); } };
+// Dönem açıkken grubundaki rakipler de aralarında oyuncu alıp satar
+function ligTransfer() { if (!winOpen()) return; const l = act().filter(t => t !== G.me), bos = p => !G.market.some(m => m.id === p.id) && !G.on.some(o => o.id === p.id) && !p.loan && !p.out;
+  for (let n = sonHafta() ? 4 : ri(1, 2); n--;) { const a = pick(l), b = pick(l); if (a === b) continue; const p = pick(squad(a).filter(bos)), q = p && squad(b).find(q => q.pos === p.pos && Math.abs(q.p - p.p) < 4 && bos(q)); if (!q) continue;
+    for (const [x, c, d] of [[p, a, b], [q, b, a]]) { bitti(x, c, d, yuv(value(x) * (.8 + rnd() * .4))); x.t = d; contract(x, ri(1, 3)); } tac(a).xi = []; tac(b).xi = []; } }
+function donemHafta() { const w = G.week; ligTransfer(); if (winOpen() && !winOpen(w - 1)) news('Transfer dönemi açıldı. Son gün ' + gunAd(acikDonem(w)[1]) + '.');
+  else if (!winOpen() && winOpen(w - 1)) { const d = donemler()[+(w > HAFTA() / 2)], l = G.td.filter(x => x.g >= d[0]); news('Transfer dönemi kapandı. Bu dönemde ' + l.filter(x => x.b === G.me).length + ' oyuncu aldın, ' + l.filter(x => x.a === G.me).length + ' oyuncu verdin.'); }
+  else if (sonHafta()) news('Transfer döneminin son haftası. Kulüpler daha kolay anlaşıyor, talipler de daha hızlı.', 1);
+  if (w > HAFTA() / 2 + 2 && w < HAFTA()) expiring().forEach(p => { if (p.a < 33 && p.p > strength(G.me) - 4 && rnd() < .025) { const c = BASE.map((_, t) => t).filter(t => t !== G.me && Math.abs(G.s[t] - p.p) < 7); if (c.length) { p.ong = pick(c); news(p.n + ', ' + CLUBS[p.ong].n + ' ile ön sözleşme imzaladı. Sezon sonunda ayrılacak.', 1); } } }); }
+
+// --- Ön sözleşme: ocaktan sonra sözleşmesi sezon sonunda bitecek oyuncuyla bedelsiz anlaşılır, oyuncu yeni sezonda gelir. G.on: { id, y, w } ---
+const onOlur = p => G.week >= HAFTA() / 2 && G.week < HAFTA() && p.t >= 0 && p.t !== G.me && !p.loan && !p.out && p.until <= G.year && p.ong == null && G.market.some(m => m.id === p.id && !m.kir && !m.opt);
+const onIster = (p, y) => demand(p, y) * 1.08, onYer = () => G.bt.cap - wageBill() + sum(squad(G.me).filter(p => p.until <= G.year).map(wage)) - sum(G.on.map(o => o.w));
+function onSoz(id, y, w) { const p = G.P[id]; if (!p || !onOlur(p)) return ['yok', 'Bu oyuncuyla ön sözleşme yapılamaz.']; if (blocked(p)) return ['yok', 'Oyuncu ' + blocked(p) + ' hafta görüşmek istemiyor.']; if (G.cash < 0) return ['yok', 'Kasa ekside, transfer yasağın var.'];
+  if (G.on.length >= 3) return ['yok', 'Bir sezonda en fazla 3 ön sözleşme yapabilirsin.']; if (squad(G.me).filter(p => !p.loan && p.until > G.year).length + G.on.length >= 26) return ['yok', 'Gelecek sezon için kadronda yer yok.']; if (p.p > strength(G.me) + 9) return ['yok', p.n + ' kulübünün seviyesini yeterli bulmadı.'];
+  if (w > onYer()) return ['ret', 'Yönetim onaylamadı: maaş tavanını aşıyor. Bu oyuncuya en çok haftada ' + tl(Math.max(0, onYer())) + ' verebilirsin.'];
+  const t = talk(p); if (w < onIster(p, y) * t.r) { if (--t.tr <= 0) { delete p.tk; p.no = now() + 6; return ['bitti', p.n + ' masadan kalktı. Transfer gerçekleşmedi.']; } return ['ret', 'Oyuncu biraz daha istiyor. Kalan hak: ' + t.tr]; }
+  delete p.tk; G.on.push({ id, y, w }); G.market = G.market.filter(m => m.id !== id); G.watch = G.watch.filter(i => i !== id); G.fav = G.fav.filter(i => i !== id); bitti(p, p.t, G.me, 0, 'on'); news(p.n + ' ile ön sözleşme imzalandı. Yeni sezonda takıma katılacak.'); return ['ok', p.n + ' yeni sezonda bedelsiz olarak senin oyuncun olacak.']; }
 
 // --- Borç: kasa ekside kaldıkça önce transfer yasağı, 4 haftada bir zorunlu satış ---
 function debtWeek() { if (G.cash >= 0) { if (G.red) news('Kasa düze çıktı, transfer yasağı kalktı.'); G.red = 0; return; }
@@ -391,14 +421,14 @@ function endWeek(M) {
   if (k === 0) { G.att = M.att; G.sey[0] += M.att; G.sey[1]++; G.sey[2] = Math.max(G.sey[2], M.att); money('Bilet geliri (' + G.att.toLocaleString('tr-TR') + ' seyirci)', G.att * LIG[G.tier].bilet / 1e6); }
   money('Sponsor ödemesi', G.spons * (G.bt.sp === 'prim' ? .7 : 1)); if (G.bt.sp === 'prim' && G.form.length && M && G.form[G.form.length - 1] > 0) money('Sponsor galibiyet primi', G.spons * .75); money('Haftalık maaşlar', -sum(squad(me).map(wage)));
   { const x = sum(loansOut().map(p => p.w * p.out.f)); if (x) money('Kiradaki oyuncuların maaş payı', -x); }
-  G.week++; G.gun = cts(W) + 1;
+  G.week++; G.gun = haftaGun(G.week);
   if (M) M.S[k].xi.concat(squad(me).map(p => p.id)).filter((x, i, a) => a.indexOf(x) === i).forEach(id => { const p = G.P[id], e = t => M.ev.some(e => t.includes(e.tip) && e.a === id); if (!p || p.t !== me) return;
     if (p.inj && e(['sakat'])) news(p.n + ' sakatlandı, ' + p.inj + ' hafta yok.', 1); else if (p.sus && e(['sari', 'kirmizi'])) news(p.n + ' cezalı, bir maç yok.', 1); });
   cover(); fixXI(me); scoutWeek(); rivalWeek(); makeOffers(); fillMarket(); ekipHafta();
   if (G.week === HAFTA() / 2 && squad(me).length < 28) { const y = youth(); news('Altyapıdan ' + y.n + ' (' + PN[y.pos].toLowerCase() + ', ' + y.a + ' yaş) A takıma katıldı.'); }
   if (G.week === HAFTA() / 2 || G.week === HAFTA() - 4) { const n = expiring().length; if (n) news(n + ' oyuncunun sözleşmesi sezon sonunda bitiyor.', 1); }
   cupCheck();
-  debtWeek(); if (G.week === 6 || G.week === HAFTA() / 2 || G.week === HAFTA() / 2 + 4) news(winOpen() ? 'Devre arası transfer dönemi açıldı.' : 'Transfer dönemi kapandı.');
+  debtWeek(); donemHafta();
   if (G.week === HAFTA()) { finishOthers(); startPO(); }
   return { res, att: M && M.att, dc: Math.round(G.conf - before), fired: G.conf < 8 }; }
 
@@ -419,9 +449,10 @@ function endSeason() {
   L2.forEach((l, t) => l.forEach(c => G.s[c] = Math.round((G.s[c] + (LIG[t].s - G.s[c]) * .14 + (rnd() - .5) * 5) * 10) / 10));
   loansEnd(h);
   all.forEach(p => { p.a++; if (p.a > 35 || p.a > 33 && rnd() < .4) { if (p.t === me) h.left.push(p.n); delete G.P[p.id]; } });
-  Object.values(G.P).forEach(p => { if (p.t < 0 || p.until > G.year) return; // sözleşmesi biten: rakipler çoğunu yeniler
+  h.on = []; G.on.forEach(o => { const p = G.P[o.id]; if (!p) return; p.t = me; p.w = o.w; p.until = G.year + o.y; p.j = now(); p.m = 80; p.rc = p.so = p.lst = p.lo = 0; delete p.tk; delete p.no; h.on.push(p.n); });
+  Object.values(G.P).forEach(p => { const og = p.ong; delete p.ong; if (p.t < 0 || p.until > G.year) return; // sözleşmesi biten: rakipler çoğunu yeniler
     if (p.t !== me && rnd() < .8) { contract(p, ri(1, 4)); return; }
-    if (p.t === me) h.gone.push(p.n); p.t = -1; p.until = 0; p.lst = p.lo = p.rc = p.so = 0; });
+    if (p.t === me) h.gone.push(p.n); if (og != null) { p.lst = p.lo = p.rc = p.so = 0; p.t = og; contract(p, 3); return; } p.t = -1; p.until = 0; p.lst = p.lo = p.rc = p.so = 0; });
   G.market = []; G.offers = []; G.watch = []; G.po = null; G.year++;
   h.borc = sum(G.debt.filter(d => d.y <= G.year).map(d => d.v)); G.cash -= h.borc; G.debt = G.debt.filter(d => d.y > G.year);
   G.pay = G.pay.filter(x => { if (rnd() < .3) { h.payG += x.v * (.8 + rnd() * .8) * x.r / 100; return false; } return true; }); G.cash += h.payG;
@@ -443,7 +474,7 @@ const jobs = () => { const s = strength(G.me) - 3; return shuf(BASE.map((_, i) =
 const PAZAR = 48, KIRPAZ = 14; // satılık ve kiralık listesinin boyu
 function fillMarket(ekle) { // ekle: kimse çıkmadan yalnızca tamamlanır
   G.market = G.market.filter(m => G.P[m.id] && (G.P[m.id].t !== G.me || m.opt) && (m.fee || ekle || G.watch.includes(m.id) || G.fav.includes(m.id) || rnd() > (m.kir ? .15 : .3)));
-  Object.values(G.P).forEach(p => { if (p.t >= 0 && !isAct(p.t) && !G.market.some(m => m.id === p.id)) delete G.P[p.id]; });
+  Object.values(G.P).forEach(p => { if (p.t >= 0 && !isAct(p.t) && !G.market.some(m => m.id === p.id) && !G.on.some(o => o.id === p.id)) delete G.P[p.id]; });
   const me = strength(G.me); let i = 0;
   for (let j = 0; j < 90 && G.market.filter(m => m.kir).length < KIRPAZ; j++) { // üst kulüplerin kiraya verdiği gençler
     const t = pick(BASE.map((_, i) => i).filter(t => !isAct(t) && G.s[t] > me + 1 && G.s[t] < me + 18)); if (t == null) break;
@@ -454,7 +485,7 @@ function fillMarket(ekle) { // ekle: kimse çıkmadan yalnızca tamamlanır
     else if (rnd() < .45) { // başka gruplardan ve kademelerden oyuncu
       const t = pick(BASE.map((_, i) => i).filter(t => !isAct(t) && Math.abs(G.s[t] - me) < 9)); if (t == null) continue; p = newP(t, pick(['K', 'D', 'D', 'O', 'O', 'F']), G.s[t]); if (p.p > me + 10) { delete G.P[p.id]; continue; } if (!p.u && G.bol >= 0 && rnd() < .6) p.h = G.bol; }
     else { p = pick(Object.values(G.P)); if (!isAct(p.t) || p.t === G.me || squad(p.t).length < 17 || Math.abs(p.p - me) > 11 || p.pos === 'K' && squad(p.t).filter(x => x.pos === 'K').length < 2) continue; }
-    if (G.market.some(m => m.id === p.id)) continue;
+    if (G.market.some(m => m.id === p.id) || G.on.some(o => o.id === p.id)) continue;
     const ask = p.t < 0 ? yuv(value(p) * .5) : value(p) * (1.05 + rnd() * .4); G.market.push({ id: p.id, ask: yuv(ask), min: .82 + rnd() * .16, tr: 3 }); }
   G.fav = G.fav.filter(id => G.market.some(m => m.id === id)); }
 // Gözlem: rakip oyuncunun gücü aralık olarak görünür, izledikçe daralır. p.k: 0-3 bilgi düzeyi, p.sb: tahmin sapması
@@ -471,7 +502,7 @@ function leave(p) { if (isAct(p.t)) { tac(p.t).xi = []; newP(p.t, p.pos, p.p - 3
 // Başka ilçeler de listedeki oyunculara talip olur ve beklersen alır
 function rivalWeek() { const op = winOpen(); for (const m of [...G.market]) { const p = G.P[m.id]; if (p && p.t >= 0 && !op && !m.opt) { delete m.fee; delete m.d; delete m.riv; continue; } if (!p || m.fee || m.kir || m.opt) continue;
     if (!m.riv) { if (rnd() < .08) { const c = BASE.map((_, t) => t).filter(t => t !== G.me && t !== p.t && Math.abs(G.s[t] - p.p) < 7); if (c.length) m.riv = pick(c); } continue; }
-    if (rnd() < .4) { if (G.watch.includes(p.id) || G.fav.includes(p.id) || m.tr < 3) news(p.n + ', ' + CLUBS[m.riv].n + ' ile anlaştı. Elinden kaçtı.', 1); leave(p); p.t = m.riv; contract(p, 3); G.market.splice(G.market.indexOf(m), 1); if (!isAct(p.t)) delete G.P[p.id]; } } }
+    if (rnd() < (sonHafta() ? .6 : .4)) { if (G.watch.includes(p.id) || G.fav.includes(p.id) || m.tr < 3) news(p.n + ', ' + CLUBS[m.riv].n + ' ile anlaştı. Elinden kaçtı.', 1); bitti(p, p.t, m.riv, m.ask); leave(p); p.t = m.riv; contract(p, 3); G.market.splice(G.market.indexOf(m), 1); if (!isAct(p.t)) delete G.P[p.id]; } } }
 
 const swapCredit = (q, t) => yuv(value(q) * (Math.abs(G.s[t] - q.p) < 10 ? .85 : .5));
 // Yeni gelen oyuncu 15 hafta satılamaz ve takas edilemez (al-sat kârını önler)
@@ -488,16 +519,16 @@ function bid(id, v, d = {}) { const m = G.market.find(m => m.id === id && !m.kir
   if (d.tak && debtSum() + (v - d.cr) / 2 > Math.max(G.cash, G.spons * 25)) return ['ret', 'Yönetim bu kadar taksit borcuna izin vermiyor.'];
   if (squad(G.me).length >= 28 && !q) return ['yok', 'Kadron dolu (28). Önce oyuncu sat.'];
   if (p.p > strength(G.me) + 9) return ['yok', p.n + ' kulübünün seviyesini yeterli bulmadı.'];
-  const need = m.ask * m.min * (m.riv ? 1.08 : 1) * (1 + (d.tak ? .07 : 0) - d.pay * .005);
+  const need = m.ask * m.min * (m.riv ? 1.08 : 1) * (1 + (d.tak ? .07 : 0) - d.pay * .005) * (p.t >= 0 && sonHafta() ? .94 : 1);
   if (v < need - .001) { if (--m.tr <= 0) { G.market.splice(G.market.indexOf(m), 1); return ['bitti', 'Görüşmeler kesildi. Kulübü teklifleri düşük buldu.']; } return ['ret', 'Teklif reddedildi. ' + (v < need * .85 ? 'Beklentinin çok altında.' : 'Biraz daha yükselmen gerekiyor.') + ' Kalan hak: ' + m.tr]; }
   m.fee = v; m.d = d; return ['anlasti', p.t < 0 ? 'İmza bedelinde anlaştınız. Sıra maaşta.' : 'Kulüpler anlaştı. Sıra oyuncunun sözleşmesinde.']; }
-function join(p, m) { const d = m.d || { tak: 0, pay: 0, sw: 0, cr: 0 }, from = p.loan ? p.loan.o : p.t, due = dueNow(m); pay('Transfer: ' + p.n + (d.tak ? ', ilk taksit' : ''), due);
+function join(p, m) { const d = m.d || { tak: 0, pay: 0, sw: 0, cr: 0 }, from = p.loan ? p.loan.o : p.t, due = dueNow(m); bitti(p, from, G.me, m.fee); pay('Transfer: ' + p.n + (d.tak ? ', ilk taksit' : ''), due);
   if (d.tak && due) G.debt.push({ x: p.n, v: due, y: G.year + 1 });
   if (!p.loan) leave(p); delete p.loan; p.t = G.me; p.j = now(); p.m = hemsehri(p) ? 90 : 75; p.so = d.pay; p.lst = p.lo = 0; G.market.splice(G.market.indexOf(m), 1); G.watch = G.watch.filter(i => i !== p.id);
   if (d.sw) { const q = G.P[d.sw]; gone(q, from); news(q.n + ' takasla ' + CLUBS[from].n + ' kulübüne gitti.'); }
   news(p.n + ' takıma katıldı.' + (hemsehri(p) ? ' Hemşehrimiz evine döndü!' : '')); }
 // Oyuncunun kulübümüzden kalıcı ayrılışı
-function gone(p, t) { p.t = t; delete p.j; p.lst = p.lo = p.rc = p.so = 0; delete p.tk; delete p.no; contract(p, 3); G.offers = G.offers.filter(x => x.id !== p.id); tac(G.me).xi = tac(G.me).xi.map(i => i === p.id ? null : i); fixXI(G.me); if (!isAct(t)) delete G.P[p.id]; }
+function gone(p, t) { p.t = t; delete p.ong; delete p.j; p.lst = p.lo = p.rc = p.so = 0; delete p.tk; delete p.no; contract(p, 3); G.offers = G.offers.filter(x => x.id !== p.id); tac(G.me).xi = tac(G.me).xi.map(i => i === p.id ? null : i); fixXI(G.me); if (!isAct(t)) delete G.P[p.id]; }
 
 // --- Kiralık ---
 const loansIn = () => squad(G.me).filter(p => p.loan), loansOut = () => Object.values(G.P).filter(p => p.out && p.out.o === G.me);
@@ -506,17 +537,17 @@ function borrow(id, f) { const m = G.market.find(m => m.id === id && m.kir), p =
   if (loansIn().length >= 5) return ['yok', 'En fazla 5 kiralık oyuncun olabilir.']; if (squad(G.me).length >= 28) return ['yok', 'Kadron dolu (28).']; if (G.cash < 0) return ['yok', 'Kasa ekside, transfer yasağın var.']; if (!winOpen()) return ['yok', winText()]; if (m.ask > spend()) return ['yok', 'Transfer bütçen kiralama bedeline yetmiyor.'];
   if (p.w * f > room()) return ['ret', 'Maaş tavanını aşıyor. Boş yer: haftada ' + tl(Math.max(0, room())) + '.'];
   if (f < m.min) { if (--m.tr <= 0) { G.market.splice(G.market.indexOf(m), 1); return ['bitti', 'Kulübü görüşmeleri kesti.']; } return ['ret', 'Kulübü maaşın daha büyük bölümünü ödemeni istiyor. Kalan hak: ' + m.tr]; }
-  const o = p.t; pay('Kiralama: ' + p.n, m.ask); leave(p); p.t = G.me; p.loan = { o, f, b: m.b }; p.until = Math.max(p.until, G.year + 1); p.m = hemsehri(p) ? 88 : 75; G.market.splice(G.market.indexOf(m), 1); G.watch = G.watch.filter(i => i !== id);
+  const o = p.t; bitti(p, o, G.me, m.ask, 'kir'); pay('Kiralama: ' + p.n, m.ask); leave(p); p.t = G.me; p.loan = { o, f, b: m.b }; p.until = Math.max(p.until, G.year + 1); p.m = hemsehri(p) ? 88 : 75; G.market.splice(G.market.indexOf(m), 1); G.watch = G.watch.filter(i => i !== id);
   news(p.n + ' sezon sonuna kadar ' + CLUBS[o].n + ' kulübünden kiralandı.'); return ['ok', p.n + ' sezon sonuna kadar senin. İstersen ' + 'kartından satın alma opsiyonunu kullanabilirsin.']; }
 function lend(o) { const p = G.P[o.id], e = canGo(p); if (e) return e; if (loansOut().length >= 6) return 'En fazla 6 oyuncu kiraya verebilirsin.';
-  p.t = -2; p.out = { c: o.t, o: G.me, f: 1 - o.f, w: G.week }; p.lst = p.lo = 0; G.offers = G.offers.filter(x => x.id !== p.id); tac(G.me).xi = tac(G.me).xi.map(i => i === p.id ? null : i); fixXI(G.me); news(p.n + ' sezon sonuna kadar ' + CLUBS[o.t].n + ' kulübüne kiralandı.'); return ''; }
+  bitti(p, G.me, o.t, 0, 'kir'); p.t = -2; p.out = { c: o.t, o: G.me, f: 1 - o.f, w: G.week }; p.lst = p.lo = 0; G.offers = G.offers.filter(x => x.id !== p.id); tac(G.me).xi = tac(G.me).xi.map(i => i === p.id ? null : i); fixXI(G.me); news(p.n + ' sezon sonuna kadar ' + CLUBS[o.t].n + ' kulübüne kiralandı.'); return ''; }
 const canRecall = () => G.week >= HAFTA() / 2;
 function recall(p) { if (squad(G.me).length >= 28) return 'Kadron dolu (28).'; p.t = G.me; delete p.out; news(p.n + ' kiradan geri çağrıldı.'); return ''; }
 // Sezon sonunda bütün kiralıklar kulüplerine döner
 function loansEnd(h) { Object.values(G.P).forEach(p => { if (p.loan) { const o = p.loan.o; if (p.t === G.me) h.ret.push(p.n); delete p.loan; p.t = o; if (!isAct(o)) delete G.P[p.id]; } else if (p.out) { const o = p.out.o; delete p.out; p.t = o; if (o === G.me) h.back.push(p.n + ' (güç ' + Math.round(p.p) + ')'); else if (!isAct(o)) delete G.P[p.id]; } }); }
 
 // --- Sözleşme görüşmesi ---
-const now = () => G.year * 34 + G.week, expiring = () => squad(G.me).filter(p => p.until <= G.year && !p.loan), unhappy = p => p.t === G.me && !p.loan && p.w < mwage(p) * .7;
+const now = () => G.year * 34 + G.week, expiring = () => squad(G.me).filter(p => p.until <= G.year && !p.loan && p.ong == null), unhappy = p => p.t === G.me && !p.loan && p.w < mwage(p) * .7;
 // Oyuncunun y sezonluk uzatma için istediği maaş
 function demand(p, y, rc) {
   const len = p.a < 24 ? 1 + .05 * (y - 1) : p.a > 30 ? 1.1 - .06 * (y - 1) : 1.02 - .01 * y;
@@ -524,7 +555,7 @@ function demand(p, y, rc) {
   if (p.t === G.me && p.a < 31) d = Math.max(d, p.w * .95); return d * 1.1 * (hemsehri(p) ? .88 : 1) * (rc ? .93 : 1); } // hemşehri ve serbest kalma maddesi indirimi
 const talk = p => p.tk || (p.tk = { tr: 3, r: .84 + rnd() * .1 });
 const blocked = p => p.no > now() ? p.no - now() : 0;
-function propose(id, y, w, rc) { const p = G.P[id], m = G.market.find(m => m.id === id && m.fee); if (!p || (p.t !== G.me || p.loan) && !m) return ['yok', 'Bu oyuncuyla görüşemezsin.'];
+function propose(id, y, w, rc) { const p = G.P[id], m = G.market.find(m => m.id === id && m.fee); if (!p || (p.t !== G.me || p.loan) && !m) return ['yok', 'Bu oyuncuyla görüşemezsin.']; if (p.t === G.me && p.ong != null) return ['yok', p.n + ' başka kulüple ön sözleşme imzaladı, sezon sonunda ayrılacak.'];
   if (blocked(p)) return ['yok', 'Oyuncu ' + blocked(p) + ' hafta görüşmek istemiyor.'];
   if (m && G.cash < 0) return ['yok', 'Kasa ekside, transfer yasağın var.']; if (m && p.t >= 0 && !p.loan && !winOpen()) return ['yok', winText()]; if (m && dueNow(m) > spend()) return ['yok', 'Transfer bütçende anlaşılan bedel kadar para kalmadı.'];
   if (m && m.d && m.d.sw) { const q = G.P[m.d.sw]; if (!q || q.t !== G.me || canGo(q, p)) { delete m.fee; return ['yok', 'Takas oyuncusu artık uygun değil. Yeniden teklif ver.']; } }
@@ -540,16 +571,16 @@ const severance = p => p.w * (Math.max(0, p.until - G.year) * 32 + Math.max(0, H
 function makeOffers() {
   G.offers = G.offers.filter(o => G.P[o.id] && G.P[o.id].t === G.me && o.until > G.week);
   const op = winOpen(); if (!op && G.cash >= 0) { G.offers = []; return; } // kasa eksideyse satış listesine dönem dışında da teklif gelir
-  squad(G.me).forEach(p => { if (!op && !p.lst || p.loan || lock(p) && !p.lo) return;
+  squad(G.me).forEach(p => { if (!op && !p.lst || p.loan || p.ong != null || lock(p) && !p.lo) return;
     if (p.rc && !lock(p)) { const q = value(p) / p.rc; if (rnd() < (q > .9 ? .35 : q > .7 ? .12 : .01) && !canGo(p)) { const c = BASE.map((_, t) => t).filter(t => t !== G.me && G.s[t] >= p.p - 4 && G.s[t] < p.p + 9); if (c.length) { const t = pick(c), n = p.n; sell({ id: p.id, t, v: p.rc }); news(CLUBS[t].n + ', ' + n + ' için serbest kalma bedelini ödedi.', 1); return; } } }
     if (G.offers.length > 6 || G.offers.some(o => o.id === p.id)) return;
     if (p.lo && rnd() < .5) { const c = BASE.map((_, t) => t).filter(t => t !== G.me && G.s[t] > p.p - 7 && G.s[t] < p.p + 1.5); if (c.length) { G.offers.push({ id: p.id, t: pick(c), kira: 1, f: pick([.5, .75, 1]), until: G.week + 3 }); return; } }
-    if (lock(p) || rnd() > (p.lst ? .5 : p.lo ? 0 : .05)) return;
+    if (lock(p) || rnd() > (p.lst ? .5 : p.lo ? 0 : .05) * (sonHafta() ? 1.7 : 1)) return;
     const c = BASE.map((_, t) => t).filter(t => t !== G.me && Math.abs(G.s[t] - p.p) < 9); if (!c.length) return;
     G.offers.push({ id: p.id, t: pick(c), v: yuv(value(p) * (p.lst ? .6 + rnd() * .3 : .7 + rnd() * .5)), until: G.week + 2 }); }); }
 // Satış. o.pay: bizim sonraki satıştan alacağımız yüzde; p.so: önceki kulübüne borçlu olduğumuz pay
 function sell(o) { const p = G.P[o.id]; if (p.loan) return 'Kiralık oyuncu satılamaz.'; if (lock(p)) return 'Yeni geldi, ' + lock(p) + ' hafta daha satılamaz.'; const e = canGo(p); if (e) return e;
-  money('Satış: ' + p.n, o.v); G.bt.tb += o.v * .7; if (p.so) money('Önceki kulübüne pay (%' + p.so + ')', -o.v * p.so / 100); if (o.pay) G.pay.push({ n: p.n, r: o.pay, v: value(p) });
+  bitti(p, G.me, o.t, o.v); money('Satış: ' + p.n, o.v); G.bt.tb += o.v * .7; if (p.so) money('Önceki kulübüne pay (%' + p.so + ')', -o.v * p.so / 100); if (o.pay) G.pay.push({ n: p.n, r: o.pay, v: value(p) });
   news(p.n + ', ' + CLUBS[o.t].n + ' kulübüne satıldı.'); gone(p, o.t); return ''; }
 function askPay(o) { if (o.pay || o.kira) return; o.pay = 15; o.v = yuv(o.v * .92); }
 function haggle(o) { if (o.h) return false; o.h = 1; if (rnd() < .55) { o.v = Math.max(o.v + .005, yuv(o.v * (1.08 + rnd() * .12))); return true; } G.offers.splice(G.offers.indexOf(o), 1); return false; }
