@@ -2,7 +2,7 @@
 
 Yapımcı: Dokuyucu. Yapımcının soyadıdır; logo kâğıda dolma kalemle atılmış bir imza olarak çizildi (`index.html`, açılış jeneriği).
 
-Bu ülkede futbolun kalbi ilçelerde atar. İl takımı yoktur; Türkiye'nin 973 ilçesinin tamamı sekiz kademede yarışır.
+Bu ülkede futbolun kalbi ilçelerde atar. İl takımı yoktur; Türkiye'nin 973 ilçesinin tamamı on kademede yarışır.
 Her ilçe bağlı olduğu ille yazılır: "Ardeşen (Rize)". Resmî ilçe sayılan 51 merkez ilçe de "Rize (Merkez)" biçiminde yer alır.
 
 İlçeler gerçektir. Kulüpler, lakaplar, renkler, ezeli rakipler ve oyuncular kurgusaldır.
@@ -17,9 +17,13 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 | 2. Lig | 36 | 2 × 18 | birinci | 2-5 | gruptan son 4 |
 | 3. Lig | 72 | 4 × 18 | birinci | 2-5 | gruptan son 4 |
 | 4. Lig | 72 | 4 × 18 | ilk 3 | 4-7 | gruptan son 4 |
-| PGL 1 (Profesyonelliğe Geçiş Ligi, eski adı BAL) | 256 | 16 × 16 | birinci | yok | gruptan son 2 |
-| PGL 2 | 256 | 16 × 16 | birinci | 2-5 | gruptan son 2 |
-| PGL 3 | 247 | 16 grup, 15 ya da 16 takımlı | birinci | 2-5 | yok |
+| PGL 1 (Profesyonelliğe Geçiş Ligi, eski adı BAL) | 128 | 8 × 16 | birinci | 2-5 | gruptan son 2 |
+| PGL 2 | 128 | 8 × 16 | birinci | 2-5 | gruptan son 2 |
+| PGL 3 | 128 | 8 × 16 | birinci | 2-5 | gruptan son 2 |
+| PGL 4 | 128 | 8 × 16 | birinci | 2-5 | gruptan son 4 |
+| PGL 5 | 247 | 16 grup, 15 ya da 16 takımlı | birinci | 2-5 | yok |
+
+Üç aşamalı eski kayıtlarda gruplar bozulmadan yeni aşamalara dağıtılır (`motor.js`, `pglBol`).
 
 ## İlçeler Kupası
 
@@ -71,7 +75,7 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 ## Oyuncu özellikleri
 
 - Her oyuncunun uydurma bir portresi, doğum tarihi, boyu, kilosu, ayağı, karakteri ve uğraşı vardır (`yuzler.js`). Hepsi oyuncunun adı ve kimliğinden hesaplanır, hep aynı kalır; gerçek kişilere benzetilmemiştir. Yaş sezon içinde doğum gününde artar, oyun hesapları sezon başı yaşını kullanır.
-- Saha oyuncularında 12, kalecilerde 9 özellik vardır (1-99). Güç, mevkinin beş ana özelliğinin ortalamasıdır; lig düzeyi yükseldikçe özellikler de aynı oranda yükselir (Süper Lig ortalaması 75, PGL 3 ortalaması 42).
+- Saha oyuncularında 12, kalecilerde 9 özellik vardır (1-99). Güç, mevkinin beş ana özelliğinin ortalamasıdır; lig düzeyi yükseldikçe özellikler de aynı oranda yükselir (Süper Lig ortalaması 75, PGL 5 ortalaması 42).
 - Potansiyel her özellik için ayrı hesaplanır: teknik ve zihin daha çok, fizik daha az gelişir. 30 yaşından sonra hız ve dayanıklılık düşer, oyun görüşü ve soğukkanlılık artar.
 - **İstisnalar:** 23 yaş altının yaklaşık %3'ü ligini aşan cevherdir. 31 yaş ve üstünün yaklaşık %4'ü alt lige inmiş eski yıldızdır. On beş oyuncudan birinin tek bir özelliği liginin çok üstündedir.
 - Maça etkisi: şut golü, refleks kurtarışı, soğukkanlılık penaltıyı, duran top serbest vuruşu, hız kontrayı, kafa korneri, dayanıklılık yorulmayı, oyun görüşü asisti, top kapma müdahaleyi etkiler.
@@ -94,7 +98,7 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 
 - 18 takımlı gruplarda sezon 34, diğerlerinde 30 haftadır. 15 takımlı grupta her takım sezonda iki hafta bay geçer.
 - Gruplar her sezon coğrafi sıraya göre yeniden kurulur, yakın iller bir araya gelir.
-- **Seyirci:** Ev sahibi ilçenin nüfusunun kademeye göre %2,5'i (PGL 3) ile %25'i (Süper Lig) arası maça gelir. Lig sırası, güven, derbi ve maçın önemi bunu değiştirir; stat kapasitesi sınırlar. Başlangıç statları da nüfusa göre büyür ya da küçülür. Nüfuslar yaklaşıktır (`nufus.js`, kaynak ve lisans dosyada).
+- **Seyirci:** Ev sahibi ilçenin nüfusunun kademeye göre %2,5'i (PGL 5) ile %25'i (Süper Lig) arası maça gelir. Lig sırası, güven, derbi ve maçın önemi bunu değiştirir; stat kapasitesi sınırlar. Başlangıç statları da nüfusa göre büyür ya da küçülür. Nüfuslar yaklaşıktır (`nufus.js`, kaynak ve lisans dosyada).
 - Derbi: ilk üç ligde aynı ilin ilçeleri, alt liglerde ezeli rakipler. Seyirci artar, sonucun etkisi büyür.
 - Play-off tek maçtır; beraberlikte penaltılara gidilir.
 - Yalnızca oyuncunun grubunda tüm kadrolar tutulur; öbür gruplar güç puanıyla simüle edilir.

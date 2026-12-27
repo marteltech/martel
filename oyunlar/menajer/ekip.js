@@ -13,7 +13,7 @@ const eg0 = () => ({ tra: { on: 0, pos: '', amac: 'on', but: 50, yet: 'oner', ad
 const gorevli = r => G.ekip && G.ekip.find(e => e.rol === r), EK = r => { const e = gorevli(r); return e ? e.y[r] : 0; };
 const ekMaas = e => mwage({ p: LIG[G.tier].s }) * (.1 + .045 * e.y[e.uz] ** 2), ekipGider = () => sum((G.ekip || []).map(e => e.w));
 function yeniCalisan(uz, ust) { const yab = rnd() < YORAN[G.tier] * .6, u = yab ? pick(YAB) : '', [A1, S1] = u ? ULKE[u].slice(2).map(x => x.split(',')) : [AD, SOY];
-  const y = {}, R = Object.keys(ROL); R.forEach(r => y[r] = rnd() < .25 ? 2 : 1); y[uz] = ust || clamp(Math.round(4.1 - G.tier * .28 + (rnd() + rnd() - 1) * 1.7), 1, 5); const iki = pick(R.filter(r => r !== uz)); y[iki] = Math.max(1, y[uz] - 1);
+  const y = {}, R = Object.keys(ROL); R.forEach(r => y[r] = rnd() < .25 ? 2 : 1); y[uz] = ust || clamp(Math.round(4.1 - Math.min(G.tier, 5 + (G.tier - 5) / 2) * .28 + (rnd() + rnd() - 1) * 1.7), 1, 5); const iki = pick(R.filter(r => r !== uz)); y[iki] = Math.max(1, y[uz] - 1);
   const e = { id: 9e5 + ++G.eg.no, n: pick(A1) + ' ' + pick(S1), u, a: ri(31, 61), pos: 'O', t: -1, y, uz, rol: '' }; e.w = ekMaas(e) * (.9 + rnd() * .2); return e; }
 function adayDoldur() { const R = Object.keys(ROL); while (G.aday.length < 9) { const say = r => G.aday.filter(e => e.uz === r).length, az = Math.min(...R.map(say)); G.aday.push(yeniCalisan(pick(R.filter(r => say(r) === az)))); } }
 // Ayarlar yoksa kurar. İşe yeni başlayan menajere kulüpte bir yardımcı antrenör bulunur

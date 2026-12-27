@@ -57,13 +57,21 @@ const contract = (p, extra) => { p.w = mwage(p) * (.9 + rnd() * .2); p.until = p
 const newIst = () => ({ o: 0, a: Array(12).fill(0), b: Array(12).fill(0), gd: Array(6).fill(0), yd: Array(6).fill(0), t0: 0 });
 function defaults(g) { g.ist ??= newIst(); if (g.gun == null && g.fix.length) gunKur(); g.sc ??= 1; g.watch ??= []; g.fav ??= []; g.on ??= []; g.td ??= []; g.debt ??= []; g.pay ??= []; g.bol ??= -1; g.red ??= 0; g.sey ??= [0, 0, 0]; Object.values(g.P).forEach(p => { p.sb ??= rnd() * 1.4 - .7; p.h ??= p.t >= 0 && rnd() < .4 ? BASE[p.t].g : ri(0, 80); if (p.u == null) { const u = ESKI[p.n.split(' ')[0]]; p.u = u || ''; if (u) p.h = -1; } }); }
 function migrate(g) { const o = G; G = g; if (g.v < 3) g.P = Object.fromEntries(Object.entries(g.P).filter(([, p]) => p.t === g.me)); defaults(g); Object.values(g.P).forEach(p => { if (!(p.w > 0) || p.until == null) contract(p, ri(0, 3)); });
-  if (g.v < 3) reseat(g);
+  if (g.v < 3) reseat(g); else if (g.L.length === 8) pglBol(g);
   if (g.v === 3) { g.v = 4; // kupa eklendi, 4. Lig'den yükselen sayısı değişti
     if (!g.cup && g.week < CUPW[0]) newCup();
     if (g.po && g.tier === 4) startPO(); else if (g.po) g.L[4].forEach((_, i) => { const q = poTeams(4, i); g.po.up[4][i] = ko(ko(q[0], q[3]), ko(q[1], q[2])); }); }
+  g.v = 5;
   if (!g.bt) { const gl = g.goal; openMeet(); G.goal = gl; if (g.week >= HAFTA()) g.bt.open = 0; }
   if (!g.tkv && g.fix.length) { gunKur(); g.tkv = 1; } // gerçek transfer takvimine geçiş
   applyOwn(g.own); G = o; return g; }
+
+// PGL üç aşamadan beşe çıktı. Eski 16 + 16 + 16 grup bozulmadan 8 + 8 + 8 + 8 + 16 olur: ilk iki aşamanın güçlü sekiz grubu üstte kalır, kendi grubun hep üsttedir. Fikstür, puan durumu ve sezon aynen sürer
+function pglBol(g) { const ot = g.tier, og = g.gi, L = g.L.slice(0, 5), yer = {}, po = g.po, guc = ids => avg(ids.map(c => g.s[c]));
+  [5, 6].forEach((t, k) => { const sira = g.L[t].map((ids, i) => ({ ids, i, z: t === ot && i === og ? 1e9 : guc(ids) })).sort((a, b) => b.z - a.z); [sira.slice(0, 8), sira.slice(8)].forEach((l, y) => { l.sort((a, b) => a.i - b.i); const n = 5 + k * 2 + y; L[n] = l.map(x => x.ids); l.forEach((x, i) => yer[t + '/' + x.i] = [n, i]); }); });
+  L[9] = g.L[7]; g.L[7].forEach((_, i) => yer['7/' + i] = [9, i]); g.L = L; if (ot > 4) [g.tier, g.gi] = yer[ot + '/' + og];
+  if (po) { startPO(); if (ot !== 5) { g.po.my = po.my ? { ...po.my, t: g.tier, g: g.gi } : null; g.po.up[g.tier][g.gi] = po.up[ot][og]; } } // süren play-off korunur; eski PGL 1'de play-off yoktu
+  news('PGL artık beş aşamalı. Yeni yerin: ' + kisa(g.tier, g.gi) + '. Grubun, fikstürün ve puanların aynı kaldı.'); }
 
 // Eski kayıtlar: kulüp, oyuncular ve kasa korunur; kulüp yeni piramitte denk lige yerleşir ve o sezon baştan başlar
 function reseat(g) { const old = g.v, me0 = g.me, tm = [0, 1, 2, 3, 5]; g.v = 3; const tier = old === 1 ? 0 : tm[g.tier] ?? 5; g.hist.forEach(h => { h.tier = old === 1 ? 0 : tm[h.tier] ?? 5; });
@@ -96,7 +104,7 @@ const duzey = v => v >= 82 ? 'Süper Lig yıldızı' : LIG.reduce((b, l) => Math
 
 function newP(t, pos, s, a, yerli) {
   const used = new Set(Object.values(G.P).map(p => p.n)); let n, i = 0;
-  const u = !yerli && rnd() < YORAN[t >= 0 ? (where(t) || [7])[0] : G.tier ?? 7] ? pick(YAB) : '', [A1, S1] = u ? ULKE[u].slice(2).map(x => x.split(',')) : [AD, SOY];
+  const u = !yerli && rnd() < YORAN[t >= 0 ? (where(t) || [9])[0] : G.tier ?? 9] ? pick(YAB) : '', [A1, S1] = u ? ULKE[u].slice(2).map(x => x.split(',')) : [AD, SOY];
   do n = pick(A1) + ' ' + pick(S1); while (used.has(n) && i++ < 50);
   a = a || ri(18, 34); const ist = rnd(); // istisnalar: ligini aşan genç cevherler ve alt ligde son yıllarını oynayan eski yıldızlar
   const p = clamp(s + (rnd() + rnd() + rnd() - 1.5) * 9 - (a < 21 ? 5 : 0) + (a > 30 && ist < .04 ? 7 + rnd() * 6 : 0), 30, 90);
@@ -134,7 +142,7 @@ function activate(tier, gi) { if (G.tier != null) act().forEach(t => { if (squad
 
 function newGame(me, own, tier) {
   applyOwn(own);
-  G = { sc: 1, watch: [], fav: [], debt: [], pay: [], bol: -1, v: 4, P: {}, nid: 0, me, own, year: 1, week: 0, T: {}, tier: null, s: BASE.map(c => c.s), fix: [], res: [], news: [], offers: [], market: [], cash: 0, conf: 60, ant: 'dengeli', cap: 0, acad: 1, log: [], hist: [], form: [] };
+  G = { sc: 1, watch: [], fav: [], debt: [], pay: [], bol: -1, v: 5, P: {}, nid: 0, me, own, year: 1, week: 0, T: {}, tier: null, s: BASE.map(c => c.s), fix: [], res: [], news: [], offers: [], market: [], cash: 0, conf: 60, ant: 'dengeli', cap: 0, acad: 1, log: [], hist: [], form: [] };
   G.L = firstLeagues(me, tier); [G.tier, G.gi] = where(me); act().forEach(fillSquad); takeOver(me); startSeason(); act().forEach(autoXI); return G; }
 function takeOver(t) {
   const [tr, g] = where(t); if (tr !== G.tier || g !== G.gi) { activate(tr, g); G.fix = fixOf(act()); G.res = Array(G.week).fill(null); }
@@ -225,7 +233,7 @@ function fixXI(t) { // sakat, cezalı ya da ayrılan oyuncuların yerini dolduru
 
 // --- Maç ---
 // --- Seyirci: ev sahibi ilçenin nüfusuyla orantılı, stat kapasitesiyle sınırlı ---
-const ILGI = [.25, .18, .13, .1, .08, .05, .035, .025]; // kademeye göre maça gelen nüfus payı
+const ILGI = [.25, .18, .13, .1, .08, .05, .042, .035, .03, .025]; // kademeye göre maça gelen nüfus payı
 const talep = t => BASE[t].nuf * ILGI[where(t)[0]];
 const cap0 = (t, tr, s) => Math.max(200, Math.round(LIG[tr].cap * clamp(1 + (s - LIG[tr].s) * .06, .7, 1.4) * clamp(Math.sqrt(BASE[t].nuf * ILGI[tr] / (LIG[tr].cap * .8)), .5, 1.6) / 100) * 100);
 const stat = t => t === G.me ? G.cap : cap0(t, where(t)[0], G.s[t]);

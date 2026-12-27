@@ -33,7 +33,7 @@ const ULKE = {
   GE: ['Gürcistan', '<path fill="#fff" d="M0 0h30v20H0z"/><path stroke="#f00" stroke-width="4" d="M15 0v20M0 10h30"/><path stroke="#f00" stroke-width="1.300" d="M6.500 2v4.500M4.250 4.250h4.500M23.500 2v4.500M21.250 4.250h4.500M6.500 13.500V18M4.250 15.750h4.500M23.500 13.500V18M21.250 15.750h4.500"/>', 'Giorgi,Levan,Nika,Saba,Zurab,Irakli', 'Kobaladze,Beridvili,Gelashvar,Lomidzel,Mchedlari,Tsereli'],
   AZ: ['Azerbaycan', yat('#00b5e2', '#ef3340', '#509e2f') + '<circle cx="14.200" cy="10" r="2.700" fill="#fff"/><circle cx="15" cy="10" r="2.200" fill="#ef3340"/>' + yz5('#fff', 17, 10, 1.5), 'Elvin,Rauf,Tural,Orxan,Namiq,Rəşad', 'Qasımlı,Həsənbəy,Şirvanlı,Quliyar,Bakılı,Səfərli'],
   JP: ['Japonya', '<path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>', 'Haruto,Kenta,Ryo,Shota,Daiki,Takumi', 'Morikawa,Hayasaka,Kuranishi,Tachimori,Aoshima,Nakazono'] };
-const YAB = Object.keys(ULKE).filter(k => k !== 'TR'), YORAN = [.45, .32, .16, .1, .07, .05, .04, .03]; // yabancı oyuncu payı, lig yükseldikçe artar
+const YAB = Object.keys(ULKE).filter(k => k !== 'TR'), YORAN = [.45, .32, .16, .1, .07, .05, .045, .04, .035, .03]; // yabancı oyuncu payı, lig yükseldikçe artar
 const ESKI = { Marko: 'HR', Luka: 'HR', Diego: 'AR', Andre: 'BR', Samuel: 'NG', Ibrahim: 'SN', Jonas: 'DE', Viktor: 'SE' }; // eski kayıtlardaki yabancı adların ülkesi
 const uyruk = p => Object.hasOwn(ULKE, p.u || 'TR') ? p.u || 'TR' : 'TR', yabanci = p => uyruk(p) !== 'TR';
 const bayrak = p => { const u = ULKE[uyruk(p)]; return `<svg class="by" viewBox="0 0 30 20" role="img" aria-label="${u[0]}">${u[1]}</svg>`; };
