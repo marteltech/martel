@@ -49,7 +49,7 @@ const Gor = (() => {
     S([[0, 0], [105, 0], [105, 68], [0, 68]], 1); S([[52.5, 0], [52.5, 68]]); S(yay(52.5, 34, 9.15, 0, PI2), 1); c.fillStyle = c.strokeStyle; daire(c, ...iz(52.5, 34), .4);
     for (const k of [0, 1]) { const X = x => k ? 105 - x : x; S([[X(0), 13.85], [X(16.5), 13.85], [X(16.5), 54.15], [X(0), 54.15]]); S([[X(0), 24.85], [X(5.5), 24.85], [X(5.5), 43.15], [X(0), 43.15]]); S(yay(11, 34, 9.15, -.927, .927).map(([x, y]) => [X(x), y])); daire(c, ...iz(X(11), 34), .35); for (const y of [0, 68]) S(yay(0, y, 1.6, y ? -Math.PI / 2 : 0, y ? 0 : Math.PI / 2, 8).map(([x, w]) => [X(x), w])); }
     // reklam panoları; hepsi oyunun kendi adlarıdır
-    const ad = ['DOKUYUCU', ev.ad.toLocaleUpperCase('tr'), 'KULÜBE', 'İLÇELER KUPASI'], rk = [['#1c1a05', '#ffd21f'], [L.c[0].a, L.c[0].b], ['#f4f1e6', '#12402a'], ['#12233f', '#ffffff']]; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const ad = ['DOKUYUCU', ev.ad.toLocaleUpperCase('tr'), 'OBLON FUTBOL', 'İLÇELER KUPASI'], rk = [['#1c1a05', '#ffd21f'], [L.c[0].a, L.c[0].b], ['#f4f1e6', '#12402a'], ['#12233f', '#ffffff']]; c.textAlign = 'center'; c.textBaseline = 'middle';
     for (let i = 0, x = X0; x < 113; i++, x += 15.2) { const [z, y] = rk[i % 4]; c.fillStyle = z; c.fillRect(x, 15, 15, 2); c.fillStyle = y; c.font = '700 1.7px "Barlow Condensed",sans-serif'; c.fillText(ad[i % 4], x + 7.5, 16.08, 14); }
     c.fillStyle = '#0004'; c.fillRect(X0, 17, WX, .35);
     // ışık ve gölge

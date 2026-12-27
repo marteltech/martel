@@ -1,5 +1,5 @@
 // Ayarlar: kariyer kaydından ayrı tutulur, kariyer silinse de kalır
-const SURUM = '4.1';
+const SURUM = '4.2';
 const Ayar = { dil: 'tr', tit: true, hiz: 1, gor: 'oto', an: true, jen: true, g3: true, kam: 'tv', ilkTema: document.documentElement.dataset.theme };
 try { const x = JSON.parse(localStorage.getItem('kulube-ayar')) || {}; for (const k of ['dil', 'tit', 'hiz', 'gor', 'an', 'jen', 'g3', 'kam']) if (typeof x[k] === typeof Ayar[k]) Ayar[k] = x[k]; } catch (e) {}
 const TITRER = typeof navigator.vibrate === 'function' && matchMedia('(pointer:coarse)').matches;
@@ -25,7 +25,7 @@ const AYAR_A = {
   ayar() { ayarDlg(); },
   ayarA(k) { if (k === 'ses') { Ses.ac(!Ses.ay.ac); if (L && Ses.ay.ac && !Ses.aktif()) Ses.basla(L.M); } else { ayarla(k, !Ayar[k]); if (k === 'tit') titre(80); } if (L) feed(); ayarDlg(); dlg.querySelector(`[data-a=ayarA][data-v=${k}]`)?.focus(); },
   ayarS(v) { const [k, x] = v.split(':'); ayarla(k, k === 'hiz' ? +x : x); if (k === 'dil') dilDegis(); ayarDlg(); dlg.querySelector(`[data-v="${v}"]`)?.focus(); },
-  hakkinda() { open(`<div class="hak">${IMZA}<h2>Kulübe</h2><p class="soft">Sürüm ${SURUM}</p><p>İlçelerin futbol ligini anlatan bir menajerlik oyunu. 973 ilçe, on lig, bir kupa.</p><p><b>Yapımcı: Dokuyucu</b></p>
+  hakkinda() { open(`<div class="hak">${IMZA}<h2>Oblon Futbol</h2><p class="soft">Sürüm ${SURUM}</p><p>İlçelerin futbol ligini anlatan bir menajerlik oyunu. 973 ilçe, on lig, bir kupa.</p><p><b>Yapımcı: Dokuyucu</b></p>
   <h3>Neler gerçek, neler kurgu?</h3><p>İlçe ve il adları gerçektir. Kulüpler, armalar, lakaplar, oyuncular, yüzler ve spikerler kurgusaldır; gerçek kişilerle ilgileri yoktur. Armalar belediyelerin resmî amblemleri değildir.</p>
   <h3>Kaydın ve gizlilik</h3><p>Kariyerin ve ayarların yalnızca bu tarayıcıda durur, oyun bunları başka yere göndermez. Tarayıcı verilerini silersen kariyerin de silinir; saklamak için kayıt kodunu al.</p>
   <h3>Sesler ve veriler</h3><p>Bütün sesler oyun içinde programla üretilir, kayıt kullanılmaz. İlçe nüfusları yaklaşıktır: Countries States Cities Database (ODbL 1.0).</p><p>Üç boyutlu maç, açık kaynaklı three.js kitaplığıyla çizilir (MIT lisansı).</p>
