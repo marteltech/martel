@@ -33,9 +33,9 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 
 Sütunlar: oynanan maç, galibiyet, beraberlik, mağlubiyet, attığı gol, yediği gol, averaj, puan. Takıma dokununca sezonunun ayrıntıları açılır: karne, seri, liderle fark, sıradaki maç ve son sonuçlar.
 
-## Maç sahnesi (`gorsel.js`)
+## Maç sahnesi (`saha3.js`, yedeği `gorsel.js`)
 
-Saha televizyon açısından çizilir. Tribünün büyüklüğü stat kapasitesine, doluluğu seyirciye göredir. Hava ve gece, maçın tarihinden ve saatinden hesaplanır; yalnızca görüntüdür, sonucu etkilemez. Pozisyonlarda kamera yaklaşır; Hareketli geçişler kapalıysa kamera, konfeti ve tribün hareketi durur.
+Maç üç boyutlu çizilir; yayın kamerası topu izler, pozisyonda alçalır, golde sevince geçer. İstenirse bütün saha görünür. Cihaz üç boyutu açamazsa ya da ayardan kapatılırsa iki boyutlu sahne gelir. Kare hızı düşerse çözünürlük, gölge ve seyirci sayısı kendiliğinden azalır. Tribünün büyüklüğü stat kapasitesine, doluluğu seyirciye göredir. Hava ve gece, maçın tarihinden ve saatinden hesaplanır; yalnızca görüntüdür, sonucu etkilemez. Pozisyonlarda kamera yaklaşır; Hareketli geçişler kapalıysa kamera, konfeti ve tribün hareketi durur.
 
 ## Menajerin dünyası (`olay.js`, ekranlar `menajer.js`)
 
