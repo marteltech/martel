@@ -81,6 +81,12 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 - Her kulübün addan hesaplanan kendi tezahürat ezgisi ve ritmi vardır.
 - Ses ayarı kariyer kaydından ayrı tutulur (`kulube-ses`).
 
+## Ayarlar ve dil
+
+- Ayarlar `ayarlar.js` içindedir ve kariyer kaydından ayrı durur (`kulube-ayar`): ses, titreşim, dil, görünüm, maç hızı, geçişler, jenerik.
+- Oyun Türkçe yazılır. İngilizcede ekrana gelen her metin `dil.js` sözlüğünden çevrilir, spiker sözleri `anlatim-en.js` dosyasındadır. Yeni bir Türkçe metin eklenince sözlüğe de satırı eklenir.
+- Takım lakapları ve özel adlar çevrilmez.
+
 ## Diğer kurallar
 
 - 18 takımlı gruplarda sezon 34, diğerlerinde 30 haftadır. 15 takımlı grupta her takım sezonda iki hafta bay geçer.

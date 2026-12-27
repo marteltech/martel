@@ -40,5 +40,5 @@ const LAF = {
   taktik: ['{t} kulübesinden yeni talimat geldi.', '*Hoca bir şey değiştirdi. Parmaklarıyla anlattı, ben üçe kadar saydım.', '{t} oyun planını değiştiriyor.', '*Hoca kâğıt uzattı. Umarım alışveriş listesi değildir.'] };
 const torba = {};
 // Aynı söz, torba boşalmadan yinelenmez
-function laf(tip, o = {}) { if (!torba[tip] || !torba[tip].length) torba[tip] = shuf(LAF[tip]); const i = Math.max(0, torba[tip].findIndex(x => (x.match(/\{(\w)\}/g) || []).every(k => o[k[1]] != null))), x = torba[tip].splice(i, 1)[0];
+function laf(tur, o = {}) { const en = Ayar.dil === 'en', tip = tur + (en ? '-en' : ''); if (!torba[tip] || !torba[tip].length) torba[tip] = shuf((en ? LAF_EN : LAF)[tur]); const i = Math.max(0, torba[tip].findIndex(x => (x.match(/\{(\w)\}/g) || []).every(k => o[k[1]] != null))), x = torba[tip].splice(i, 1)[0];
   return { y: x[0] === '*', t: x.replace(/^\*/, '').replace(/\{(\w)\}/g, (_, k) => o[k] ?? '') }; }
