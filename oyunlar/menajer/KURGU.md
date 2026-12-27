@@ -113,3 +113,8 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 
 - Oyuncuların çoğu Türk'tür. Yabancı payı lige göre artar: Süper Lig %45, 1. Lig %32, 2. Lig %16, BAL %3-5 (`uyruk.js`, `YORAN`). Altyapıdan yalnızca yerli oyuncu çıkar; yabancı sınırı kuralı yoktur.
 - Yabancının memleketi yoktur, hemşehri sayılmaz. Adlar uydurmadır.
+
+## Transfer listesi
+
+- Satılık listesinde 48, kiralık listesinde 14 oyuncu tutulur (`motor.js`, `PAZAR`, `KIRPAZ`); her hafta bir bölümü yenilenir. Listeye alınan (`G.fav`) ve izletilen oyuncu yenilenmede düşmez ama başka kulübe gidebilir.
+- Arama, mevki, yaş, güç, bedel, durum, milliyet ve lig filtreleri; yedi sıralama; kendi oyuncunla karşılaştırma (`pazar.js`). Sıralama ve karşılaştırma yalnızca gözlemcinin bildiği tahmini gücü kullanır.
