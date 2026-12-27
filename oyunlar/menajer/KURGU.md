@@ -4,6 +4,8 @@ Bu ülkede futbolun kalbi ilçelerde atar. İl takımı yoktur; Türkiye'nin 973
 Her ilçe bağlı olduğu ille yazılır: "Ardeşen (Rize)". Resmî ilçe sayılan 51 merkez ilçe de "Rize (Merkez)" biçiminde yer alır.
 
 İlçeler gerçektir. Kulüpler, lakaplar, renkler, ezeli rakipler ve oyuncular kurgusaldır.
+Her ilçenin kendi arması vardır (`armalar.js`). Armalar bu oyun için çizildi; belediyelerin resmî amblemleri kullanılmadı ve taklit edilmedi.
+Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabından seçilir; alttaki zemin ilin denizini, dağını ya da ovasını gösterir.
 İlk 132 kulüp elle seçildi ve üst liglerden başlar; kalanların başlangıç kademesi sabit bir karışımla belirlenir.
 
 | Kademe | Takım | Grup | Doğrudan yükselen | Play-off (gruptan bir takım) | Düşen |

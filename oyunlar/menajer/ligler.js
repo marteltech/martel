@@ -54,5 +54,5 @@ const BASE = [];
 const CLUBS = BASE.map(c => ({ ...c }));
 // Oyuncunun kendi kulübünde değiştirdiği lakap ve forma (eski kayıtlarda ilçe adı da olabilir)
 function applyOwn(o) { BASE.forEach((c, i) => CLUBS[i] = { ...c }); if (!o || !BASE[o.i] || !/^#[0-9a-f]{6}$/i.test(o.c) || !/^#[0-9a-f]{6}$/i.test(o.k) || !DESEN[o.d]) return;
-  Object.assign(CLUBS[o.i], { l: String(o.l).slice(0, 18), c: o.c, k: o.k, d: o.d }); if (o.n) { const ad = String(o.n).slice(0, 18), il = String(o.il || CLUBS[o.i].il).slice(0, 18); Object.assign(CLUBS[o.i], { ad, il, p: il, n: ad + ' (' + il + ')' }); } }
+  Object.assign(CLUBS[o.i], { l: String(o.l).slice(0, 18), c: o.c, k: o.k, d: o.d }); if (o.m && typeof SIMGE !== 'undefined' && Object.hasOwn(SIMGE, o.m)) CLUBS[o.i].m = o.m; if (o.n) { const ad = String(o.n).slice(0, 18), il = String(o.il || CLUBS[o.i].il).slice(0, 18); Object.assign(CLUBS[o.i], { ad, il, p: il, n: ad + ' (' + il + ')' }); } }
 const kisa = (t, g) => LIG[t].n + (LIG[t].g > 1 ? ', ' + (g + 1) + '. grup' : '');
