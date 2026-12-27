@@ -34,6 +34,16 @@ Her ilçe bağlı olduğu ille yazılır: "Ardeşen (Rize)". Resmî ilçe sayıl
 - **Hemşehri:** Kulübün ilinden oyuncu %12 az maaş ister ve yüksek moralle başlar.
 - Satın alınan oyuncu 15 hafta satılamaz ve takas edilemez.
 
+## Bütçe
+
+- **Toplantı:** Her sezon başında (ve yeni kulüpte) yapılır. Kasanın %80'i, en çok bir sezonluk sponsor geliri kadarı üzerinden, transfer bütçesi ve maaş tavanı arasında bölünür. Kalan para kasada durur, tesislere harcanabilir.
+- **Söz:** Yönetimin hedefinden en çok iki basamak yükseğine söz verilebilir; her basamak için sezonluk sponsor gelirinin %12'si eklenir. Güven kaybı sezon içinde basamak başına %20, sezon sonunda %50 artar. Sezon ortasında gelen menajer söz veremez.
+- **Maaş tavanı:** Tavanı aşan sözleşme ve kiralama onaylanmaz; mevcut maaşı artırmayan uzatma serbesttir. Kulüp ekranından transfer bütçesi ile tavan arasında para kaydırılabilir. Satış gelirinin %70'i transfer bütçesine girer.
+- **Transfer dönemleri:** Sezon başında 6, devre arasında 4 hafta. Dışında yalnızca serbest oyuncu alınır; satış, kiralama ve takas yapılamaz. Kiralık oyuncunun satın alma opsiyonu her zaman kullanılabilir.
+- **Sponsor:** Sabit ödeme ya da %70 taban + lig galibiyeti başına %75 prim (başa baş noktası %40 galibiyet).
+- **Borç:** Kasa eksideyken oyuncu alınamaz ve güven her hafta düşer; satış listesindekilere dönem dışında da teklif gelir. Dört hafta üst üste ekside kalırsa yönetim borcu kapatacak en ucuz oyuncuyu değerinin %75'ine satar.
+- Oynayabilecek oyuncu 13'ün altına inerse ya da kaleci kalmazsa altyapıdan takviye gelir.
+
 ## Diğer kurallar
 
 - 18 takımlı gruplarda sezon 34, diğerlerinde 30 haftadır. 15 takımlı grupta her takım sezonda iki hafta bay geçer.
