@@ -74,6 +74,13 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 - Maça etkisi: şut golü, refleks kurtarışı, soğukkanlılık penaltıyı, duran top serbest vuruşu, hız kontrayı, kafa korneri, dayanıklılık yorulmayı, oyun görüşü asisti, top kapma müdahaleyi etkiler.
 - Başka kulüplerin oyuncularında özellikler aralıkla görünür, potansiyel ancak izletince açılır.
 
+## Sesler
+
+- Bütün sesler `ses.js` içinde programla üretilir, hazır kayıt yoktur. Tribün kalabalığı maçın seyirci sayısına göre küçük, orta ya da büyük kurulur.
+- Tribünün coşkusu topun kaleye yakınlığı, skor, dakika, tempo, pres ve hücum anlayışıyla değişir. Ev sahibinin olayları daha çok ses getirir; tarafsız sahada iki tribün eşittir.
+- Her kulübün addan hesaplanan kendi tezahürat ezgisi ve ritmi vardır.
+- Ses ayarı kariyer kaydından ayrı tutulur (`kulube-ses`).
+
 ## Diğer kurallar
 
 - 18 takımlı gruplarda sezon 34, diğerlerinde 30 haftadır. 15 takımlı grupta her takım sezonda iki hafta bay geçer.
