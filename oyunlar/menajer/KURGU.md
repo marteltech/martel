@@ -53,6 +53,7 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 - Maç 1x hızda yaklaşık 3-4 dakika sürer; 2x ve 4x vardır, sonuca atlama yoktur. 1-5 dakika uzatma oynanır.
 - **Taktik:** Oyun anlayışı, pres, pas oyunu, hücum yönü, tempo, mücadele ve diziliş maç içinde değişir. Yüksek pres kısa pası bozar, uzun top yüksek presin arkasına sarkar. Sert oyun rakibi yavaşlatır ama kart getirir.
 - **Karar anları:** Bazı şutların yerine gelir, maçta en çok altı kez. Doğru seçenek metindeki ipucundan anlaşılır (kontra, serbest vuruş, korner, karşı karşıya, penaltı ve bunların savunması). Doğru okumak maç başına yaklaşık 0,3 puan kazandırır.
+- **Kadro tahtası:** Maçtan önce ve maç sırasında oyuncular stat zemininde dizilişe göre görünür. Dokunarak ya da sürükleyerek yer ve oyuncu değişir. Maçta 5 değişiklik hakkı vardır; sahadakilerin yer değiştirmesi hak harcamaz.
 - **Kenardan seslenme** 10 dakika sürer, 12 dakikada bir yapılır. Cesaret geride, sakinleştirme öndeyken, bastırma 70'ten sonra daha etkilidir. Devre arası konuşması ters tepebilir.
 - **Oyuncu puanı** 6'dan başlar; gol, asist, şut, kurtarış, top kapma, kart ve takımın skoru değiştirir.
 - **Anlatım:** Spiker Kemal Coşar ve yorumcu Rıfat Hoca (ikisi de kurgusal) `anlatim.js` içindeki sözlerle anlatır.
