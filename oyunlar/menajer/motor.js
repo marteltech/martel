@@ -2,8 +2,8 @@
 const rnd = Math.random, ri = (a, b) => a + Math.floor(rnd() * (b - a + 1)), pick = a => a[Math.floor(rnd() * a.length)];
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), sum = a => a.reduce((x, y) => x + y, 0), avg = a => a.length ? sum(a) / a.length : 0;
 
-const AD = 'Efe,Kerem,Mert,Baran,Tolga,Onur,Deniz,Ufuk,Sarp,Kaan,Alp,Emir,Yiğit,Berk,Cihan,Doruk,Ege,Ferit,Görkem,Hakkı,İlker,Koray,Levent,Murat,Nihat,Oğuz,Poyraz,Rıza,Serhat,Taylan,Umut,Volkan,Yaman,Zafer,Marko,Luka,Diego,Andre,Samuel,Ibrahim,Jonas,Viktor'.split(',');
-const SOY = 'Akyel,Bozdağ,Cankurt,Dereli,Elmacı,Fırtına,Gürsoy,Harman,Işıksal,Kavaklı,Korucu,Laleli,Mertoğlu,Narlı,Ocaklı,Örsel,Pınarcı,Reisli,Sarıkaya,Taşlı,Uçarlı,Ünsaldı,Varlık,Yazgan,Zeybek,Çamlı,Şenocak,Güneyli,Kuzulu,Demirel,Balkan,Tunalı,Kayaalp,Sönmezer,Petrak,Novel,Costera,Mendara,Okoru,Lindqvar'.split(',');
+const AD = 'Efe,Kerem,Mert,Baran,Tolga,Onur,Deniz,Ufuk,Sarp,Kaan,Alp,Emir,Yiğit,Berk,Cihan,Doruk,Ege,Ferit,Görkem,Hakkı,İlker,Koray,Levent,Murat,Nihat,Oğuz,Poyraz,Rıza,Serhat,Taylan,Umut,Volkan,Yaman,Zafer,Arda,Batuhan,Cem,Çağrı,Devrim,Erdem,Furkan,Gökhan,Halil,Kutay,Mahir,Okan,Özgür,Polat,Sinan,Tarık,Tuna,Yavuz'.split(',');
+const SOY = 'Akyel,Bozdağ,Cankurt,Dereli,Elmacı,Fırtına,Gürsoy,Harman,Işıksal,Kavaklı,Korucu,Laleli,Mertoğlu,Narlı,Ocaklı,Örsel,Pınarcı,Reisli,Sarıkaya,Taşlı,Uçarlı,Ünsaldı,Varlık,Yazgan,Zeybek,Çamlı,Şenocak,Güneyli,Kuzulu,Demirel,Balkan,Tunalı,Kayaalp,Sönmezer,Altınok,Bağcı,Çelikel,Duman,Erdoğmuş,Gökmen,Karasu,Köprülü,Marangoz,Özdağlı,Palabıyık,Sağlamer,Tekinay,Yaylalı'.split(',');
 const PN = { K: 'Kaleci', D: 'Defans', O: 'Orta saha', F: 'Forvet' }, PK = { K: 'KL', D: 'DF', O: 'OS', F: 'FV' };
 const FORM = {
   '4-4-2': [['D', 4, .24], ['O', 4, .51], ['F', 2, .78]], '4-3-3': [['D', 4, .24], ['O', 3, .5], ['F', 3, .77]],
@@ -50,7 +50,7 @@ const mwage = p => .0168 * 1.17 ** (p.p - 70);     // aynı güçteki oyuncunun 
 const contract = (p, extra) => { p.w = mwage(p) * (.9 + rnd() * .2); p.until = p.t < 0 ? 0 : G.year + extra; return p; };
 // Transfer sistemi alanları; eski kayıtlara eksikler eklenir
 const newIst = () => ({ o: 0, a: Array(12).fill(0), b: Array(12).fill(0), gd: Array(6).fill(0), yd: Array(6).fill(0), t0: 0 });
-function defaults(g) { g.ist ??= newIst(); if (g.gun == null && g.fix.length) gunKur(); g.sc ??= 1; g.watch ??= []; g.debt ??= []; g.pay ??= []; g.bol ??= -1; g.red ??= 0; g.sey ??= [0, 0, 0]; Object.values(g.P).forEach(p => { p.sb ??= rnd() * 1.4 - .7; p.h ??= p.t >= 0 && rnd() < .4 ? BASE[p.t].g : ri(0, 80); }); }
+function defaults(g) { g.ist ??= newIst(); if (g.gun == null && g.fix.length) gunKur(); g.sc ??= 1; g.watch ??= []; g.debt ??= []; g.pay ??= []; g.bol ??= -1; g.red ??= 0; g.sey ??= [0, 0, 0]; Object.values(g.P).forEach(p => { p.sb ??= rnd() * 1.4 - .7; p.h ??= p.t >= 0 && rnd() < .4 ? BASE[p.t].g : ri(0, 80); if (p.u == null) { const u = ESKI[p.n.split(' ')[0]]; p.u = u || ''; if (u) p.h = -1; } }); }
 function migrate(g) { const o = G; G = g; if (g.v < 3) g.P = Object.fromEntries(Object.entries(g.P).filter(([, p]) => p.t === g.me)); defaults(g); Object.values(g.P).forEach(p => { if (!(p.w > 0) || p.until == null) contract(p, ri(0, 3)); });
   if (g.v < 3) reseat(g);
   if (g.v === 3) { g.v = 4; // kupa eklendi, 4. Lig'den yükselen sayısı değişti
@@ -88,12 +88,13 @@ function ozellik(p) { const { f, yild, oa } = sapma(p), T = ozT(p), pr = PROF[p.
 // Gücün hangi lige yakıştığı
 const duzey = v => v >= 82 ? 'Süper Lig yıldızı' : LIG.reduce((b, l) => Math.abs(l.s - v) < Math.abs(b.s - v) ? l : b).n;
 
-function newP(t, pos, s, a) {
+function newP(t, pos, s, a, yerli) {
   const used = new Set(Object.values(G.P).map(p => p.n)); let n, i = 0;
-  do n = pick(AD) + ' ' + pick(SOY); while (used.has(n) && i++ < 50);
+  const u = !yerli && rnd() < YORAN[t >= 0 ? (where(t) || [7])[0] : G.tier ?? 7] ? pick(YAB) : '', [A1, S1] = u ? ULKE[u].slice(2).map(x => x.split(',')) : [AD, SOY];
+  do n = pick(A1) + ' ' + pick(S1); while (used.has(n) && i++ < 50);
   a = a || ri(18, 34); const ist = rnd(); // istisnalar: ligini aşan genç cevherler ve alt ligde son yıllarını oynayan eski yıldızlar
   const p = clamp(s + (rnd() + rnd() + rnd() - 1.5) * 9 - (a < 21 ? 5 : 0) + (a > 30 && ist < .04 ? 7 + rnd() * 6 : 0), 30, 90);
-  const o = { id: ++G.nid, n, a, pos, p, pot: a < 23 && ist < .03 ? clamp(p + 15 + rnd() * 14, p, 94) : a < 25 ? clamp(p + rnd() * (27 - a) * 2, p, 93) : p, c: 100, m: 65, t, g: 0, as: 0, gp: 0, y: 0, inj: 0, sus: 0, sb: rnd() * 1.4 - .7, h: t >= 0 && rnd() < .4 ? BASE[t].g : ri(0, 80) };
+  const o = { id: ++G.nid, n, a, pos, p, pot: a < 23 && ist < .03 ? clamp(p + 15 + rnd() * 14, p, 94) : a < 25 ? clamp(p + rnd() * (27 - a) * 2, p, 93) : p, c: 100, m: 65, t, g: 0, as: 0, gp: 0, y: 0, inj: 0, sus: 0, sb: rnd() * 1.4 - .7, h: u ? -1 : t >= 0 && rnd() < .4 ? BASE[t].g : ri(0, 80), u };
   G.P[o.id] = contract(o, ri(0, 3)); return o; }
 
 // --- Lig yapısı ---
@@ -401,7 +402,7 @@ function endWeek(M) {
 
 // Dönem kapalıyken kadro tükenmesin: oynayabilecek oyuncu azalırsa altyapıdan takviye gelir
 function cover() { const l = () => squad(G.me).filter(usable), up = pos => news('Kadro daraldı. Altyapıdan ' + youth(pos).n + ' acil olarak A takıma çıktı.'); if (!l().some(p => p.pos === 'K')) up('K'); while (l().length < 13) up(); }
-function youth(pos) { const p = newP(G.me, pos || pick(['K', 'D', 'D', 'O', 'O', 'F']), strength(G.me) - 8 + G.acad * 1.2, ri(16, 18)); p.pot = clamp(p.p + 8 + rnd() * (8 + G.acad * 3) + (rnd() < .05 ? 10 : 0), p.p, 94); p.until = G.year + 2; return p; }
+function youth(pos) { const p = newP(G.me, pos || pick(['K', 'D', 'D', 'O', 'O', 'F']), strength(G.me) - 8 + G.acad * 1.2, ri(16, 18), 1); p.pot = clamp(p.p + 8 + rnd() * (8 + G.acad * 3) + (rnd() < .05 ? 10 : 0), p.p, 94); p.until = G.year + 2; return p; }
 // Sezonu kapatır: ödül, yükselme ve düşme, yeni gruplar, yaşlanma, biten sözleşmeler
 function endSeason() {
   cupCheck(true);
@@ -443,12 +444,12 @@ function fillMarket() {
   const me = strength(G.me); let i = 0;
   for (let j = 0; j < 60 && G.market.filter(m => m.kir).length < 7; j++) { // üst kulüplerin kiraya verdiği gençler
     const t = pick(BASE.map((_, i) => i).filter(t => !isAct(t) && G.s[t] > me + 1 && G.s[t] < me + 18)); if (t == null) break;
-    const p = newP(t, pick(['K', 'D', 'D', 'O', 'O', 'F', 'F']), me, ri(18, 22)); p.p = clamp(me - 3 + rnd() * 9, 30, 88); p.pot = clamp(p.p + 3 + rnd() * 12, p.p, 93); p.k = 1; if (G.bol >= 0 && rnd() < .5) p.h = G.bol; contract(p, ri(1, 3));
+    const p = newP(t, pick(['K', 'D', 'D', 'O', 'O', 'F', 'F']), me, ri(18, 22)); p.p = clamp(me - 3 + rnd() * 9, 30, 88); p.pot = clamp(p.p + 3 + rnd() * 12, p.p, 93); p.k = 1; if (!p.u && G.bol >= 0 && rnd() < .5) p.h = G.bol; contract(p, ri(1, 3));
     G.market.push({ id: p.id, kir: 1, ask: yuv(value(p) * .05), b: yuv(value(p) * 1.2), min: pick([.25, .5, .5, .75, .75, 1]), tr: 3 }); }
   while (G.market.filter(m => !m.kir && !m.opt).length < 16 && i++ < 300) { const free = rnd() < .25; let p;
     if (free) { const old = Object.values(G.P).filter(p => p.t === -1); if (old.length > 5) p = pick(old); else p = newP(-1, pick(['K', 'D', 'O', 'F']), me - 3, ri(22, 33)); }
     else if (rnd() < .45) { // başka gruplardan ve kademelerden oyuncu
-      const t = pick(BASE.map((_, i) => i).filter(t => !isAct(t) && Math.abs(G.s[t] - me) < 9)); if (t == null) continue; p = newP(t, pick(['K', 'D', 'D', 'O', 'O', 'F']), G.s[t]); if (p.p > me + 10) { delete G.P[p.id]; continue; } if (G.bol >= 0 && rnd() < .6) p.h = G.bol; }
+      const t = pick(BASE.map((_, i) => i).filter(t => !isAct(t) && Math.abs(G.s[t] - me) < 9)); if (t == null) continue; p = newP(t, pick(['K', 'D', 'D', 'O', 'O', 'F']), G.s[t]); if (p.p > me + 10) { delete G.P[p.id]; continue; } if (!p.u && G.bol >= 0 && rnd() < .6) p.h = G.bol; }
     else { p = pick(Object.values(G.P)); if (!isAct(p.t) || p.t === G.me || squad(p.t).length < 17 || Math.abs(p.p - me) > 11 || p.pos === 'K' && squad(p.t).filter(x => x.pos === 'K').length < 2) continue; }
     if (G.market.some(m => m.id === p.id)) continue;
     const ask = p.t < 0 ? yuv(value(p) * .5) : value(p) * (1.05 + rnd() * .4); G.market.push({ id: p.id, ask: yuv(ask), min: .82 + rnd() * .16, tr: 3 }); } }

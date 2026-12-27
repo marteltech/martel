@@ -108,3 +108,8 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 
 - Dokuyucu imzası, ardından beş saniye boyunca 973 ilçenin arması: kullanıcının kulübü ortada başlar, görüntü uzaklaşıp hepsini gösterir. Dokununca geçilir, Ayarlar'dan kapatılır.
 - Armalar özgün çizimdir (`armalar.js`); belediyelerin gerçek amblemleri marka ve telif nedeniyle kullanılmaz.
+
+## Milliyet
+
+- Oyuncuların çoğu Türk'tür. Yabancı payı lige göre artar: Süper Lig %45, 1. Lig %32, 2. Lig %16, BAL %3-5 (`uyruk.js`, `YORAN`). Altyapıdan yalnızca yerli oyuncu çıkar; yabancı sınırı kuralı yoktur.
+- Yabancının memleketi yoktur, hemşehri sayılmaz. Adlar uydurmadır.
