@@ -96,3 +96,10 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 - Play-off tek maçtır; beraberlikte penaltılara gidilir.
 - Yalnızca oyuncunun grubunda tüm kadrolar tutulur; öbür gruplar güç puanıyla simüle edilir.
 - İlçe listesi `ilceler.js` içindedir; iki açık veri paketi (turkey-neighbourhoods, memleketim-tr-cities) birebir aynı 973 ilçeyi verdi.
+
+## Takım bilgisi
+
+- Kulüp sekmesindeki "Takım bilgisi", puan durumundaki takım adı ve maç ekranındaki arma aynı pencereyi açar (`takim.js`): takım, ilçe künyesi, ilçenin gerçek futbol tarihi, şehrin kulüpleri.
+- `bilgi.js`: yüzölçümü, ilçe olduğu yıl, rakım, öne çıkanlar, görülecek yerler, yakın ilçeler. `ilceler.js` sırasıyla; kaynakta net olmayan alan boş bırakılır.
+- `futbol.js`: gerçek kulüpler ve öne çıkan yıllar. Gerçek kulüpler yalnızca burada geçer, oyunun kurgusal takımlarıyla karıştırılmaz.
+- İki dosyanın kaynağı Türkçe Vikipedi'dir (Kasım 2023 ve Nisan 2026 dökümleri, CC BY-SA 4.0).
