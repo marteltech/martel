@@ -30,13 +30,15 @@
 
 ## Müzik
 
-Özgün ninni (Fa majör, 3/4). Müzik kutusuyla başlar, hapşırıkta minöre döner, uçuşta yaylılarla açılır, sonda yine müzik kutusu.
+Özgün ninni (Fa majör, 3/4), gerçek çalgı kayıtlarıyla küçük orkestra. Müzik kutusuyla başlar, hapşırıkta minöre döner, uçuşta ve sarılmada bütün orkestra açılır, sonda yine müzik kutusu.
+Karakterler çalgılarla konuşur: Ada = flüt, Ay Dede = fagot (hapşırık ve esneme: trombon), Gök Balinası = çello + korno, yıldızlar = çelesta + arp.
 
 ## Yeniden üretim (ücretsiz, internet servisi kullanmaz)
 
 ```bash
 python3 -m venv /opt/b3d && /opt/b3d/bin/pip install bpy scipy pillow
 bash motor/b3d/cek_hepsi.sh bolumler/002-usuyen-ay
-python3 bolumler/002-usuyen-ay/ses.py
-python3 motor/b3d/kurgu.py bolumler/002-usuyen-ay --kapak balina:108
+apt-get install -y fluidsynth musescore-general-soundfont-lossless   # çalgı kütüphanesi (MIT/CC0)
+/opt/b3d/bin/python bolumler/002-usuyen-ay/ses.py
+python3 motor/b3d/kurgu.py bolumler/002-usuyen-ay --kapak bulutlar:50   # yalnızca sesi yenilemek için: --ses
 ```

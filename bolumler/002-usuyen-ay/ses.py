@@ -1,113 +1,189 @@
 #!/usr/bin/env python3
-"""Üşüyen Ay: özgün ninni (3/4, 90 vuruş; 1 ölçü = 2 sn) ve ses efektleri. Çıktı: ses/muzik.wav, ses/efekt.wav, zamanlama.json"""
+"""Üşüyen Ay: özgün ninni, küçük orkestra düzeni (3/4, 90 vuruş; 1 ölçü = 2 sn). Karakterler çalgılarla konuşur:
+Ada = flüt, Ay Dede = fagot (esneme/hapşırık: trombon), Gök Balinası = çello + korno, yıldızlar = çelesta + arp.
+Çalıştır: /opt/b3d/bin/python bolumler/002-usuyen-ay/ses.py  -> ses/muzik.wav, ses/efekt.wav, zamanlama.json"""
 import sys, json, re, ast
 from pathlib import Path
 B = Path(__file__).resolve().parent; sys.path.insert(0, str(B.parents[1] / 'motor'))
-from muzik import *
+from muzik import Iz, gurultu, ortam, tt, wav_yaz
+from orkestra import *
 PL = ast.literal_eval(re.search(r'PLANLAR = (\[.*?\)\])', (B / 'film.py').read_text(encoding='utf-8'), re.S).group(1))
 BAS, an = {}, 0
 for ad, s, *_ in PL: BAS[ad] = an; an += s
 TOP = an; V = 2 / 3
-mz, ef = Iz(TOP), Iz(TOP)
+M, K, F = Orkestra(1), Orkestra(2), Iz(TOP)     # müzik, karakter çalgıları, doğal sesler
 
-# ---------------- çalgılar
-def yayli(m, sure, atak=.25):
-    t = tt(sure + .5); f = mtof(m); vib = .005 * np.sin(2*np.pi*5.2*t) * np.clip(t * 1.5, 0, 1); s = np.zeros_like(t)
-    for d in (-.003, .002, .004):
-        faz = 2*np.pi*np.cumsum(f * (1 + d + vib)) / SR
-        for h in range(1, 9): s += np.sin(h * faz + h * d * 900) / h ** 1.35
-    b, a = signal.butter(2, 2600 / (SR/2)); return (signal.lfilter(b, a, s) * zarf(len(t), atak, .5) * .22).astype(np.float32)
-def flut(m, sure):
-    t = tt(sure + .15); f = mtof(m) * (1 + .006 * np.sin(2*np.pi*5*t) * np.clip(t * 3, 0, 1)); q = 2*np.pi*np.cumsum(f) / SR
-    return ((np.sin(q) + .22 * np.sin(2*q) + .06 * np.sin(3*q) + .015 * gurultu(sure + .15, int(m))[:len(t)]) * zarf(len(t), .06, .15) * .5).astype(np.float32)
-CAL = {'kutu': lambda m, s: muzik_kutusu(mtof(m + 12), max(1.4, s)), 'piyano': lambda m, s: piyano(mtof(m), max(1.6, s * 1.3)), 'yayli': yayli, 'flut': flut, 'marimba': lambda m, s: marimba(mtof(m + 12), .7), 'islik': lambda m, s: islik(mtof(m + 12), s * .9), 'can': lambda m, s: can(mtof(m + 12), 1.8)}
-GUR = {'kutu': .26, 'piyano': .42, 'yayli': .34, 'flut': .24, 'marimba': .34, 'islik': .2, 'can': .15}
+AK = {'F': (5, 9, 0), 'Bb': (10, 2, 5), 'C': (0, 4, 7), 'C7': (0, 4, 10), 'Dm': (2, 5, 9), 'Gm': (7, 10, 2), 'A': (9, 1, 4), 'Bbm': (10, 1, 5)}
+KOK = {'F': 41, 'Bb': 46, 'C': 36, 'C7': 36, 'Dm': 38, 'Gm': 43, 'A': 45, 'Bbm': 46}
+T = [[(0, 2, 72), (2, 1, 69)], [(0, 2, 74), (2, 1, 70)], [(0, 1, 72), (1, 1, 69), (2, 1, 65)], [(0, 3, 67)], [(0, 2, 69), (2, 1, 65)], [(0, 1, 70), (1, 1, 74), (2, 1, 77)], [(0, 1.5, 76), (1.5, .5, 74), (2, 1, 72)], [(0, 3, 77)]]
+U = [[(0, 2, 69), (2, 1, 65)], [(0, 2, 70), (2, 1, 67)], [(0, 1, 69), (1, 1, 65), (2, 1, 62)], [(0, 3, 64)]]
 
-# ---------------- ninni teması: (vuruş, süre, nota), Fa majör; 8 ölçü
-AK = {'F': (53, 57, 60), 'Bb': (58, 62, 65), 'C': (55, 60, 64), 'C7': (58, 60, 64), 'Dm': (57, 62, 65), 'Gm': (55, 58, 62), 'Am': (57, 60, 64), 'A': (57, 61, 64), 'Db': (56, 61, 65)}
-KOK = {'F': 41, 'Bb': 46, 'C': 36, 'C7': 36, 'Dm': 38, 'Gm': 43, 'Am': 45, 'A': 45, 'Db': 37}
-T1 = [[(0, 2, 72), (2, 1, 69)], [(0, 2, 74), (2, 1, 70)], [(0, 1, 72), (1, 1, 69), (2, 1, 65)], [(0, 3, 67)], [(0, 2, 69), (2, 1, 65)], [(0, 1, 70), (1, 1, 74), (2, 1, 77)], [(0, 1.5, 76), (1.5, .5, 74), (2, 1, 72)], [(0, 3, 77)]]
-A1 = ['F', 'Bb', 'F', 'C', 'Dm', 'Bb', 'C7', 'F']
-U1 = [[(0, 2, 69), (2, 1, 65)], [(0, 2, 70), (2, 1, 67)], [(0, 1, 69), (1, 1, 65), (2, 1, 62)], [(0, 3, 64)], [(0, 2, 65), (2, 1, 62)], [(0, 3, 61)], [(0, 3, 62)]]
-def cal(t0, akorlar, ezgi=(), calgi=('kutu',), okt=0, ped_g=.12, arp=0., bas=.0, vur='', yay=0., g=1., arp_c='pizz'):
-    for i, ad in enumerate(akorlar):
-        t = t0 + i * 2; a = AK[ad]
-        if ped_g: mz.ekle(t, ped([mtof(m) for m in a], 2.4, 3), ped_g * g)
-        if yay:
-            for k, m in enumerate(a): mz.ekle(t, yayli(m, 2.0, .35), yay * g * .5, (-.5, .1, .5)[k])
-        if bas: mz.ekle(t, piyano(mtof(KOK[ad]), 2.2, .6), bas * g, -.1); mz.ekle(t, pizz(mtof(KOK[ad]), 1., .4), bas * g * .8, -.1)
-        if arp:
-            for k in range(6): m = (a + (a[0] + 12, a[2], a[1]))[k] + 12; mz.ekle(t + k * V / 2, pizz(mtof(m), .9, .7) if arp_c == 'pizz' else muzik_kutusu(mtof(m + 12)), arp * g * (1.2 if k == 0 else .9), .45 - .15 * k)
-        if 'oom' in vur:
-            for k in (1, 2):
-                for m in a[1:]: mz.ekle(t + k * V, pizz(mtof(m + 12), .3, .6), .16 * g, .3)
-        if 'davul' in vur: mz.ekle(t, tekme(), .42 * g); [mz.ekle(t + k * V, trampet(), .10 * g, .2) for k in (1, 2)]
-        if 'sal' in vur: [mz.ekle(t + k * V / 2, shaker(k), .6 * g, .4) for k in range(6)]
-        if 'tik' in vur: [mz.ekle(t + k * V, tahta(1000 if k else 700), .12 * g, -.3) for k in range(3)]
-        if i < len(ezgi):
-            for v, s, m in ezgi[i]:
-                for c in calgi: mz.ekle(t + v * V, CAL[c](m + okt, s * V), GUR[c] * g, .12)
-def arpej(t, notalar, ara=.06, g=.2):
-    for k, m in enumerate(notalar): mz.ekle(t + k * ara, pizz(mtof(m), 1.2, .8), g, -.5 + k / len(notalar))
-PENTA = [65, 67, 69, 72, 74, 77, 79, 81, 84, 86, 89, 91, 93, 96]
-
-cal(BAS['oda'], A1[:4] + ['Dm'], T1[:4] + [[(0, 3, 65)]], ('kutu',), ped_g=.10)
-cal(BAS['hapsu'], ['Dm', 'Gm', 'A'], U1[:2] + [[(0, 3, 64)]], ('piyano',), ped_g=.14, yay=.12); cal(BAS['hapsu'] + 8, ['Dm'], [[(1, 2, 62)]], ('piyano',), ped_g=.14, yay=.15)
-b = BAS['fikir']; cal(b, ['Dm', 'Bb'], [[(0, 1, 65), (2, 1, 62)], [(0, 2, 62)]], ('piyano',), ped_g=.1); cal(b + 4, ['C7'], [[(0, 1, 64), (1, 1, 67), (2, 1, 70)]], ('piyano',), arp=.12); arpej(b + 5.5, PENTA, .05); cal(b + 6, ['F', 'Bb'], T1[:2], ('marimba', 'kutu'), arp=.14, bas=.4, vur='oom tik')
-b = BAS['kutu']; cal(b, ['F', 'Bb', 'F', 'C', 'Dm', 'C7'], [[(0, .5, 65), (.5, .5, 69), (1, .5, 72), (2, 1, 69)], [(0, .5, 70), (.5, .5, 74), (1, .5, 77), (2, 1, 74)], [(0, 1, 72), (1, 1, 69), (2, 1, 65)], [(0, 1, 67), (1, 1, 72), (2, 1, 76)], [(0, 1.5, 77), (1.5, .5, 76), (2, 1, 74)], [(0, 1, 76), (1, 1, 79), (2, 1, 82)]], ('marimba', 'islik'), ped_g=.06, bas=.5, vur='oom tik', g=.95)
-cal(b + 8, ['Dm', 'C7'], (), (), yay=.4, vur='sal davul', ped_g=0); mz.ekle(b + 10.6, davul_ruloru(), .22); arpej(b + 11.2, PENTA, .055, .25)
-b = BAS['bulutlar']; cal(b, A1[:4] + ['C7'], T1[:4] + [[(0, 1, 76), (1, 1, 74), (2, 1, 72)]], ('yayli', 'flut', 'can'), arp=.16, bas=.55, yay=.36, vur='davul sal', g=1.05)
-b = BAS['balina']; cal(b, ['Bb', 'F', 'Gm', 'Dm', 'Bb', 'F', 'C7'], [[(0, 3, 70)], [(0, 3, 69)], [(0, 2, 74), (2, 1, 70)], [(0, 3, 77)], [(0, 2, 82), (2, 1, 81)], [(0, 2, 77), (2, 1, 72)], [(0, 3, 76)]], ('yayli', 'piyano'), arp=.17, bas=.7, yay=.42, vur='', g=1.05)
-b = BAS['seker']; cal(b, ['F', 'C7', 'F', 'Bb', 'C7', 'F'], [[(0, .5, 77), (.5, .5, 76), (1, .5, 77), (2, 1, 72)], [(0, .5, 79), (.5, .5, 77), (1, .5, 76), (2, 1, 72)], [(0, 1, 77), (1, 1, 81), (2, 1, 84)], [(0, .5, 86), (.5, .5, 84), (1, .5, 82), (2, 1, 79)], [(0, .5, 79), (.5, .5, 81), (1, .5, 82), (2, 1, 76)], [(0, 1, 77), (1, 1, 72), (2, 1, 77)]], ('marimba', 'islik'), okt=-12, ped_g=.07, bas=.6, vur='oom davul sal tik'); arpej(b + 6.9, PENTA, .04, .22)
-b = BAS['varis']; cal(b, ['Dm', 'Gm', 'A', 'Bb', 'F', 'Gm'], U1[:2] + [[(0, 3, 64)], [(0, 2, 70), (2, 1, 69)], [(0, 1, 69), (1, 1, 72), (2, 1, 69)], [(0, 3, 67)]], ('piyano',), ped_g=.13, yay=.14, g=.95)
-b = BAS['saril']; cal(b, ['C7', 'F'], [[(0, 3, 64)], T1[0]], ('piyano',), ped_g=.12, yay=.18); cal(b + 4, ['Bb', 'F', 'Dm', 'Bb', 'C7'], [T1[1], T1[2], [(0, 2, 69), (2, 1, 77)], T1[5], T1[6]], ('yayli', 'piyano', 'can'), arp=.17, bas=.6, yay=.42, g=1.1); mz.ekle(b + 8, vurgu(53), .16)
-b = BAS['uyku']; cal(b, ['F', 'Bb', 'F', 'C', 'Bb', 'C7'], T1[:4] + [[(0, 2, 70), (2, 1, 74)], [(0, 3, 72)]], ('kutu', 'flut'), ped_g=.12, yay=.16, g=.85)
-b = BAS['donus']; cal(b, A1[:6], T1[:6], ('kutu',), ped_g=.11, arp=.07, arp_c='kutu', yay=.10, g=.9); cal(b + 12, ['C7'], [[(0, 1.5, 64), (1.5, .5, 65), (2, 1, 67)]], ('kutu',), ped_g=.11, g=.8); cal(b + 14, ['F'], [[(0, 3, 65)]], ('kutu', 'piyano'), ped_g=.14, g=.8); arpej(b + 14.1, [53, 60, 65, 69, 72, 77], .12, .12)
-
-# ---------------- efektler
-def e(plan, t, d, g=.4, pan=0.): ef.ekle(BAS[plan] + t, d, g, pan)
-def suz(x, lo, hi): b, a = signal.butter(2, [lo / (SR/2), hi / (SR/2)], 'band'); return signal.lfilter(b, a, x).astype(np.float32)
-def titreme(sure, tohum=1):       # diş takırtısı
-    out = np.zeros(int(sure * SR) + SR, np.float32); t = 0; r = np.random.default_rng(tohum)
-    while t < sure:
-        for k in range(int(r.integers(5, 9))): d = tahta(r.uniform(1500, 2100)); i = int((t + k * .075) * SR); out[i:i + len(d)] += d * .5
-        t += r.uniform(.9, 1.3)
+def eg(t, g):   # g sayı ya da (baş, son): cümle boyunca açılıp kısılma
+    return g if not isinstance(g, tuple) else g[0] + (g[1] - g[0]) * t
+def ezgi(t0, olculer, cal, g=.6, okt=0, bag=1.03, kes=1.):
+    N = len(olculer)
+    for i, o in enumerate(olculer):
+        for v, s, m in o: M.nota(cal, t0 + i * 2 + v * V, s * V * bag * kes, m + okt, eg((i + v / 3) / N, g) * (1. if v == 0 else .9), sis=[(0, .7), (.3, 1), (.8, .92), (1, .7)] if kes == 1 else [(0, 1), (1, .5)])
+def seslendir(akorlar, lo, n):
+    """n sesli, en az hareketle yürüyen armoni"""
+    out, once = [], None
+    for ad in akorlar:
+        P = [m for m in range(lo, lo + 24) if m % 12 in AK[ad]]; ad_ = [P[i:i + n] for i in range(len(P) - n + 1)]
+        once = min(ad_, key=lambda q: abs(q[0] - lo) if once is None else sum(abs(a - b) for a, b in zip(q, once))); out.append(once)
     return out
-def ses(f0, sure, unlu, egri, tohum=1): return hece(f0, sure, unlu, egri, np.random.default_rng(tohum))
-def hapsu():
-    t = tt(.9); p = suz(gurultu(.9, 5), 900, 7000) * np.exp(-t * 7) * np.clip(t * 90, 0, 1); q = np.zeros(len(t), np.float32); d = ses(190, .45, 'u', -.5); q[:len(d)] = d; return p * 1.1 + q * 1.3
-def motor(sure, hiz=11, tohum=2):  # pıt pıt pıt karton roket
-    out = np.zeros(int(sure * SR) + SR, np.float32); r = np.random.default_rng(tohum); t = 0
-    while t < sure: d = suz(gurultu(.09, int(t * 100)), 120, 900) * np.exp(-tt(.09) * 40) + .5 * np.sin(2*np.pi*95*tt(.09)) * np.exp(-tt(.09) * 30); i = int(t * SR); out[i:i + len(d)] += d * r.uniform(.7, 1.); t += 1 / hiz
-    return out * zarf(len(out), .5, 1.2)
-def balina_sesi(tohum=1, sure=3.4):
-    t = tt(sure); r = np.random.default_rng(tohum); f = np.interp(t / sure, [0, .25, .5, .75, 1], [150, 290, 230, 390, 250 + 60 * r.random()]) * (1 + .012 * np.sin(2*np.pi*4.5*t)); q = 2*np.pi*np.cumsum(f) / SR
-    return ((np.sin(q) + .4 * np.sin(2*q + .5) + .15 * np.sin(3*q)) * np.sin(np.pi * t / sure) ** .8 * .5).astype(np.float32)
-def yuksel(sure): t = tt(sure); f = np.interp(t / sure, [0, 1], [220, 880]); return (np.sin(2*np.pi*np.cumsum(f)/SR) * (t / sure) ** 1.5 * (.6 + .4 * np.sin(2*np.pi*9*t)) * zarf(len(t), .1, .3) * .4).astype(np.float32)
-def hisirti(): t = tt(.5); return suz(gurultu(.5, 7), 1500, 6000) * np.sin(np.pi * t / .5) ** 2 * (.6 + .4 * np.sin(2*np.pi*13*t)) * .7
-zilc = lambda m: can(mtof(m), 1.6)
+def ortu(t0, akorlar, cal='yayli', lo=53, n=4, g=.4):
+    for i, q in enumerate(S := seslendir(akorlar, lo, n)):
+        for k, m in enumerate(q):   # ortak ses bağlı kalır
+            if i and S[i - 1][k] == m: continue
+            j = i
+            while j + 1 < len(S) and S[j + 1][k] == m: j += 1
+            M.nota(cal, t0 + i * 2, (j - i + 1) * 2 + .06, m, eg(i / len(S), g))
+def bas(t0, akorlar, cal='bas', g=.5, tarz='uzun'):
+    for i, a in enumerate(akorlar):
+        k = KOK[a]
+        if tarz == 'uzun': M.nota(cal, t0 + i * 2, 2.03, k, eg(i / len(akorlar), g))
+        else: M.nota(cal, t0 + i * 2, .6, k if i % 2 == 0 or a in ('C', 'C7') else k, eg(i / len(akorlar), g))
+def vals(t0, akorlar, cal='pizz', lo=60, g=.4):
+    for i, q in enumerate(seslendir(akorlar, lo, 3)):
+        for v in (1, 2):
+            for m in q: M.nota(cal, t0 + (i * 3 + v) * V, .28, m, eg(i / len(akorlar), g) * (1 if v == 1 else .85))
+def arp(t0, akorlar, g=.4, cal='arp', lo=48, adim=6):
+    for i, a in enumerate(akorlar):
+        P = [m for m in range(lo, lo + 40) if m % 12 in AK[a]]; r = min(range(len(P)), key=lambda x: abs(P[x] - KOK[a] - 12))
+        y = [0, 1, 2, 3, 4, 2] if adim == 6 else [0, 2, 1, 3, 2, 4, 3, 5, 4, 3, 2, 1]
+        for k in range(adim): M.nota(cal, t0 + i * 2 + k * 2 / adim, 1.6, P[min(len(P) - 1, r + y[k])], eg(i / len(akorlar), g) * (1.15 if k == 0 else .85))
+def karsi(t0, akorlar, cal, lo, g=.4):   # iç ses: ikilik + dörtlük
+    for i, q in enumerate(seslendir(akorlar, lo, 2)): M.nota(cal, t0 + i * 2, 2 * V * 1.02, q[1], eg(i / len(akorlar), g)); M.nota(cal, t0 + (i * 3 + 2) * V, V * 1.02, q[0], eg(i / len(akorlar), g) * .9)
+FA = [m for m in range(41, 101) if m % 12 in (5, 7, 9, 10, 0, 2, 4)]
+def suzul(t, sure, a, b, g=(.35, .6), O=None, cal='arp'):
+    """arp glissandosu"""
+    P = [m for m in FA if min(a, b) <= m <= max(a, b)]; P = P if b > a else P[::-1]
+    for k, m in enumerate(P): (O or M).nota(cal, t + sure * (k / len(P)) ** .85, 1.8, m, g[0] + (g[1] - g[0]) * k / len(P), insan=.4)
+def tremolo(t, sure, m, g, cal='timpani', hiz=13, O=None):
+    n = int(sure * hiz)
+    for k in range(n): (O or M).nota(cal, t + k / hiz, .3, m, eg(k / n, g), insan=.6)
+ZIL, CARP, UCGEN, TEF, TRAMPET, BDAVUL, CAN = 49, 57, 81, 54, 38, 36, 84
+def vur(t, n, g): M.nota('vurmali', t, 1.2, n, g)
+def zil_kabar(t, sure, g=.5): tremolo(t, sure, ZIL, (.03, g * .6), 'vurmali', 14)
 
-e('oda', 0, ortam('circir', 10, 1), .35); e('oda', 3, titreme(6), .10, .5); e('oda', 4.4, ses(330, .4, 'u', .5), .22, -.4)
-e('hapsu', 0, ortam('ruzgar', 10, 2), .8); e('hapsu', .2, titreme(3.6, 3), .28)
-for t, f in ((4.35, 190), (5.05, 215), (5.75, 250)): e('hapsu', t, ses(f, .55 if f < 250 else .8, 'a', .45), .34)
-e('hapsu', 6.58, hapsu(), .85); e('hapsu', 6.7, vuus(), .5)
-for k in range(12): e('hapsu', 6.85 + k * .11, zilc(96 - k * 2 - (k % 2)), .12, (-1) ** k * .5)
-e('hapsu', 8.6, ses(170, .8, 'u', -.35), .25)
-e('fikir', .4, ses(420, .4, 'o', .6), .34); e('fikir', 2.6, ses(330, .35, 'u', .3), .2); e('fikir', 4.3, hisirti(), .4); e('fikir', 5.6, ses(430, .5, 'a', .5), .32); e('fikir', 5.6, parilti(3), .4); e('fikir', 7.05, vuus(), .5); e('fikir', 7.3, hisirti(), .3); e('fikir', 8.0, mirilti('cocuk', 1.4, 4, 'gul'), .32)
-for t in (1.05, 1.55): e('kutu', t, boing(), .32); e('kutu', t, pop(), .3)
-e('kutu', 2.45, boing(), .34); e('kutu', 2.6, zilc(89), .16); e('kutu', 4.0, motor(8), .55); e('kutu', 5.2, vuus(), .5); e('kutu', 5.4, mirilti('cocuk', 1.5, 6, 'gul'), .32); e('kutu', 8.4, vuus(), .6); e('kutu', 9.4, parilti(5), .4); e('kutu', 9.6, ses(420, .9, 'i', .4), .25)
-e('bulutlar', 0, ortam('ruzgar', 10, 4), 1.2); e('bulutlar', 0, motor(9.5), .28); e('bulutlar', 2.4, ses(400, 1.1, 'u', .5), .3); e('bulutlar', 3.8, mirilti('cocuk', 1.6, 8, 'gul'), .3); [e('bulutlar', t, vuus(), .28, p) for t, p in ((1.3, -.6), (4.6, .6), (7.9, -.5))]
-e('balina', 0, ortam('dalga', 14, 5), 1.4); e('balina', 1.3, suz(gurultu(2.4, 8), 300, 4000) * np.exp(-tt(2.4) * 1.8) * np.clip(tt(2.4) * 3, 0, 1), .55); e('balina', 1.0, balina_sesi(1), .42, .2); e('balina', 7.6, balina_sesi(2, 4.), .4, -.2); e('balina', 11.4, balina_sesi(3, 2.6) , .25, -.4); [e('balina', 6.3 + k * .9, parilti(k + 9), .28, -.3) for k in range(6)]; e('balina', 5.2, ses(410, .8, 'a', .5), .3); e('balina', 0, motor(13), .16)
-e('seker', 0, motor(11), .22); e('seker', 7.0, boing(), .36); e('seker', 7.05, vuus(), .5); [e('seker', 7.1 + k * .07, pop(), .22 * (1 - k / 16), (-1) ** k * .5) for k in range(14)]; e('seker', 7.9, vuus(), .4); e('seker', 7.5, mirilti('cocuk', 1.8, 12, 'gul'), .32); [e('seker', t, parilti(k + 20), .22) for k, t in enumerate((1.2, 3.6, 9.6))]
-e('varis', 0, ortam('ruzgar', 12, 6), .7); e('varis', 0, titreme(3.4, 7), .24, .3); e('varis', 0, motor(3), .25, -.4); e('varis', 4.1, ses(180, .7, 'u', .5), .3, .3); e('varis', 5.1, ses(400, .5, 'a', .4), .26, -.3); e('varis', 6.4, vuus(), .35); e('varis', 7.85, pop(), .3); e('varis', 8.3, mirilti('ayi', .7, 5, 'evet'), .3, .3); e('varis', 9.7, ses(370, .5, 'o', -.4), .26, -.3); e('varis', 10.6, titreme(1.2, 9), .22, .3)
-e('saril', .2, titreme(3.2, 8), .2); e('saril', 2.7, parilti(31), .35); e('saril', 4.3, yuksel(3.8), .22); e('saril', 4.4, parilti(32), .35); e('saril', 5.9, parilti(33), .35); e('saril', 4.6, ses(185, 1.0, 'a', .3), .3); e('saril', 7.9, zilc(84), .2); e('saril', 8.5, ses(190, 1.2, 'a', -.3), .28); e('saril', 9.7, mirilti('cocuk', 1.3, 15, 'gul'), .28, -.4)
-for i in range(26): e('saril', 9.6 + i * .16, zilc(PENTA[(i * 3) % 14] + 12), .09, ((i * 7) % 10) / 6 - .8)
-e('uyku', 1.25, ses(165, 2.3, 'a', .25), .36); e('uyku', 4.3, balina_sesi(4, 3.), .12, .4); e('uyku', 5.6, motor(5.5, 9), .18, -.6)
-for t in (5.2, 9.2): n = tt(1.7); e('uyku', t, suz(gurultu(1.7, int(t)), 200, 900) * np.sin(np.pi * n / 1.7) ** 2, .5); e('uyku', t + 1.9, ses(420, .7, 'u', -.4), .10)
-for k in range(8): e('uyku', 5.2 + k * .4, zilc(PENTA[k + 4] + 12), .08, .3)
-e('donus', 0, ortam('circir', 15, 9), .35); e('donus', 1.6, parilti(41), .3, .5); e('donus', 3.4, parilti(42), .28); e('donus', 5.7, parilti(43), .32, -.4); e('donus', 7.2, hisirti(), .3, -.4)
-for t in (8.4, 12.4): n = tt(1.8); e('donus', t, suz(gurultu(1.8, int(t)), 300, 1200) * np.sin(np.pi * n / 1.8) ** 2, .22, -.3)
+# =============================== MÜZİK
+b = BAS['oda']; H = ['F', 'Bb', 'F', 'C', 'Dm']          # müzik kutusu, altında uykulu yaylılar
+ezgi(b, T[:4] + [[(0, 3, 65)]], 'kutu', .55, 12); ortu(b + 2, H[1:], 'yayli', 53, 3, (.10, .2)); [M.nota('arp', b + i * 2, 2.5, KOK[a] + 12, .35) for i, a in enumerate(H)]; [M.nota('kutu', b + i * 2 + v * V, .6, m + 12, .28) for i, q in enumerate(seslendir(H, 58, 2)) for v, m in zip((1, 2), q)]
+M.nota('klarnet', b + 6, 2.0, 64, .22); M.nota('klarnet', b + 8, 1.9, 62, .22)
+b = BAS['hapsu']; H = ['Dm', 'Gm', 'A']                    # Ay'ın teması: fagot, titreyen kemanlar
+ezgi(b, U[:2], 'fagot', (.5, .62), -12); ortu(b, H, 'titrek', 57, 3, (.12, .42)); bas(b, H, 'bas', (.22, .5)); [M.nota('pizz_bas', b + i * 2 + v * V, .5, KOK[a] + (0, 7, 12)[v], .35) for i, a in enumerate(H[:2]) for v in range(3)]
+tremolo(b + 4.6, 1.95, 45, (.06, .5)); zil_kabar(b + 5.0, 1.55, .6)
+M.nota('cello', b + 8, 1.98, 50, .42); ortu(b + 8, ['Dm'], 'yayli', 53, 3, .16)
+b = BAS['fikir']                                           # hüzünden parlak fikre
+ezgi(b, [[(0, 1.5, 65), (1.5, .5, 64), (2, 1, 62)], [(0, 3, 62)], [(0, 1, 64), (1, 1, 67), (2, 1, 70)]], 'klarnet', (.38, .55)); ortu(b, ['Dm', 'Bb', 'C7'], 'yayli', 53, 4, (.18, .36)); bas(b, ['Dm', 'Bb', 'C7'], 'bas', (.2, .32)); [M.nota('pizz', b + 4 + k * V / 2, .4, [60, 64, 67, 70, 72, 76][k], .3 + .05 * k) for k in range(6)]
+suzul(b + 5.45, .55, 53, 93, (.3, .65)); H = ['F', 'Bb']; vur(b + 6, UCGEN, .5)
+ezgi(b + 6, T[:2], 'flut', .62); ezgi(b + 6, T[:2], 'glock', .28, 12); vals(b + 6, H, g=.42); bas(b + 6, H, 'pizz_bas', .6, 'kisa'); karsi(b + 6, H, 'klarnet', 57, .3); ortu(b + 6, H, 'yayli', 57, 3, .22)
+b = BAS['kutu']; H = ['F', 'Bb', 'F', 'C']                 # atölye valsi
+KU = [[(0, .5, 65), (.5, .5, 69), (1, 1, 72), (2, 1, 69)], [(0, .5, 70), (.5, .5, 74), (1, 1, 77), (2, 1, 74)], [(0, 1, 72), (1, 1, 69), (2, 1, 65)], [(0, 1, 67), (1, 1, 72), (2, 1, 76)]]
+ezgi(b, KU, 'klarnet', .62, kes=.6); ezgi(b, KU, 'ksilofon', .5, 12, kes=.5); vals(b, H, g=.45); bas(b, H, 'pizz_bas', .65, 'kisa'); [M.nota('fagot', b + (i * 3 + v) * V, .3, KOK[a] + (12, 7 if a != 'C' else 19, 12)[v], .42, sis=[(0, 1), (1, .4)]) for i, a in enumerate(H) for v in (0, 2)]
+[vur(b + i * 2 + v * V, UCGEN, .22) for i in range(4) for v in (1, 2)]; ezgi(b + 4, KU[2:], 'pikolo', .32, 12, kes=.6)
+H = ['Dm', 'C7']; ortu(b + 8, H, 'keman_k', 65, 3, (.35, .7)); ortu(b + 8, H, 'yayli', 48, 4, (.35, .7)); bas(b + 8, H, 'bas', (.4, .7)); karsi(b + 8, H, 'korno', 53, (.4, .75)); ezgi(b + 8, [[(0, 1, 74), (1, 1, 77), (2, 1, 81)], [(0, 1, 82), (1, 1, 79), (2, 1, 84)]], 'keman_k', (.45, .8))
+tremolo(b + 10, 1.95, 36, (.1, .65)); zil_kabar(b + 10.2, 1.75, .8); suzul(b + 11.1, .88, 48, 96, (.35, .8))
+b = BAS['bulutlar']; H = ['F', 'Bb', 'F', 'C', 'C7']       # bütün orkestra açılır
+TB = T[:4] + [[(0, 1, 76), (1, 1, 74), (2, 1, 72)]]; vur(b, CARP, .5); vur(b, BDAVUL, .55); M.nota('timpani', b, 1.5, 41, .75)
+ezgi(b, TB, 'keman', (.85, .75), 12); ezgi(b, TB, 'keman_k', .55); ezgi(b, TB, 'flut', .6, 12); ortu(b, H, 'yayli', 53, 4, .5); bas(b, H, 'bas', .62); karsi(b, H, 'korno', 55, .5); karsi(b, H, 'cello', 48, .45); arp(b, H, .5, adim=12)
+[M.nota('timpani', b + i * 2, 1.2, KOK[a] if KOK[a] > 40 else KOK[a] + 12, .42) for i, a in enumerate(H) if i]; [vur(b + i * 2 + v * V, UCGEN, .16) for i in range(5) for v in (1, 2)]
+b = BAS['balina']; H = ['Bb', 'F', 'Gm', 'Dm', 'Bb', 'F', 'C7']   # geniş ve ağır: korno + çello
+BA = [[(0, 3, 58)], [(0, 3, 57)], [(0, 2, 62), (2, 1, 58)], [(0, 3, 65)], [(0, 2, 70), (2, 1, 69)], [(0, 2, 65), (2, 1, 60)], [(0, 3, 64)]]
+ezgi(b, BA, 'korno', (.55, .8)); ezgi(b, BA, 'cello', (.55, .8)); ezgi(b + 6, BA[3:], 'keman', (.5, .72), 12); ortu(b, H, 'yayli', 53, 4, (.34, .5)); ortu(b + 2, H[1:], 'koro', 60, 3, (.22, .42)); bas(b, H, 'bas', (.5, .62)); arp(b, H, (.35, .5), adim=12)
+tremolo(b + .2, 1.6, 46, (.05, .5)); zil_kabar(b + .4, 1.5, .7); vur(b + 2, CARP, .3); vur(b + 2, BDAVUL, .5); [M.nota('timpani', b + t, 1.5, m, .4) for t, m in ((2, 41), (6, 38), (8, 46), (12, 48))]
+b = BAS['seker']; H = ['F', 'C7', 'F', 'Bb', 'C7', 'F']    # şeker valsi: pikolo, ksilofon, çelesta
+SE = [[(0, .5, 77), (.5, .5, 76), (1, 1, 77), (2, 1, 72)], [(0, .5, 79), (.5, .5, 77), (1, 1, 76), (2, 1, 72)], [(0, 1, 77), (1, 1, 81), (2, 1, 84)], [(0, .5, 86), (.5, .5, 84), (1, 1, 82), (2, 1, 79)], [(0, .5, 79), (.5, .5, 81), (1, 1, 82), (2, 1, 76)], [(0, 1, 77), (1, 1, 72), (2, 1, 77)]]
+ezgi(b, SE, 'celesta', .62, kes=.8); ezgi(b, SE, 'ksilofon', .42, kes=.5); ezgi(b, SE[:3], 'pikolo', .42, kes=.6); ezgi(b + 6, SE[3:], 'flut', .6); ezgi(b + 6, SE[3:], 'keman_k', .5); vals(b, H, g=.48); bas(b, H, 'pizz_bas', .68, 'kisa'); karsi(b, H, 'klarnet', 57, .36); ortu(b + 6, H[3:], 'yayli', 57, 3, (.38, .3))
+[vur(b + i * 2 + v * V, n, g) for i in range(6) for v, n, g in ((0, BDAVUL, .22), (1, TEF, .2), (2, TEF, .16))]; suzul(b + 6.4, .6, 53, 93, (.35, .7)); vur(b + 7, CARP, .34); vur(b + 7, UCGEN, .5)
+b = BAS['varis']; H = ['Dm', 'Gm', 'A', 'Bb', 'F', 'Gm']   # fagotla obua dertleşir
+ezgi(b, U[:2], 'fagot', .55, -12); ezgi(b + 4, [[(0, 1, 69), (1, 1, 65), (2, 1, 64)], [(0, 2, 70), (2, 1, 69)], [(0, 1, 69), (1, 1, 72), (2, 1, 69)], [(0, 3, 67)]], 'obua', (.45, .55)); ortu(b, H[:2], 'titrek', 57, 3, (.2, .14)); ortu(b + 4, H[2:], 'yayli', 53, 4, (.22, .28)); bas(b, H, 'bas', .3); arp(b + 6, H[3:5], .25)
+b = BAS['saril']                                           # sarılma: tek kemandan bütün orkestraya
+ezgi(b, [[(0, 3, 64)], T[0]], 'solo_keman', (.4, .6)); ortu(b, ['C7', 'F'], 'yayli', 53, 4, (.18, .34)); bas(b, ['C7', 'F'], 'bas', (.22, .36)); H = ['Bb', 'F', 'Dm', 'Bb', 'C7']; SA = [T[1], T[2], [(0, 2, 69), (2, 1, 77)], T[5], T[6]]
+arp(b + 2, ['F'], .35); arp(b + 4, H, (.4, .6), adim=12); ortu(b + 4, H, 'yayli', 53, 4, (.4, .6)); bas(b + 4, H, 'bas', (.42, .65)); karsi(b + 4, H, 'korno', 55, (.35, .62)); karsi(b + 4, H, 'cello', 48, (.4, .6)); ezgi(b + 4, SA[:2], 'solo_keman', (.65, .8)); ezgi(b + 4, SA[:2], 'keman_k', (.35, .6)); ezgi(b + 8, SA[2:], 'keman', (.85, .7), 12); ezgi(b + 8, SA[2:], 'keman_k', .6); ezgi(b + 8, SA[2:], 'flut', .55, 12); ortu(b + 8, H[2:], 'koro', 60, 3, .4)
+tremolo(b + 6.4, 1.55, 45, (.05, .55)); zil_kabar(b + 6.4, 1.55, .8); suzul(b + 7.2, .78, 48, 96, (.3, .7)); vur(b + 8, CARP, .45); vur(b + 8, BDAVUL, .5); M.nota('timpani', b + 8, 1.6, 38, .6); M.nota('timpani', b + 12, 1.6, 48, .4)
+b = BAS['uyku']; H = ['F', 'Bb', 'F', 'C', 'Bb', 'C7']     # ninni geri döner
+ezgi(b, T[:4] + [[(0, 2, 70), (2, 1, 74)], [(0, 3, 72)]], 'flut', (.5, .36)); ezgi(b, T[:4], 'celesta', .32, 12); ortu(b, H, 'yayli', 53, 4, (.32, .2)); bas(b, H, 'bas', (.34, .22)); arp(b, H, (.36, .24)); karsi(b + 4, H[2:], 'klarnet', 55, (.28, .2))
+b = BAS['donus']; H = ['F', 'Bb', 'F', 'C', 'Dm', 'Bb', 'C7']
+ezgi(b, T[:6] + [[(0, 1.5, 64), (1.5, .5, 65), (2, 1, 67)]], 'kutu', (.62, .52), 12); ortu(b, H, 'yayli', 53, 3, (.08, .12)); bas(b + 4, H[2:], 'bas', .2); arp(b, H, (.24, .3)); M.nota('solo_keman', b + 8, 2.04, 69, .3); M.nota('solo_keman', b + 10, 2.04, 70, .32); M.nota('solo_keman', b + 12, 2, 67, .28)
+ortu(b + 14, ['F'], 'yayli', 53, 4, .16); M.nota('bas', b + 14, 2, 41, .2); M.nota('kutu', b + 14, 2, 77, .4); M.nota('piyano', b + 14, 2.2, 41, .3); [M.nota('arp', b + 14.05 + k * .14, 2.5, m, .32) for k, m in enumerate([53, 60, 65, 69, 72, 77, 81])]
 
-n = int((TOP) * SR); m = yanki(mz.a[:n], 2.2, .30); q = yanki(ef.a[:n], 1.1, .14, 3); son = np.ones(n); k = int(1.6 * SR); son[-k:] = np.linspace(1, 0, k) ** 1.5; m, q = m * son[:, None], q * son[:, None]
-wav_yaz(B / 'ses' / 'muzik.wav', m / np.abs(m).max() * .85); wav_yaz(B / 'ses' / 'efekt.wav', q / max(1., np.abs(q).max()) * .9)
-(B / 'zamanlama.json').write_text(json.dumps({'segmentler': [{'tip': 'plan', 'ad': a, 'bas': BAS[a], 'sure': s} for a, s, *_ in PL], 'toplam': TOP}, ensure_ascii=False, indent=1), encoding='utf-8'); print('toplam', TOP, 'sn; tepe', np.abs(m).max(), np.abs(q).max())
+# =============================== KARAKTERLERİN ÇALGILARI
+def kn(plan, cal, t, sure, m, g=.6, kay=None, sis=None): K.nota(cal, BAS[plan] + t, sure, m, g, kay, sis)
+def ada(plan, t, tur):
+    N = {'hm': [(0, .22, 72, [(0, 0), (1, 0)]), (.24, .34, 76, [(0, -1), (.5, 0), (1, 1.5)])], 'soru': [(0, .5, 74, [(0, -2), (.4, 0), (1, 3)])], 'uzgun': [(0, .3, 74, None), (.3, .6, 70, [(0, 1), (.4, 0), (1, -1.5)])],
+         'aha': [(0, .14, 72, None), (.15, .14, 77, None), (.3, .7, 84, [(0, -1), (.2, 0), (1, 0)])], 'gul': [(k * .13, .1, m, None) for k, m in enumerate((84, 81, 84, 81, 79, 81, 77))], 'yihu': [(0, .9, 77, [(0, 0), (.45, 7), (.7, 7), (1, 5)])], 'uyku': [(0, .8, 72, [(0, 0), (.5, -1), (1, -3)])]}[tur]
+    for a, s, m, k in N: kn(plan, 'flut.ada', t + a, s, m, .72 if tur != 'uyku' else .3, k, [(0, .8), (.3, 1), (1, .5)])
+def ay(plan, t, tur, g=.7):
+    N = {'ah': (0, .75, 45, [(0, 1), (.3, 0), (1, -2)]), 'soru': (0, .7, 48, [(0, 0), (.5, 0), (1, 3)]), 'oh': (0, 1.1, 53, [(0, -3), (.35, 0), (.7, 0), (1, -2)]), 'evet': None}[tur]
+    if N: kn(plan, 'fagot.ay', t, N[1], N[2], g, N[3], [(0, .6), (.35, 1), (1, .35)])
+    else: kn(plan, 'fagot.ay', t, .22, 50, g); kn(plan, 'fagot.ay', t + .26, .4, 53, g)
+def titreme(plan, t, sure, g=.4, tohum=1):               # diş takırtısı: ksilofon + kastanyet
+    r = np.random.default_rng(tohum); s = 0
+    while s < sure:
+        for k in range(int(r.integers(5, 9))): kn(plan, 'ksilofon.dis', t + s + k * .07, .06, 74 + k % 2, g * r.uniform(.6, 1)); kn(plan, 'kastanyet', t + s + k * .07, .06, 72, g * .55)
+        s += r.uniform(.95, 1.35)
+def isilti(plan, t, tohum=1, g=.4, n=9):                 # yıldız tozu: çelesta + çan ağacı
+    r = np.random.default_rng(tohum); P = [m for m in range(77, 104) if m % 12 in (5, 7, 9, 0, 2)]
+    for k in range(n): kn(plan, 'celesta.yildiz', t + k * .07, .7, P[int(r.integers(0, len(P)))], g * (1 - .5 * k / n))
+    kn(plan, 'vurmali', t, 1.2, CAN, g * .5)
+def balina(plan, t, tur=1, g=.7):                        # balina şarkısı: çelloda uzun kaydırmalar, uzakta korno
+    k, s, m = {1: ([(0, -5), (.25, 3), (.45, 0), (.75, 7), (1, 2)], 3.4, 50), 2: ([(0, 0), (.3, 5), (.6, -2), (1, 5)], 4.0, 50), 3: ([(0, 5), (.5, 0), (1, -5)], 2.8, 53)}[tur]; q = [(0, .2), (.3, 1), (.8, .8), (1, .1)]
+    kn(plan, 'cello.balina', t, s, m, g, k, q); kn(plan, 'korno.balina', t + .06, s, m, g * .6, k, q)
+
+titreme('oda', 3, 6, .22); ada('oda', 4.4, 'soru')
+titreme('hapsu', .2, 3.6, .42, 3)
+for t, m, s in ((4.35, 45, .5), (5.05, 48, .5), (5.75, 52, .8)): kn('hapsu', 'fagot.ay', t, s, m, .75, [(0, -2), (1, 3)], [(0, .4), (1, 1)]); kn('hapsu', 'trombon', t, s, m, .45, [(0, -2), (1, 3)], [(0, .3), (1, 1)])
+h = 6.58; kn('hapsu', 'trombon', h, .55, 57, .95, [(0, 3), (.25, 0), (1, -9)], [(0, 1), (.4, .8), (1, .2)]); kn('hapsu', 'fagot.ay', h, .5, 57, .9, [(0, 3), (1, -9)], [(0, 1), (1, .2)]); [kn('hapsu', 'vurmali', h, 2, n, g) for n, g in ((BDAVUL, .9), (CARP, .75), (TRAMPET, .5))]; kn('hapsu', 'timpani', h, 1.5, 41, .9); [kn('hapsu', 'pikolo', h + .02 + k * .035, .06, 96 - k, .6) for k in range(9)]
+for k in range(14): kn('hapsu', 'celesta.yildiz', 6.95 + k * .115, .5, 98 - k * 2 - (k % 3 == 0), .55 - .025 * k); kn('hapsu', 'pizz', 6.95 + k * .115, .3, 86 - k * 2 - (k % 3 == 0), .4 - .02 * k)
+ay('hapsu', 8.6, 'ah', .6)
+ada('fikir', .4, 'soru'); ada('fikir', 2.6, 'uzgun'); ada('fikir', 5.55, 'aha'); isilti('fikir', 5.6, 3); ada('fikir', 8.1, 'gul')
+for t, m in ((1.05, 60), (1.55, 65), (2.45, 72)): kn('kutu', 'pizz', t, .3, m, .8, [(0, -5), (.35, 0), (1, 0)]); kn('kutu', 'tahta', t, .2, m + 6, .55)
+kn('kutu', 'vurmali', 2.6, 1, UCGEN, .5); ada('kutu', 5.5, 'yihu'); isilti('kutu', 9.4, 5); ada('kutu', 9.3, 'gul')
+ada('bulutlar', 2.4, 'yihu'); ada('bulutlar', 5.2, 'gul')
+balina('balina', 1.0, 1); balina('balina', 7.6, 2, .6); balina('balina', 11.1, 3, .4); ada('balina', 5.2, 'aha'); [isilti('balina', 6.3 + k * .9, k + 9, .3, 7) for k in range(6)]
+ada('seker', 7.5, 'yihu'); ada('seker', 8.7, 'gul'); [kn('seker', 'pizz', 7.1 + k * .07, .2, 72 + (k * 5) % 17, .5 - .02 * k) for k in range(14)]; [isilti('seker', t, k + 20, .25, 6) for k, t in enumerate((1.2, 3.6, 9.6))]
+titreme('varis', .1, 3.3, .36, 7); ay('varis', 4.1, 'soru'); ada('varis', 5.1, 'hm'); kn('varis', 'pizz', 7.85, .3, 77, .7); kn('varis', 'tahta', 7.85, .2, 84, .4); ay('varis', 8.3, 'evet'); ada('varis', 9.7, 'uzgun'); titreme('varis', 10.7, 1.1, .3, 9)
+titreme('saril', .2, 2.2, .22, 8); isilti('saril', 2.7, 31, .4); isilti('saril', 4.4, 32, .4); isilti('saril', 5.9, 33, .4); ay('saril', 4.7, 'oh', .5); ay('saril', 8.7, 'oh', .7); ada('saril', 10.0, 'gul')
+P = [m for m in range(77, 106) if m % 12 in (5, 7, 9, 0, 2)]
+for i in range(26): kn('saril', 'celesta.yildiz', 9.6 + i * .16, .9, P[(i * 3) % len(P)], .42); (i % 4 == 0) and kn('saril', 'glock', 9.6 + i * .16, .9, P[(i * 3) % len(P)], .3)
+kn('uyku', 'trombon', 1.25, 2.2, 48, .55, [(0, -3), (.35, 5), (.55, 5), (1, -7)], [(0, .2), (.45, 1), (1, .1)]); kn('uyku', 'fagot.ay', 1.25, 2.2, 48, .55, [(0, -3), (.35, 5), (.55, 5), (1, -7)], [(0, .2), (.45, 1), (1, .1)]); balina('uyku', 4.3, 3, .25)
+for t in (5.2, 9.2): kn('uyku', 'fagot.ay', t, 1.5, 41, .22, None, [(0, .1), (.6, 1), (1, .1)]); kn('uyku', 'flut.ada', t + 1.9, .8, 77, .2, [(0, 0), (1, -4)], [(0, .3), (.4, 1), (1, .1)])
+for k in range(8): kn('uyku', 'celesta.yildiz', 5.2 + k * .4, .9, P[(k * 3) % len(P)], .26)
+[isilti('donus', t, k, .3, 7) for t, k in ((1.6, 41), (3.4, 42), (5.7, 43))]; suzul(BAS['donus'] + 6.6, .9, 89, 60, (.4, .22), K); ada('donus', 9.2, 'uyku')
+
+# =============================== DOĞAL SESLER (yalnızca hava, kumaş, nefes)
+def e(plan, t, d, g=.4, pan=0.): F.ekle(BAS[plan] + t, d, g, pan)
+def suz(x, lo, hi): return signal.sosfilt(signal.butter(2, [lo, hi], 'band', fs=SR, output='sos'), x).astype(np.float32)
+def esinti(sure, lo, hi, tohum, tepe=.4):                # süzgeci kayan, yumuşak hava sesi
+    n = tt(sure); u = n / sure; x = gurultu(sure, tohum)[:len(n)]; a, c, d = suz(x, lo, lo * 2.2), suz(x, lo * 1.8, hi * .7), suz(x, hi * .6, hi); z = np.where(u < tepe, (u / tepe) ** 2, ((1 - u) / (1 - tepe)) ** 1.6); return ((a + c * z + .5 * d * z ** 2) * z).astype(np.float32)
+def kumas(tohum=7): n = tt(.55); r = np.random.default_rng(tohum); q = np.interp(n, np.linspace(0, .55, 14), r.uniform(.2, 1, 14)); return suz(gurultu(.55, tohum)[:len(n)], 900, 5200) * np.sin(np.pi * n / .55) ** 1.5 * q
+def ruzgar(sure, tohum): n = tt(sure); r = np.random.default_rng(tohum); q = np.interp(n, np.linspace(0, sure, int(sure / 1.3) + 2), r.uniform(.25, 1, int(sure / 1.3) + 2)); return suz(gurultu(sure, tohum)[:len(n)], 140, 620) * q * np.clip(np.minimum(n, sure - n) / .8, 0, 1)
+def pervane(sure, hiz=9, tohum=2):                       # karton pervane pırpırı
+    n = tt(sure); f = .5 + .5 * np.sin(2 * np.pi * hiz * n + .6 * np.sin(n * 1.7)); return suz(gurultu(sure, tohum)[:len(n)], 180, 1500) * f ** 5 * np.clip(np.minimum(n / .5, (sure - n) / 1.2), 0, 1)
+e('oda', 0, ortam('circir', 10, 1), .16); e('hapsu', 0, ruzgar(10, 2), .35); n = tt(.8); e('hapsu', 6.56, suz(gurultu(.8, 5)[:len(n)], 700, 7500) * np.exp(-n * 8) * np.clip(n * 120, 0, 1), .8); e('hapsu', 6.7, esinti(1.6, 250, 3500, 6, .15), .6)
+for t, g in ((4.35, .15), (5.05, .2), (5.7, .3)): e('hapsu', t, esinti(.6, 700, 4000, int(t * 10), .7), g)
+e('fikir', 4.3, kumas(7), .5); e('fikir', 7.05, esinti(.6, 400, 4500, 8), .5); e('fikir', 7.35, kumas(9), .4)
+for t in (1.0, 1.5, 2.4): e('kutu', t, kumas(int(t * 10)), .35)
+e('kutu', 4.0, pervane(7.8), .5); e('kutu', 5.1, esinti(1., 200, 3000, 11), .55); e('kutu', 8.1, esinti(1.5, 250, 4200, 12), .7)
+e('bulutlar', 0, ruzgar(10, 4), .6); e('bulutlar', 0, pervane(9.8), .22); [e('bulutlar', t, esinti(1.4, 220, 2800, int(t * 9)), .4, p) for t, p in ((1.2, -.6), (4.4, .6), (7.7, -.5))]
+e('balina', 0, ortam('dalga', 14, 5), .8); e('balina', 1.1, esinti(3., 160, 3200, 14, .25), .9); e('balina', 0, pervane(13), .1); [e('balina', 6.3 + k * 1.8, esinti(1.2, 800, 6000, 20 + k, .2), .25, -.3) for k in range(3)]
+e('seker', 0, pervane(11), .14); e('seker', 6.7, esinti(1.4, 300, 4500, 15), .7); e('seker', 7.9, esinti(1.6, 260, 3200, 16), .4)
+e('varis', 0, ruzgar(12, 6), .35); e('varis', 0, pervane(3), .16, -.4); e('varis', 6.4, esinti(.9, 400, 4000, 17), .4); e('saril', 5.8, esinti(2.4, 200, 3000, 18, .6), .6); e('saril', 7.4, kumas(19), .4); e('uyku', 1.3, esinti(2.1, 350, 2600, 21, .5), .25); e('uyku', 5.6, pervane(5.5), .1, -.6)
+for p, S_, g in (('uyku', (5.2, 9.2), .3), ('donus', (8.4, 12.4), .14)): [e(p, t, esinti(1.7, 220, 1100, int(t), .5), g) for t in S_]
+e('donus', 0, ortam('circir', 15, 9), .15); e('donus', 7.2, kumas(23), .3, -.4)
+
+# =============================== KARIŞIM
+n = int(TOP * SR); mk, ms = M.cal(TOP); kk, ks = K.cal(TOP); f = F.a[:n]
+def parlat(x):   # 320 Hz çevresini seyrelt, 4 kHz üstünü hafif aç
+    a = signal.sosfiltfilt(signal.butter(1, [190, 520], 'band', fs=SR, output='sos'), x, axis=0); b = signal.sosfiltfilt(signal.butter(1, 4000, 'high', fs=SR, output='sos'), x, axis=0); return (x - .24 * a + .30 * b).astype(np.float32)
+DOGAL = .10   # doğal seslerin çalgılara göre düzeyi
+def pik(x): return np.abs(x).max()
+m = parlat(mk + salon(ms) * .55); k = kk + salon(ks, tohum=6) * .5; f = f + salon(f, 1.2, tohum=7) * .15
+son = np.ones(n); u = int(1.4 * SR); son[-u:] = np.linspace(1, 0, u) ** 1.5; o = .85 / pik(m)
+def rms(x): return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
+print('RMS müzik/karakter/doğal', *(round(rms(x * o), 1) for x in (m, k, f)))
+for ad, s, *_ in PL: q = slice(BAS[ad] * SR, (BAS[ad] + s) * SR); print(f'{ad:9s}', *(round(rms(x[q] * o), 1) for x in (m, k, f)))
+wav_yaz(B / 'ses' / 'muzik.wav', m * o * son[:, None]); q = (k + f * DOGAL) * o * son[:, None]
+wav_yaz(B / 'ses' / 'efekt.wav', q * min(1, .95 / pik(q))); print('tepe efekt', pik(q)); print({**M.tepe, **{'K:' + a: b for a, b in K.tepe.items()}})
+(B / 'zamanlama.json').write_text(json.dumps({'segmentler': [{'tip': 'plan', 'ad': a, 'bas': BAS[a], 'sure': s} for a, s, *_ in PL], 'toplam': TOP}, ensure_ascii=False, indent=1), encoding='utf-8')
