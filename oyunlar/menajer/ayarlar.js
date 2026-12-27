@@ -1,5 +1,5 @@
 // Ayarlar: kariyer kaydından ayrı tutulur, kariyer silinse de kalır
-const SURUM = '3.1';
+const SURUM = '3.2';
 const Ayar = { dil: 'tr', tit: true, hiz: 1, gor: 'oto', an: true, jen: true, ilkTema: document.documentElement.dataset.theme };
 try { const x = JSON.parse(localStorage.getItem('kulube-ayar')) || {}; for (const k of ['dil', 'tit', 'hiz', 'gor', 'an', 'jen']) if (typeof x[k] === typeof Ayar[k]) Ayar[k] = x[k]; } catch (e) {}
 const TITRER = typeof navigator.vibrate === 'function' && matchMedia('(pointer:coarse)').matches;

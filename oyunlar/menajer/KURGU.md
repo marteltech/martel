@@ -31,7 +31,11 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 
 ## Puan durumu
 
-Her takımın altında golleri, iç saha ve deplasman karnesi ve son beş maçı yazar. Takıma dokununca sezonunun ayrıntıları açılır: karne, seri, liderle fark, sıradaki maç ve son sonuçlar.
+Sütunlar: oynanan maç, galibiyet, beraberlik, mağlubiyet, attığı gol, yediği gol, averaj, puan. Takıma dokununca sezonunun ayrıntıları açılır: karne, seri, liderle fark, sıradaki maç ve son sonuçlar.
+
+## Maç sahnesi (`gorsel.js`)
+
+Saha televizyon açısından çizilir. Tribünün büyüklüğü stat kapasitesine, doluluğu seyirciye göredir. Hava ve gece, maçın tarihinden ve saatinden hesaplanır; yalnızca görüntüdür, sonucu etkilemez. Pozisyonlarda kamera yaklaşır; Hareketli geçişler kapalıysa kamera, konfeti ve tribün hareketi durur.
 
 ## Menajerin dünyası (`olay.js`, ekranlar `menajer.js`)
 
