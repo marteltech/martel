@@ -9,9 +9,10 @@ const ozel = x => `<span data-trok>${esc(x)}</span>`; // özel ad: çevrilmez
 const kulupTarih = k => `<div class="item kt"><b data-trok>${esc(k.ad)}</b>${k.renk ? ` <span class="soft">${k.renk.split('-').join(', ')}</span>` : ''}<ol>${k.olay.map(o => `<li><b>${o.y === '-' ? '–' : o.y}</b><span>${OLAY[o.kod]}${o.e ? `<br><span class="soft">${OLAYAD[o.kod] || 'Kulüp:'} ${ozel(o.e)}</span>` : ''}</span></li>`).join('')}</ol></div>`;
 function takimBilgi(t) {
   const b = BASE[t], c = CLUBS[t], mer = b.p === 'Merkez', [alan, yil, rak, urun, yer, komsu] = KUNYE[b.il + '/' + (mer ? 'Merkez' : b.ad)] || [], sat = (a, x) => x ? `<div><dt>${a}</dt><dd>${x}</dd></div>` : '';
-  const kendi = KULUPLER[b.il + '/' + (mer ? 'Merkez' : b.ad)] || [], il = (KULUPLER[b.il + '/*'] || []).filter(k => !kendi.some(x => x.ad === k.ad)), ana = mer ? kendi.concat(il) : kendi, r = isAct(t) ? ranked().find(x => x.t === t) : null;
+  const kendi = KULUPLER[b.il + '/' + (mer ? 'Merkez' : b.ad)] || [], il = (KULUPLER[b.il + '/*'] || []).filter(k => !kendi.some(x => x.ad === k.ad)), ana = mer ? kendi.concat(il) : kendi, r = ranked(...where(t)).find(x => x.t === t);
   return `<div class="tbil"><h2>Takım bilgisi</h2><div class="tbas"><div class="af">${crest(c)}</div><div><h3>${N(t)}</h3><span class="soft">${c.l}</span></div></div>
   <dl>${sat('Lig', kisa(...where(t)) + (r ? ', ' + r.i + '. sırada' : ''))}${sat('Takım gücü', Math.round(strength(t)))}${sat('Ezeli rakip', b.rakip != null ? N(b.rakip) : '')}</dl>
+  ${sezonKart(t)}
   <h3 class="tb2">İlçe bilgisi</h3><dl>${sat('İl', ozel(b.il) + (mer ? ', merkez ilçe' : ''))}${sat('Nüfus', 'yaklaşık ' + sayi(b.nuf))}${sat('Yüzölçümü', alan && sayi(+alan) + ' km²')}${sat('Rakım', rak && sayi(+rak) + ' m')}${sat('İlçe olduğu yıl', yil)}${sat('Öne çıkanlar', urun && urun.split(',').join(', '))}${sat('Görülecek yerler', yer && ozel(yer.split(',').join(', ')))}${sat('Yakın ilçeler', komsu && ozel(komsu.split(',').join(', ')))}</dl>
   <h3 class="tb2">Gerçek hayatta futbol</h3>${ana.map(kulupTarih).join('') || '<p class="soft">Kaynağımızda bu ilçenin kendi kulübü için ayrı bir kayıt yok.</p>'}
   ${!mer && il.length ? `<h3 class="tb2">Şehrin kulüpleri</h3>${il.map(kulupTarih).join('')}` : ''}

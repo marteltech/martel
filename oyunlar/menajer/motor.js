@@ -65,6 +65,7 @@ function migrate(g) { const o = G; G = g; if (g.v < 3) g.P = Object.fromEntries(
   if (g.tb && g.tb[0].length < 12) { g.tb.forEach(r => r.push(0, 0, 0, 0, 0, '', 0)); if (g.week) { const e = g.tb.map(r => [...r]), ok = g.res.every(Boolean), id = act(); g.tbe = ok ? g.tier + '/' + g.gi : 'yok'; if (ok) { id.forEach(c => g.tb[c] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', 0]); g.res.forEach(w => w.forEach(addRes)); if (id.some(c => g.tb[c].slice(0, 6).join() !== e[c].slice(0, 6).join())) { id.forEach(c => g.tb[c] = e[c]); g.tbe = 'yok'; } } } } // ayrıntılı puan durumu
   if (!g.bt) { const gl = g.goal; openMeet(); G.goal = gl; if (g.week >= HAFTA()) g.bt.open = 0; }
   if (!g.tkv && g.fix.length) { gunKur(); g.tkv = 1; } // gerçek transfer takvimine geçiş
+  if (!g.week && g.fix.length) g.fix = fixOf(act()); // başlamamış sezon, iç saha ve deplasmanı dengeli yeni fikstürü alır
   menHaz(); applyOwn(g.own); G = o; return g; }
 
 // PGL üç aşamadan beşe çıktı. Eski 16 + 16 + 16 grup bozulmadan 8 + 8 + 8 + 8 + 16 olur: ilk iki aşamanın güçlü sekiz grubu üstte kalır, kendi grubun hep üsttedir. Fikstür, puan durumu ve sezon aynen sürer
@@ -122,7 +123,7 @@ const firstLeagues = (c, tier) => { const T = BASE.map(x => x.tier); if (c != nu
   return LIG.map((_, t) => chunk(T.map((x, i) => x === t ? i : -1).filter(i => i >= 0), t)); };
 const where = c => { for (let t = 0; t < LIG.length; t++) for (let g = 0; g < G.L[t].length; g++) if (G.L[t][g].includes(c)) return [t, g]; };
 // Çift devreli fikstür. Takım sayısı tekse her hafta bir takım bay geçer
-const FXC = {}, sched = n => FXC[n] || (FXC[n] = (() => { const N = n + n % 2, ids = [...Array(N).keys()], h = []; for (let r = 0; r < N - 1; r++) { const w = []; for (let i = 0; i < N / 2; i++) { const a = ids[i], b = ids[N - 1 - i]; if (a < n && b < n) w.push((r + i) % 2 ? [a, b] : [b, a]); } h.push(w); ids.splice(1, 0, ids.pop()); }
+const FXC = {}, sched = n => FXC[n] || (FXC[n] = (() => { const N = n + n % 2, ids = [...Array(N).keys()], h = []; for (let r = 0; r < N - 1; r++) { const w = []; for (let i = 0; i < N / 2; i++) { const a = ids[i], b = ids[N - 1 - i]; if (a < n && b < n) w.push((i ? i : r) % 2 ? [a, b] : [b, a]); } h.push(w); ids.splice(1, 0, ids.pop()); }
   return h.concat(h.map(w => w.map(([a, b]) => [b, a]))); })());
 const fixOf = ids => sched(ids.length).map(w => w.map(([a, b]) => [ids[a], ids[b]]));
 // Tüm grupların puanları: G.tb[kulüp] = [oynanan, galibiyet, beraberlik, mağlubiyet, attığı, yediği, iç saha: g, b, m, attığı, yediği, son beş maç, geçen haftaki sıra]

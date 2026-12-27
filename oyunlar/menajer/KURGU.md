@@ -29,6 +29,10 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 - Oyun yalnızca kulüp PGL 5'te son iki sıraya düşünce biter: bütün liglerden düşülmüştür. Kariyer özeti gösterilir, yeni kariyere başlanır. Uyarı sezon boyunca ana ekranda durur.
 - Bilgisayarın yönettiği lig dışı ilçeler yaz elemesiyle geri döner; böylece 973 ilçe hep oyundadır.
 
+## Puan durumu
+
+Her takımın altında golleri, iç saha ve deplasman karnesi ve son beş maçı yazar. Takıma dokununca sezonunun ayrıntıları açılır: karne, seri, liderle fark, sıradaki maç ve son sonuçlar.
+
 ## Menajerin dünyası (`olay.js`, ekranlar `menajer.js`)
 
 - **Olaylar:** Haftaların yarısından çoğunda bir olay çıkar; iki ya da üç seçeneğin etkisi ve varsa ihtimali önceden yazar. Bazılarının devamı gelir ya da söz verdirir. Karar vermemek ceza getirmez.
