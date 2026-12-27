@@ -68,6 +68,8 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 
 - **Kesinleşme:** Kalan maçların en kötü ve en iyi sonucunda bile değişmeyecek şampiyonluk, yükselme, play-off ve düşme puan durumunda işaretlenir (`motor.js`, `kesin`). Puan eşitliği maç bitene kadar açık sayılır.
 
+- **Kutlama gecesi:** Şampiyonluk, yükselme ve kupada tam ekran gösteri (`kutlama.js`). Kupa, kazanıldığı gece ve sezon sonunda; play-off yükselmesi final gecesinde kutlanır. Azaltılmış hareket ayarında durağan sahne gösterilir.
+
 ## Takvim
 
 - İlk sezon Ağustos 2026'da başlar (15 Ağustos ya da sonraki ilk cumartesi). Devre arasında üç hafta maç yoktur.
