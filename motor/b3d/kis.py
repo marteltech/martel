@@ -55,6 +55,10 @@ class Balon:
         r = .10 + .95 * q; k = 1 - .25 * (1 - min(1, q * 3)); s.b.scale = (r * k, r * 1.12, r * k); s.b.location = (0, -r * 1.08 - .04, -.12 * (1 - min(1, q * 4)) + r * .25 * q); s.p.location = s.b.location + Vector((-r * .42 * k, -r * .62, r * .55 * k)); s.p.scale = (r * .10, r * .05, r * .15)
 
 # ------------------------------------------------------------ oyuncular
+def sapka(ebeveyn=None, olcek=1.):
+    """ponponlu mavi bere"""
+    g = bos(ebeveyn, olcek=olcek); mv = malz('kece', '#2f7de0', olcek=.7); cevir([(.60, 0), (.585, .12), (.53, .28), (.42, .43), (.26, .54), (.05, .60), (0, .60)], mv, g, 48, .025, 16)
+    cevir([(.56, -.08), (.65, -.08), (.70, 0), (.69, .10), (.64, .16), (.56, .15)], malz('kece', '#ffd05c', olcek=.7), g, 48, .03, 24); kure(malz('kece', '#fff4e2', olcek=1.3), (0, 0, .70), .17, g, ince=24); return g
 class KardanAdam:
     KAFA = 2.86
     def __init__(s, yer=(0, 0, 0), don=0.):
@@ -66,8 +70,7 @@ class KardanAdam:
         s.bas = bos(s.kok, (0, 0, s.KAFA)); R = (.70, .65, .62); kure(k, (0, 0, 0), R, s.bas, ince=64)
         s.yuz = Yuz(s.bas, R, cizgi='#2b2436', yanak='#ff9fa8', goz_yer=(.38, .10), goz_r=.145, agiz=(-.46, .30), kalin=.027, agiz_renk='#7d2b3a', agiz_kalin=.026, yanak_dus=.37)
         s.yuva = bos(s.bas, (0, -.625, -.09)); s.delik = kure(malz('kil', '#b9cbe6'), (0, -.005, 0), (.085, .03, .085), s.yuva, ince=24)
-        s.sapka = bos(s.bas, (0, .04, .33), 1, (-.10, .06, 0)); mv = malz('kece', '#2f7de0', olcek=.7); cevir([(.60, 0), (.585, .12), (.53, .28), (.42, .43), (.26, .54), (.05, .60), (0, .60)], mv, s.sapka, 48, .025, 16)
-        cevir([(.56, -.08), (.65, -.08), (.70, 0), (.69, .10), (.64, .16), (.56, .15)], malz('kece', '#ffd05c', olcek=.7), s.sapka, 48, .03, 24); kure(malz('kece', '#fff4e2', olcek=1.3), (0, 0, .70), .17, s.sapka, ince=24)
+        s.sapka = sapka(s.bas); s.sapka.location = (0, .04, .33); s.sapka.rotation_euler = (-.10, .06, 0)
         dl = malz('tahta', '#7a4f2e', olcek=2.); el = malz('kece', '#e5484d', olcek=1.); s.kol = {}
         for y in (-1, 1): g = bos(s.kok); kure(el, (0, 0, 0), (.17, .13, .19), g); kure(el, (-y * .15, -.05, .02), (.065, .065, .10), g, (0, -y * .6, 0), 16); kure(malz('kece', '#fff4e2', olcek=1.), (0, 0, -.17), (.135, .115, .06), g, ince=24); s.kol[y] = (Boru(dl, .048, s.kok, 11), g)
         s.sp = [Boru(malz('kil', '#2b2436'), .02, s.bas, 34, False) for _ in (0, 1)]; [q.gizle(True) for q in s.sp]; s.eller(); s.atki(0)

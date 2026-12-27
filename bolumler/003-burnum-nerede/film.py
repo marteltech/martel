@@ -4,8 +4,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from kis import *
 
 # (ad, süre sn, açılış karartma, kapanış karartma); 1 ölçü = 2 sn (4/4, 120 bpm)
-PLANLAR = [('acilis', 12, 1.2, 0), ('dusus', 12, 0, 0), ('yuvar', 10, 0, 0), ('muz', 8, 0, 0), ('boru', 10, 0, 0), ('balon', 16, 0, 0),
-           ('ters', 10, 0, 0), ('tavsan', 16, 0, 0), ('takma', 10, 0, 0), ('son', 18, 0, 1.8)]
+PLANLAR = [('acilis', 12, 1.2, 0), ('dusus', 12, 0, 0), ('yuvar', 10, 0, 0), ('ara', 12, 0, 0), ('iz', 20, 0, 0), ('muz', 8, 0, 0), ('buz', 12, 0, 0), ('boru', 10, 0, 0),
+           ('kovuk', 12, 0, 0), ('can', 16, 0, 0), ('kusburun', 20, 0, 0), ('balon', 16, 0, 0), ('ters', 10, 0, 0), ('tavsan', 16, 0, 0), ('takma', 10, 0, 0), ('yedek', 16, 0, 0), ('kizak', 22, 0, 0),
+           ('kartopu', 16, 0, 0), ('kartavsan', 20, 0, 0), ('son', 18, 0, 1.0), ('bis', 12, .8, 1.6)]
 POZ = .62
 V3 = Vector; TUN = (2.15, .35, 2.15); YUVA = (7.5, -1.0); K_YER = (-2.0, -.55, 0)
 def yz(x, y=0): return yer_z(x, y)
@@ -179,4 +180,224 @@ def p_son():
         bp = V3(d) + V3((0, 0, .16 * abs(sin(t * pi * 2)) * dn + .05 * s2 * gl)); yt = .3 * s * dn; B.oynat(t, bp, -.5 + .4 * s * dn, .5 * dn + .4 * gl, .8 * (sin(t * 14) > 0) * max(dn, gl), -.2 * gl, ad((gl > .5, 0), (True, kirp(t, 11.2, 11.9))), 0)
         M.g.location = bp + V3((-.50, -.03, .46)); M.g.rotation_euler = (.95, pi, pi / 2); z = yum(13.4, 18, t); kc = yum(9.3, 9.9, t) * (1 - yum(13, 14.5, t)); k.bak((.75 - 1.2 * z + .25 * kc, -8.2 + 1.3 * kc - 8.5 * z, 2.7 + 4.8 * z - .3 * kc), (.75 + .1 * kc, 0, 1.95 - .22 * kc + .9 * z), (.9, -.8, 2.2))
     return poz
-KUR = {'acilis': p_acilis, 'dusus': p_dusus, 'yuvar': p_yuvar, 'muz': p_muz, 'boru': p_boru, 'balon': p_balon, 'ters': p_ters, 'tavsan': p_tavsan, 'takma': p_takma, 'son': p_son}
+# ------------------------------------------------------------ uzun sürüm sahneleri
+def hopla(t, a, b, n, h=.45):
+    """n zıplayışla ilerleme: (yol 0..1, yükseklik)"""
+    u = sik((t - a) / (b - a)) * n; j = min(n - 1, int(u)); f = u - j; return (j + yum(0, 1, f)) / n, h * 4 * f * (1 - f)
+def basamak(t, S, d=.22):
+    v = S[0][1]
+    for a, x in S[1:]: v = kar(v, x, yum(a, a + d, t))
+    return v
+def at(t, a, b, p, q, h):
+    """a..b arasında p'den q'ya yay çizen konum"""
+    u = sik((t - a) / (b - a)); return V3(p).lerp(V3(q), u) + V3((0, 0, h * 4 * u * (1 - u)))
+SOL0, SAG0 = V3((-1.2, -.4, 1.55)), V3((1.2, -.4, 1.55))
+
+def p_ara():   # sandıkta ve şapkanın altında burun arar
+    d, ky = dekor(); A = KardanAdam(); B = Kizilgerdan(); mini = sapka(A.bas, .42); mini.location = (0, .0, .55); k = Kamera(36, 5)
+    F = [kure(malz('kil', '#ffd05c'), (0, 0, -9), .22), yildiz(malz('kil', '#ff6f91'), (0, 0, -9), .26), kure(malz('kil', '#4fb8a8'), (0, 0, -9), .2)]; yr = V3((-1.95, -.6, .9))
+    Y = [((1.35, -1.5), .22, 2.6), ((3.7, -1.5), .2, 2.6), None]; at0 = (2.5, 3.2, 3.9)
+    def poz(t):
+        ky.oynat(t); eg = yum(1.5, 2.1, t) * (1 - yum(4.9, 5.4, t)); hl = yum(5.5, 5.9, t) * (1 - yum(8.1, 8.5, t)); li = esnek(6.0, 6.5, t) * (1 - yum(7.6, 8.0, t)); om = yum(8.5, 8.8, t) * (1 - yum(9.4, 9.8, t)); p, h = hopla(t, 10.7, 12.1, 2); x, y = 2.9 * p, -1.6 * yum(0, .5, p)
+        dn = .9 * yum(10.1, 10.6, t); A.kok.location.x, A.kok.location.y = x, y; A.kok.rotation_euler.z = dn; sg = .8 * darbe(.2, .85, t) - .8 * darbe(.85, 1.5, t)
+        A.egil(-.55 * eg, .12 * eg, h + yz(x, y), (.25 * eg, -.20 * eg, sg - .45 * eg), .25 * eg + .3 * om - .3 * (h > .05)); kz = .22 * sin(t * 15) * eg
+        A.eller(SOL0.lerp((-1.80, -.65, 1.0 + kz), eg).lerp((-.74, -.25, 3.12 + .75 * li), hl).lerp((-1.25, -.75, 2.15), om), SAG0.lerp((-1.05, -1.0, 1.15 - kz), eg).lerp((.74, -.25, 3.12 + .75 * li), hl).lerp((1.25, -.75, 2.15), om)); A.atki(t, .3 + .4 * (h > .05))
+        A.sapka.location.z = .33 + .75 * li; goster(mini, li > .03); A.ifade(goz=1.05 * kirp(t, .1, 5.3, 7.0, 9.9) + .2 * li, gul=ad((t < 5.6, -.2), (t < 8.2, .2), (t < 10, -.5), (True, .6)), ac=.35 * li, kalk=.3 + .7 * max(li, om), kas=.45 * eg, bak=(-.8 * eg + .4 * sin(t * 2.2) * om, -.7 * eg + .95 * li))
+        for i, o in enumerate(F):
+            a = at0[i]
+            if t < a: o.location = (0, 0, -9); continue
+            if Y[i]: (qx, qy), r, H = Y[i]; q = (qx, qy, yz(qx, qy) + r); o.location = at(t, a, a + .95, yr, q, H) + V3((0, 0, .45 * abs(sin(sik((t - a - .95) / .5) * pi))))
+            else: kf = V3(d) + V3((0, 0, .72)); q = (3.2, -1.0, yz(3.2, -1.) + .2); o.location = at(t, a, a + .85, yr, kf, 1.9) if t < a + .85 else at(t, a + .85, a + 1.5, kf, q, .5)
+            o.rotation_euler = (min(t - a, 1.4) * 6, 0, min(t - a, 1.4) * 4)
+        v = yum(9.2, 9.5, t) * (1 - yum(10.4, 10.7, t)); ez = darbe(4.7, 5.2, t); B.oynat(t, V3(d) - V3((0, 0, .10 * ez)), -.55 + 1.3 * yum(9.1, 9.4, t), .9 * v + .7 * darbe(4.75, 5.5, t), .9 * (v * (sin(t * 16) > 0) + darbe(4.75, 5.4, t)), .1 + .2 * v - .35 * li, kirp(t, 1.2, 3.3, 7.3, 8.7) * (1 + .2 * li))
+        q = yum(5.3, 6.1, t); k.bak((kar(-.1, .5, q), -8.8 - 1.0 * q, 2.9), (kar(-.1, .5, q), 0, 2.0 + .35 * q), (0, -.7, 2.4))
+    return poz
+
+def p_iz():   # "arkanda!": tavşan bir çıkar bir saklanır
+    d, ky = dekor(); A = KardanAdam(); B = Kizilgerdan(); yx, yy = YUVA; z0 = yz(yx, yy); yuva_delik((yx, yy, z0)); T = Tavsancik((yx, yy, z0), .72); H = havuc(); top = kure(kar_malz(), (yx, yy - .02, z0 + .34), (.60, .52, .60), ince=48); P = [Puf(16, None, (.05, .11), 5 + i, 1.8) for i in range(6)]; k = Kamera(34, 5)
+    def poz(t):
+        ky.oynat(t); p, h = hopla(t, 0, 2.6, 4); q, h2 = hopla(t, 16.4, 19.0, 4, .3); x = kar(kar(.4, 5.2, p), .2, q); y = kar(kar(-1.7, -.1, p), -1.7, q); A.kok.location.x, A.kok.location.y = x, y; A.kok.rotation_euler.z = basamak(t, [(0, .85), (2.7, .25), (16.1, -.95)], .4)
+        L = basamak(t, [(0, 0), (3.0, -.95), (4.9, .85), (6.5, -.95), (9.1, .85), (10.4, 0), (11.4, -.95), (13.1, .85), (15.9, 0)]); yk = yum(13.5, 14.2, t) * (1 - yum(15.2, 15.6, t)); om = yum(15.2, 15.5, t) * (1 - yum(16.0, 16.3, t))
+        A.egil(.30 * yk, .10 * yk, max(h, h2) + yz(x, y), (.20 * yk - .20 * darbe(10.4, 11.5, t), .10 * yk, L), .25 * om - .25 * (max(h, h2) > .05)); A.eller(SOL0.lerp((-1.2, -.7, 2.2), om), SAG0.lerp((1.2, -.7, 2.2), om)); A.atki(t, .3 + .4 * (max(h, h2) > .05))
+        A.ifade(goz=1.05 * kirp(t, 2.8, 5.9, 10.2, 14.3, 14.7, 15.1), gul=ad((t < 9, .1), (t < 13, -.1), (t < 15.2, 0), (True, -.6)), kalk=.4 + .5 * max(om, yk), kas=.5 * (t > 16.2), bak=(.75 * L, .9 * darbe(10.4, 11.5, t) - .6 * yk - .35 * (L > .5)), ac=.0)
+        tx = [(3.4, 3.75, 4.72, 4.92), (7.0, 7.35, 8.92, 9.12), (11.8, 12.2, 98, 99)]; g = max(esnek(a, b, t) * (1 - yum(c, e, t)) for a, b, c, e in tx); kamu = 13.08 < t < 18.2; goster(top, kamu)
+        T.kok.location = (yx, yy + (.10 if not kamu else 0), z0 - 1.95 + 1.72 * g); oy = (3.8 < t < 4.7) + (7.6 < t < 8.9) + (12.3 < t < 13.05); T.kok.rotation_euler = (0, 0, -.25)
+        tak = 7.6 < t < 8.85; goster(T.brn, not tak); T.poz((0, .22 * sin(t * 9) * oy, .3 * sin(t * 4.5) * oy), goz=ad((3.8 < t < 4.6, 0), (True, 1.1 * kirp(t, 7.5, 18.6, 19.3))), gul=1, ac=.35 * oy, kalk=.7, bak=(-.8 * (not 18.8 < t) , .1)); T.kulak(t, 1, .08 + .14 * oy); hy = V3((.48, -.45, .85)); T.eller(V3((-.46, -.25, 1.0 + .12 * sin(t * 9) * oy)), hy + V3((0, .04, .05))); bpy.context.view_layer.update()
+        if kamu: H.matrix_world = Matrix.Translation((yx - .10, yy - .50, z0 + .42)) @ Matrix.Rotation(-.55, 4, 'Z') @ Matrix.Scale(.8, 4)
+        elif tak: H.matrix_world = T.yuva.matrix_world.copy()
+        else: H.matrix_world = T.kok.matrix_world @ Matrix.Translation(hy) @ Matrix.Rotation(-pi / 2 - .1, 4, 'X')
+        for q_, a in zip(P, (3.45, 4.85, 7.05, 9.05, 13.08, 18.2)): q_.oynat(t - a, (yx, yy, z0 + .35))
+        bp = A.sapka.matrix_world @ V3((0, 0, .85)); gr = (3.6 < t < 4.8) + (7.2 < t < 9.0) + (12.2 < t < 13.0); hy2 = max(yum(9.9, 10.1, t) * (1 - yum(11.3, 11.5, t)), gr); yz_ = yum(15.2, 15.5, t)
+        B.oynat(t, bp, .85 * (t < 15.3) - .3 * yz_, .8 * hy2 + .9 * (max(h, h2) > .1) * .6, .9 * hy2 * (sin(t * 17) > 0), .22 * hy2 + .55 * yz_ * (1 - yum(16.4, 16.8, t)), kirp(t, 6.0, 14.1) * (1 - .9 * yz_ * (t < 16.4)))
+        w = yum(12.9, 13.9, t); v = yum(17.6, 18.6, t); g0 = 1 - yum(1.6, 3.0, t); k.bak((6.3 + .3 * w + .9 * v - 2.2 * g0, -10.2 + .5 * w + 3.3 * v - 1.6 * g0, 1.3 - .5 * v + .9 * g0), (5.9 + .3 * w + 1.0 * v - 2.4 * g0, -.5, .35 - .25 * w - .95 * v + 1.0 * g0), (yx - 1.0, yy, z0 + .8))
+    return poz
+
+def p_buz():   # buz burun güneşte erir
+    d, ky, A, B, k = deneme(35, .65); m = malz('parlak', '#5cc0ff')
+    def sarkit(e=None): g = bos(e); c = bos(g, (0, .05, 0), 1, (pi / 2, 0, 0)); cevir([(.0, -.02), (.13, 0), (.135, .10), (.105, .24), (.115, .34), (.08, .50), (.085, .58), (.045, .76), (0, .98)], m, c, 24); return g, c
+    N, c1 = sarkit(A.yuva); N2, c2 = sarkit(); DM = [5.2, 6.0, 6.7, 7.3, 7.8, 8.2, 8.55, 8.85, 9.1, 9.35, 9.9]; DL = [kure(m, (0, 0, -9), (.08, .08, .12), ince=16) for _ in DM]; gn = kure(malz('isik', '#ffd75e', guc=2.4), (15, 60, 0), 3.4, ince=48); isn = [kutu(malz('isik', '#ffe79a', guc=1.6), (0, 0, 0), (.7, .2, 1.7)) for _ in range(10)]; P1 = Puf(10, [malz('parlak', '#ffffff')], (.03, .05), 3, 1.3)
+    def poz(t):
+        ky.oynat(t); tak, son = 1.05, 9.9; on = tak < t < son; goster(N, on); goster(N2, t <= tak); goster(A.delik, not on); q = yum(4.9, 9.9, t) ** .8; c1.scale = (1 - .55 * q, 1 - .55 * q, 1 - .90 * q); N.rotation_euler = (yayla(t, tak), 0, 0); gur = yum(1.5, 1.9, t) * (1 - yum(5.2, 5.7, t)); tl = yum(6.0, 6.4, t) * (1 - yum(9.9, 10.2, t)); uz = yum(10.3, 10.9, t)
+        A.egil(.05 * sin(t * 6) * gur, .06 * uz, 0, (-.16 * gur + .12 * tl + .18 * uz, .12 * sin(t * 3) * gur, .22 * sin(t * 2.2) * gur), -.25 * gur + .35 * uz); el = al_tak(t, .25, 1., .65); A.eller(el.lerp((-.80, -1.25, 1.95 + .06 * sin(t * 12)), tl).lerp((-.75, -.85, 1.75), uz), SAG0.lerp((.95, -.35, 1.75), gur).lerp((.20, -1.45, 1.90 - .06 * sin(t * 12)), tl).lerp((.75, -.85, 1.75), uz)); A.atki(t)
+        A.ifade(goz=1.05 * kirp(t, 1.2, 5.35, 10.1, 10.5, 11.4) * (1 - .3 * gur), gul=ad((t < 5.3, .3 + .7 * gur), (t < 10, -.3), (True, -.8)), ac=.45 * tl * (sin(t * 5) > -.3) + .2 * gur, kalk=.35 + .6 * max(gur, tl), kas=.8 * uz, bak=(-.9 * (t < .5) + .5 * darbe(4.6, 5.3, t), -.95 * tl - .8 * uz + .4 * darbe(4.6, 5.3, t)), sasi=1 if 5.3 < t < 9.9 else 0)
+        if t <= tak: N2.location = A.kok.matrix_world @ el + V3((.10, .10, .12)); N2.rotation_euler = (0, 0, .5)
+        A.burun_yeri(); uc = A.yuva.matrix_world @ V3((0, .05 - .98 * (1 - .90 * q), -.05))
+        for i, (o, a) in enumerate(zip(DL, DM)):
+            x = t - a; o.location = (uc if x < 0 else o['p'] if 'p' in o else uc) if x > -.25 else (0, 0, -9)
+            u = min(max(0., (t - a)), 1); fr = .05 - .98 * (1 - .90 * yum(4.9, 9.9, a) ** .8); b0 = A.yuva.matrix_world @ V3((0, fr, -.06)); o.location = b0 - V3((0, 0, 4.9 * u * u)) if -.3 < x < .75 else (0, 0, -9); o.scale = V3((.08, .08, .12)) * max(.01, min(1, (x + .3) / .3))
+        gz = kar(3, 17.5, yum(3.6, 5.0, t)); gn.location.z = gz
+        for i, o in enumerate(isn): a = i * pi / 5 + t * .5; o.location = (15 + 5.0 * sin(a), 60, gz + 5.0 * cos(a)); o.rotation_euler = (0, a, 0)
+        P1.oynat(t - tak - .1, A.burun_yeri() + V3((.5, -.6, 0)), True); us = darbe(1.6, 3.6, t); B.oynat(t, V3(d) + V3((.012 * sin(t * 50) * us, 0, 0)), -.6, .15 * us + .5 * darbe(9.9, 10.6, t), .6 * (2.2 < t < 3.2) * (sin(t * 20) > 0), .1 + .25 * tl, kirp(t, 1., 4.2, 7.1, 10.8))
+        z = yum(5.0, 6.4, t); k.bak((.55 - .1 * z, -8.3 + 1.7 * z, 2.7), (.65 - .30 * z, 0, 2.75 - .35 * z), (.2, -.8, 2.6))
+    return poz
+
+def p_kovuk():   # tavşan bir türlü ısıramaz
+    dekor(False); yx, yy = YUVA; z0 = yz(yx, yy); yuva_delik((yx, yy, z0)); T = Tavsancik((yx, yy, z0), .72); H = havuc(); ky = KarYagisi(tohum=5); kt = kure(kar_malz(), (0, 0, -9), (.46, .42, .26), ince=48); P1, P2, P3 = Puf(18, None, (.05, .1), 5, 1.7), Puf(30, None, (.05, .13), 8, 2.4), Puf(18, None, (.05, .1), 6, 1.8); k = Kamera(36, 5)
+    def poz(t):
+        ky.oynat(t); g = esnek(.2, .7, t); dal = yum(10.95, 11.3, t) ** 2; irk = darbe(3.4, 3.9, t); T.kok.location = (yx, yy + .10, z0 - 1.95 + 1.72 * g + .35 * irk - 2.3 * dal); ye = max(yum(2.2, 3.0, t) * (1 - yum(3.4, 3.5, t)), yum(5.2, 5.9, t) * (1 - yum(6.35, 6.5, t)), yum(9.8, 10.3, t) * (1 - yum(10.7, 10.9, t))); sev = yum(.9, 1.2, t) * (1 - yum(2.0, 2.3, t)); sak = yum(3.5, 3.8, t) * (1 - yum(4.9, 5.2, t)); sil = 8.6 < t < 9.4
+        bk = 1.0 * darbe(3.8, 4.4, t) - 1.0 * darbe(4.4, 5.0, t); T.poz((-.12 * ye + .35 * yum(10.45, 10.8, t), .18 * sin(t * 6) * sev, .7 * bk + .6 * sin(t * 38) * sil), goz=ad((1.0 < t < 2.0, 0), (2.4 < t < 3.38, 0), (5.4 < t < 6.36, 0), (sil, 0), (9.9 < t < 10.5, 0), (True, (1.1 + .25 * sak) * kirp(t, 6.9, 7.6, 7.85, 9.6))), gul=ad((t < 3.4, 1), (t < 5.1, -.1), (t < 6.4, 1), (t < 9.4, -.25), (t < 10.5, 1), (True, -.2)), ac=max(.95 * ye, .5 * irk, .5 * yum(10.5, 10.7, t)), kalk=.5 + .5 * sak, kas=.35 * (6.5 < t < 9.4), bak=(bk, -.9 * (t > 10.5))); T.dis.hide_render = ye > .5; T.kulak(t, kar(1, .25, yum(6.38, 6.6, t) * (1 - yum(8.6, 8.8, t))) - .3 * sak, .07 + .15 * sev + .3 * sil)
+        hy = V3((.40, -.50, .78)).lerp((.10, -.52, 1.02), sev).lerp((.04, -.66, .36), ye).lerp((.46, -.20, .60), sak); T.eller(V3((-.36, -.36, .70)).lerp(hy + V3((-.14, .02, .05)), max(sev, ye)), hy + V3((.13, .04, .06)) if t < 10.45 else V3((.30, -.5, .9))); bpy.context.view_layer.update(); M = T.kok.matrix_world @ Matrix.Translation(hy) @ Matrix.Rotation(-pi / 2 - .12, 4, 'X') @ Matrix.Rotation(.35 * sev, 4, 'Y') @ Matrix.Scale(1.1, 4)
+        x = t - 10.45
+        if x > 0: M = Matrix.Translation((0, .25 * min(x, .4), 1.6 * x - 7.5 * x * x)) @ M
+        H.matrix_world = M; w = T.b.matrix_world; ust = w @ V3((0, -.02, .44)); u = sik((t - 6.05) / .33) ** 2; kt.location = V3((yx, yy, z0 + 5)).lerp(ust, u) if 6.05 < t < 8.95 else V3((0, 0, -9)); kt.rotation_euler = T.b.rotation_euler; kt.scale = V3((.46, .42, .26)) * (1 - .9 * yum(8.7, 8.95, t))
+        P1.oynat(t - .3, (yx, yy, z0 + .2)); P2.oynat(t - 8.75, ust); P3.oynat(t - 11.15, (yx, yy, z0 + .2)); s = darbe(3.38, 3.8, t) + darbe(6.35, 6.7, t); k.bak((yx + .2, -5.6 + .5 * yum(6.5, 8, t), z0 + 1.55), (yx, -.6, z0 + .82), (yx, yy - .2, z0 + .8), .03 * sin(t * 45) * s)
+    return poz
+
+def p_kusburun():   # kuş burun olur... hapşuu!
+    d, ky, A, B, k = deneme(35, .6); mx, my = 3.5, -1.4; mz = yz(mx, my); tm = kure(kar_malz(), (mx, my, mz + .02), (.62, .55, .42), ince=48); kp = kure(kar_malz(), (0, -.02, .27), (.20, .19, .10), B.g, ince=24); P1, P2, P3 = Puf(40, None, (.04, .1), 5, 4.2), Puf(20, None, (.05, .12), 6, 2.2), Puf(14, None, (.03, .07), 7, 1.5); ty = Puf(8, [malz('kece', '#8a6248'), malz('kece', '#ff6a3d')], (.04, .07), 9, 1.6)
+    def poz(t):
+        ky.oynat(t); hp = 11.2; ko = t > 2.9; bu = 2.9 < t < hp; goster(A.delik, not bu); gur = yum(3.1, 3.5, t) * (1 - yum(6.3, 6.7, t)); nf = max(.45 * darbe(7.2, 8.0, t), .7 * darbe(8.3, 9.3, t), yum(9.7, 10.9, t) * (1 - yum(hp - .04, hp + .08, t))); pt = yum(hp - .04, hp + .1, t) * (1 - yum(11.8, 12.4, t)); om = yum(17.6, 17.9, t) * (1 - yum(19.0, 19.4, t)); yw = .28 * sin((t - 3.1) * 2.4) * gur
+        uz0 = 1 - yum(1.4, 2.0, t); A.egil(.05 * sin(t * 4.8) * gur, .28 * pt - .10 * nf, 0, (-.32 * nf + .30 * pt + .15 * uz0 - .10 * gur, .10 * sin(t * 4.8) * gur, yw), -.7 * nf + .6 * pt + .25 * uz0 + .3 * om); A.sapka.location.z = .33 + .55 * darbe(hp, 11.9, t); bg = max(gur * .0, nf)
+        A.eller(SOL0.lerp((-1.05, -.45, 1.9 + .15 * sin(t * 4.8)), gur).lerp((-1.35, -.2, 2.3), bg).lerp((-1.2, .25, 1.5), pt).lerp((-1.2, -.7, 2.15), om), SAG0.lerp((1.05, -.45, 1.9 - .15 * sin(t * 4.8)), gur).lerp((1.35, -.2, 2.3), bg).lerp((1.2, .25, 1.5), pt).lerp((1.2, -.7, 2.15), om)); A.atki(t, .3 + .8 * pt)
+        gz = ad((t < 6.4, 1.05 * kirp(t, .5, 2.4, 3.0) * (1 - .3 * gur)), (nf > .55 or hp - .1 < t < 11.75, 0), (6.8 < t < hp, .75), (True, 1.1 * kirp(t, 12.6, 14.9, 17.3))); sr = 4.0 < t < 6.2; A.ifade(goz=gz, gul=ad((t < 1.5, -.6), (t < 6.4, .9), (t < hp, .0), (t < 11.9, .3), (t < 14.3, -.2), (True, .55)), ac=ad((sr, .45 * abs(sin(t * pi * 2))), (t < 6.4, .0), (t < hp, .75 * nf), (t < 11.75, 1.), (t < 13, .35), (True, .15 * om)), kalk=.4 + .5 * max(nf, gur, pt), kas=.5 * uz0 + .4 * (6.8 < t < hp), bak=ad((t < 1.4, (0, -.8)), (t < 3, (.8, .1)), (t < 6.4, (0, -.1)), (t < hp, (0, -.3)), (t < 17, (.9, -.5)), (True, (.7, 0))), sasi=1 if 6.5 < t < hp else 0)
+        n = A.burun_yeri(); dn = .6 + yw; nb = n + onu(dn, .19, -.24); fb = V3(d); mp = V3((mx, my, mz + .22)); us = V3((mx, my, mz + .40)); goster(kp, 14.15 < t < 15.75); gd = darbe(6.5, 7.3, t) + darbe(7.9, 8.4, t)
+        if t < 1.7: p, dd, uc, eg = fb + V3((0, 0, .14 * abs(sin(t * 7)) * (.4 < t < 1.5))), -.6, .6 * (.4 < t < 1.5), .1
+        elif t < 2.9: u = yum(1.7, 2.9, t); p, dd, uc, eg = fb.lerp(nb, u) + V3((0, -.9 * sin(pi * u), .5 * sin(pi * u))), kar(-.6, dn, u), 1, .1
+        elif t < hp: p, dd, uc, eg = nb, dn + .30 * sin(t * 30) * gd, .35 * gd + .9 * yum(10.0, 10.3, t), -.15 * gd
+        elif t < 12.2: u = (t - hp) / 1.0; p, dd, uc, eg = at(t, hp, 12.2, nb, mp, 1.0) + V3((0, -.8 * sin(pi * u), 0)), dn, 1, 2.55 + 4 * pi * u - 4 * pi
+        elif t < 14.15: p, dd, uc, eg = mp, .9, .8 * (sin(t * 5) > .3), 2.55 + .16 * sin(t * 22) * (t > 12.9)
+        elif t < 16.2: u = yum(14.15, 14.5, t); p, dd, uc, eg = mp.lerp(us, u) + V3((0, 0, .5 * sin(pi * u))), -.3 + .7 * sin(t * 40) * (15.3 < t < 15.9), .6 * (15.3 < t < 15.9), 2.55 * (1 - u) + .15 * sin(t * 6)
+        elif t < 17.2: u = yum(16.2, 17.2, t); p, dd, uc, eg = us.lerp(fb, u) + V3((0, 0, .5 * sin(pi * u))), -.4, 1, .1
+        else: p, dd, uc, eg = fb, -.55 + .55 * sin((t - 17.4) * 10) * (17.4 < t < 19.0), .4 * (17.4 < t < 19.0), 0
+        B.oynat(t, p, dd, uc, .9 * ((sr or .5 < t < 1.4 or 17.4 < t < 19) and sin(t * 14) > 0 or 10.2 < t < 11.6), eg, (0 if 2.9 < t < 0 else 1.0 + .25 * (10.0 < t < hp)) * kirp(t, 3.2, 14.7, 15.1)); tm.scale = (.62 + .05 * yayla(t, 12.2, .6, 1), .55, .42 - .06 * yayla(t, 12.2, .6, 1))
+        P1.oynat(t - hp, n + onu(.6, .5), True); P2.oynat(t - 12.2, (mx, my, mz + .4)); P3.oynat(t - 15.6, us + V3((0, 0, .5))); ty.oynat(t - hp - .05, n + onu(.6, .8), True)
+        z = yum(8.2, 10.8, t); w = yum(hp, 12.1, t); v = yum(16.2, 17.4, t); r = w * (1 - .75 * v); k.bak((.5 + 1.5 * r, kar(-7.0, -5.8, z) - 3.0 * w + 1.2 * v, 2.75 - .1 * r), (.40 + 1.7 * r + .1 * v, 0, 2.45 - 1.25 * r), (.3 + 2.5 * r, -.9, 2.5 - 1.5 * r), .05 * sin(t * 50) * darbe(hp - .05, 11.8, t))
+    return poz
+
+def p_kizak():   # üçü bir arada kızakla kayar
+    d, ky = dekor(False); U = bos(None); A = KardanAdam(don=.9); T = Tavsancik((0, 0, 0), .85); B = Kizilgerdan(); N = havuc(A.yuva, isirik=True); A.delik.hide_render = True; KE = bos(None)
+    for o in (A.kok, T.kok): o.parent = U
+    for q in ky.L: q[0].parent = KE
+    mt = malz('tahta', '#c0503a', olcek=1.2, yon='X'); ks = bos(U); [kutu(mt, (.35, y, .30), (4.0, .42, .09), ks, pah=.03) for y in (-.46, 0, .46)]; mr = malz('parlak', '#ffbe2e')
+    for y in (-.52, .52): Boru(mr, .06, ks, 14).nokta([(-1.6 + .3 * i, y, .07) for i in range(12)] + [(2.15, y, .20), (2.35, y, .48)]); [kutu(mt, (x, y, .18), (.12, .10, .24), ks) for x in (-1.1, .3, 1.6)]
+    TP = [9., 15., 21.]; [kure(kar_malz(), (x, -1.0, yz(x, -1.) - .10), (1.3, 1.5, .55), ince=48) for x in TP]; X1 = 26.6; zb = yz(X1, -1.); yg = kure(kar_malz(), (X1 + .3, -1.0, zb), (2.5, 1.7, 1.55), ince=64); [cam(i, (x, y, yz(x, y) - .1), q) for i, (x, y, q) in enumerate(((13.0, 3.6, 1.1), (18.5, 4.2, 1.3), (22.5, 6.2, 1.4), (25.5, 4.4, 1.2), (30.5, 4.0, 1.4), (33, 7.5, 1.6)))]; hb = sapka(T.b, .72); hb.location = (0, .04, .36); hb.rotation_euler = (-.22, .06, 0)
+    P1 = Puf(60, None, (.08, .26), 9, 4.6); PT = [Puf(20, None, (.05, .13), 11 + i, 2.6) for i in range(3)]; IZ = [kure(kar_malz(), (0, 0, -9), .1, ince=12) for _ in range(18)]; k = Kamera(34, 5); C = 13.3
+    def xt(t): return -.4 + (0 if t < 2.8 else 1.5 * .333 * (t - 2.8) ** 2 if t < 5.8 else 4.5 + 3.0 * (t - 5.8))
+    TT = [5.8 + (x + .4 - 4.5) / 3.0 for x in TP]
+    def poz(t):
+        cr = t >= C; x = min(xt(t), X1); y = -1.0; h = 0; uc = 0; po = (0, 0)
+        for a in TT:
+            u = (t - a + .10) / .95
+            if 0 < u < 1: h = 1.0 * 4 * u * (1 - u); uc = sin(pi * u)
+        e = (yz(x + .8, y) - yz(x - .8, y)) / 1.6; z = (yz(x + .8, y) + yz(x - .8, y)) / 2; sl = .10 * sin(t * 5.2) * yum(.8, 1.2, t) * (1 - yum(2.6, 2.9, t)); U.location = (x + 1.6 * sl, y, z + h); U.rotation_euler = (0, -math.atan(e) - .20 * uc * cos(t * 3) + sl * .3, 0); goster(ks, not cr); hz = yum(3.2, 5.5, t) * (not cr); ky.oynat(t); KE.location = (x + 1, 0, min(0, z))
+        for i, o in enumerate(IZ): u = (t * 2.2 + i / 18 * 3) % 1; o.location = (x - 1.6 - 1.8 * u - .2 * (i % 3), y - .55 + 1.1 * (i % 2) - .3 * u, z + .1 + .9 * u * (1 - u) * 2 * (.5 + (i % 4) * .25)); o.scale = (max(.001, .13 * (1 - u) * hz * (h < .1)),) * 3
+        bpy.context.view_layer.update(); gl = yum(18.4, 18.8, t); c1, c2, c3 = esnek(14.8, 15.3, t), esnek(15.6, 16.1, t), esnek(16.4, 16.9, t); s2 = sin(t * 18)
+        if not cr:
+            hh = .55 * uc; A.kok.location.x, A.kok.location.y = -.45, 0; A.egil(-.18 * hz + .05 * sin(t * 7) * hz, .10 * hz, .30 + hh, (-.12 * hz, 0, .15 * sin(t * 2) * (1 - hz)), -.25 * uc + .1 * abs(sin(t * 9)) * hz); q = .18 * sin(t * 11); el = max(hz, uc); A.eller(SOL0.lerp((-1.0, -.45, 3.1 + q), el), SAG0.lerp((1.0, -.45, 3.1 - q), el)); A.sapka.location.z = .33 + .35 * uc; goster(A.sapka, True); goster(hb, False)
+            T.kok.location = (1.35, -.05, .36 + hh * 1.7); T.kok.rotation_euler = (0, 0, .95); T.poz((-.10 * hz, 0, -.8 * darbe(.4, 1.6, t)), goz=1.15 * kirp(t, 1.9, 6.6, 10.4), gul=1, ac=.6 * hz + .3 * uc, kalk=.9, bak=(0, 0)); T.kulak(t, 1 - .55 * hz, .10 + .15 * hz); T.eller(V3((-.36, -.36, .6)).lerp((-.55, -.25, 1.25), hz), V3((.36, -.36, .6)).lerp((.55, -.25, 1.25), hz))
+        else:
+            U.location = (X1, y, zb); U.rotation_euler = (0, 0, 0); A.kok.location.x, A.kok.location.y = .0, 0; A.kok.rotation_euler.z = .15; A.egil(.05 * s2 * gl, 0, -3.3 + 2.35 * c1, (-.20 * gl, 0, .8 * darbe(16.2, 17.4, t) - .8 * darbe(17.3, 18.3, t)), 0); A.eller((-.95, -.55, 2.55 + .15 * gl * s2), (.95, -.55, 2.55 - .15 * gl * s2)); goster(A.sapka, False)
+            T.kok.location = (1.75, -.35, -2.1 + 2.35 * c2); T.kok.rotation_euler = (0, 0, -.25); T.poz((-.2 * gl, .06 * s2 * gl, -.6 * darbe(16.9, 18.2, t)), goz=0 if gl > .5 else 1.15 * kirp(t, 16.2, 17.0), gul=1 if gl > .1 else .2, ac=(.5 + .2 * s2) * gl, kalk=.8, bak=(-.8 * darbe(16.9, 18.3, t), 0)); T.kulak(t, .55, .06 + .1 * gl); T.eller((-.5, -.35, .95), (.5, -.35, .95)); goster(hb, True)
+        A.atki(t, .3 + 1.4 * hz); A.ifade(goz=0 if gl > .5 else 1.15 * kirp(t, 1.4, 4.9, 8.9, 15.5, 16.0), gul=1 if not cr or gl > .1 else .1, ac=max(.75 * hz, .5 * uc, (.55 + .25 * s2) * gl), kalk=.8, bak=(.6 * (t < 2.6) + .8 * darbe(16.2, 17.4, t) - .8 * darbe(17.3, 18.3, t), -.2)); bpy.context.view_layer.update()
+        bp = V3((X1 - 1.75, y - .75, zb + .95 - 1.6 * (1 - c3))) if cr else A.sapka.matrix_world @ V3((0, 0, .85)) + V3((0, 0, .5 * uc)); B.oynat(t, bp, .9 if not cr else .25, .55 * hz + .5 * gl + .6 * darbe(16.4, 17, t), .8 * (sin(t * 13) > 0) * max(hz, gl), -.15 * gl, 0 if gl > .5 else kirp(t, 2.2, 7.4, 17.2)); P1.oynat(t - C, (X1, y - .8, zb + .9))
+        for q, a, xx in zip(PT, TT, TP): q.oynat(t - a - .85, (xx + 2.4, y - .6, yz(xx + 2.4, y) + .1))
+        yg.scale = (2.5, 1.7, 1.55 - .15 * yayla(t, C, .8, 1)); w = yum(2.6, 5.5, t); v = yum(C - .2, 14.6, t); cx = kar(x + .5 + .9 * w, X1 + .1, v); cz = kar(z, zb, v); k.bak((cx + .8 * (1 - v), kar(-11.4 - .6 * w, -8.0, v), cz + 2.6), (cx, -.6, cz + kar(2.35, 1.75, v) + .25 * h), (cx if cr else x - .3, -1.8, cz + 2.2), .06 * sin(t * 50) * darbe(C, 14.0, t))
+    return poz
+
+def kalpler(n=5): return [ag(*kalp_ag(), malz('kil', c)) for c in ('#ff5c7a', '#ff8fa3', '#ff5c7a', '#ffb3c0', '#ff8fa3')[:n]]
+def kalp_oynat(K, t, a, yer, boy=.18):
+    for i, o in enumerate(K): x = sik((t - a - .35 * i) / 2.4); o.location = V3(yer) + V3((-.5 + .28 * i + .12 * sin(t * 3 + i), 0, 1.7 * x + .2 * (i % 2))); o.scale = (.001 + boy * sin(pi * x),) * 3; o.rotation_euler = (0, .2 * sin(t * 2 + i), 0)
+
+def p_can():   # susmayan çıngırak burun
+    d, ky, A, B, k = deneme(38, .65); m = malz('parlak', '#ffbe2e')
+    def cingirak(e=None):
+        g = bos(e); s = bos(g, (0, -.14, .06)); cevir([(0, .02), (.05, .02), (.13, -.03), (.18, -.14), (.20, -.27), (.29, -.40), (.29, -.43), (.25, -.42), (.12, -.30), (0, -.28)], m, s, 36); kure(malz('parlak', '#d9822b'), (0, 0, -.44), .075, s, ince=20); kure(m, (0, .02, .03), (.07, .10, .06), s, ince=20); return g, s
+    N, s1 = cingirak(A.yuva); N2, s2 = cingirak(); P1 = Puf(12, [malz('parlak', c) for c in ('#ffd23f', '#ffffff')], (.03, .06), 4, 1.5)
+    def poz(t):
+        ky.oynat(t); tak, at_ = 1.05, 13.2; on = tak < t < at_; goster(N, on); goster(N2, not on); goster(A.delik, not on); dns = yum(2.2, 2.6, t) * (1 - yum(5.8, 6.3, t)); tut = max(yum(7.5, 7.7, t) * (1 - yum(8.5, 8.6, t)), yum(9.5, 9.7, t) * (1 - yum(10.5, 10.7, t))); sil = yum(12.1, 12.3, t) * (1 - yum(13.2, 13.4, t)); s = sin(t * pi * 2); hz = max(dns, .55 * (6.2 < t < 7.5), .9 * (8.6 < t < 9.6), .7 * darbe(11.3, 12.0, t), .5 * darbe(1.05, 1.9, t), sil) * (1 - tut)
+        s1.rotation_euler = (.35 * hz * sin(t * 21), .75 * hz * sin(t * 4 * pi), 0); dr = .5 * sin(t * 26) * sil
+        A.egil(.14 * s * dns, .05 * tut, .14 * abs(s) * dns, (.18 * tut, .14 * s * dns, dr), .2 * abs(cos(t * pi * 2)) * dns); el = al_tak(t, .25, 1., .65); tp = V3((-.16, -1.08, 2.62)); tq = V3((.16, -1.08, 2.62)); pr = yum(10.8, 11.1, t) * (1 - yum(12.0, 12.2, t))
+        A.eller(el.lerp((-1.1, -.45, 2.4 + .3 * s), dns).lerp(tp, tut).lerp((-1.35, -.3, 1.95), pr), SAG0.lerp((1.1, -.45, 2.4 - .3 * s), dns).lerp(tq, tut).lerp((1.35, -.3, 1.95), pr)); A.atki(t, .3 + .4 * max(dns, sil))
+        A.ifade(goz=ad((3.0 < t < 5.6, 0), (sil > .3, 0), (True, 1.1 * kirp(t, 1.2, 6.8, 8.0, 10.0, 14.6))) + .15 * pr, gul=ad((t < 6, .4 + .6 * dns), (t < 13.3, -.25), (True, .8 * yum(14.2, 14.7, t))), ac=ad((dns > .3, .35 * abs(s)), (8.6 < t < 9.5, .4), (True, 0)), kalk=.4 + .5 * max(dns, pr), kas=.5 * (6.3 < t < 10.6), bak=((-.9 if t < .5 else .9 if t > 13.4 else .8 * sin(t * 5) * pr), -.9 * (6.2 < t < 12)), sasi=1 if 6.2 < t < 12 else 0)
+        if t <= tak: N2.location = A.kok.matrix_world @ el + V3((.12, .1, .35)); N2.rotation_euler = (0, 0, .5); s2.rotation_euler = (0, .4 * sin(t * 18), 0)
+        kf = V3(d) + V3((0, .14, .46)); x = t - 14.05
+        if t >= at_: u = sik((t - at_) / .85); N2.location = at(t, at_, 14.05, A.burun_yeri(), kf, 1.1) + V3((.05 * sin(t * 30) * (x > 0) * math.exp(-1.2 * max(0, x)), 0, 0)); N2.rotation_euler = (0, 2 * pi * u, 0); s2.rotation_euler = (0, .45 * sin(t * 4 * pi) * math.exp(-.8 * max(0, x)), 0); N2.scale = (1 + .12 * u,) * 3
+        ku = (6.4 < t < 7.5) or (8.6 < t < 9.5) or (sil > .3); tt_ = V3(d) + V3((0, 0, .10 * abs(s) * dns)); B.oynat(t, tt_, -.55 + .4 * s * dns, .55 * dns if not ku else 1.0, .8 * dns * (s > 0) + .6 * ku, .35 * ku, kirp(t, 2., 7.9, 10.2) * (1 - .9 * ku)); B.g.scale = (1 - .15 * (x > 0),) * 3; P1.oynat(t - 14.05, kf, True)
+        w = yum(13.2, 14.2, t); k.bak((.45 + .75 * w, -7.0 - .3 * w, 2.75), (.35 + .65 * w, 0, 2.4 + .1 * w), (.2 + 1.5 * w, -.6 * (1 - w), 2.6))
+    return poz
+
+def p_yedek():   # sandıkta baştan beri yedek havuç varmış
+    d, ky = dekor(); A = KardanAdam(don=.3); T = Tavsancik((2.35, -1.35, 0), .85); B = Kizilgerdan(); N = havuc(A.yuva, isirik=True); goster(A.delik, False); H = havuc(yaprak=True, olcek=1.45); K = kalpler(); P1 = Puf(16, [malz('parlak', c) for c in ('#ffd23f', '#ffffff')], (.03, .06), 4, 1.7); P2 = Puf(18, None, (.05, .11), 6, 1.8); k = Kamera(35, 5)
+    def poz(t):
+        ky.oynat(t); eg = yum(2.4, 2.9, t) * (1 - yum(4.7, 5.0, t)); tj = yum(4.8, 5.2, t) * (1 - yum(7.0, 7.4, t)); ind = yum(7.0, 7.4, t) * (1 - yum(11.0, 11.4, t)); dk = yum(7.6, 7.9, t) * (1 - yum(8.5, 8.8, t)); gl = yum(10.0, 10.4, t) * (1 - yum(11.0, 11.3, t)); ver = yum(11.1, 11.6, t) * (1 - yum(12.3, 12.8, t)); sv = yum(12.8, 13.2, t); s = sin(t * pi * 2); dn = kar(.3, .75, yum(11.0, 11.5, t)) + .15 * yum(1, 1.4, t); A.kok.rotation_euler.z = dn; kz = .22 * sin(t * 15) * eg
+        A.egil(-.55 * eg + .10 * s * sv + .22 * ver, .12 * eg + .25 * ver, .12 * abs(s) * sv, (.25 * eg + .16 * ver - .15 * gl, -.20 * eg, .35 * darbe(1.0, 2.4, t) - .45 * eg - .55 * ind * (1 - yum(8.6, 8.8, t))), .25 * eg + .08 * abs(sin(t * 12)) * gl)
+        el = SOL0.lerp((-1.85, -.35, 1.0 + kz), eg).lerp((-1.15, -.55, 2.95), tj).lerp((-1.15, -.9, 2.15), ind).lerp((.55, -1.6, 1.55), ver).lerp((-1.0, -.45, 2.7 + .2 * s), sv); er = SAG0.lerp((.25, -.95, 2.35), darbe(1.3, 2.5, t)).lerp((-1.15, -.8, 1.15 - kz), eg).lerp((1.15, -.45, 2.5), tj).lerp((.14, -1.18, 2.60), dk).lerp((.35, -.85, 2.2), gl).lerp((1.0, -1.35, 1.6), ver).lerp((1.0, -.45, 2.7 - .2 * s), sv); A.eller(el, er); A.atki(t, .3 + .3 * sv)
+        kam = 8.7 < t < 9.9; A.ifade(goz=1.1 * kirp(t, .5, 2.2, 6.4, 8.95, 9.35, 12.0) * (1 - .4 * gl), gul=ad((t < 1.2, .7), (t < 2.4, .1), (t < 4.8, .5), (t < 6.6, 1), (t < 9.9, -.05), (True, 1)), ac=.55 * tj * (t < 6.4) + (.4 + .2 * abs(sin(t * 12))) * gl + .4 * sv, kalk=.4 + .5 * max(tj, gl) + .2 * kam, bak=ad((t < 2.4, (.8, -.6)), (t < 4.8, (-.8, -.7)), (t < 6.4, (0, 0)), (t < 7.5, (-.9, .3)), (t < 8.0, (0, -.9)), (t < 8.7, (-.9, -.2)), (t < 11, (0, 0)), (True, (.7, -.4))), sasi=1 if 7.6 < t < 8.2 else 0)
+        al = yum(11.9, 12.2, t); hop = .55 * abs(sin(t * pi * 1.5)) * yum(12.8, 13.1, t); ac_ = darbe(.1, 1.4, t) + darbe(1.3, 2.6, t); T.kok.location = (2.35, -1.35, yz(2.35, -1.35) + hop); T.kok.rotation_euler = (0, 0, -.55); q = V3((.05, -.62, .75)); T.eller(V3((-.36, -.36, .6)).lerp((-.18, -.44, .55 + .06 * sin(t * 9)), min(1, ac_)).lerp(q + V3((-.16, .04, .1)), al), V3((.36, -.36, .6)).lerp((.18, -.44, .5 - .06 * sin(t * 9)), min(1, ac_)).lerp(q + V3((.16, .04, .0)), al))
+        T.poz((.2 * min(1, ac_), .1 * sin(t * 6) * sv, 0), goz=0 if t > 13.3 else (1.1 + .25 * (5.2 < t < 10)) * kirp(t, 1.4, 3.6, 7.2, 9.1), gul=ad((t < 2.6, -.5), (t < 5.2, .3), (t < 10, 0), (True, 1)), ac=ad((5.1 < t < 6.2, .4), (al > .5, .5), (True, 0)), kalk=.4 + .5 * (t > 5), bak=(-.8 * (2.6 < t < 8.7 or 10 < t), -.7 * min(1, ac_) + .5 * (5 < t < 7))); T.kulak(t, kar(.55, 1, yum(5.0, 5.3, t)), .06 + .2 * (hop > .02)); bpy.context.view_layer.update()
+        sag_ = A.kok.matrix_world @ el
+        if t < 4.7: goster(H, False)
+        else: goster(H, True); M0 = Matrix.Translation(sag_ + V3((.02, -.12, .45))) @ Matrix.Rotation(.15 * sin(t * 5) * tj, 4, 'Y') @ Matrix.Rotation(pi / 2, 4, 'X') @ Matrix.Scale(1.45, 4); M1 = T.kok.matrix_world @ Matrix.Translation(q + V3((0, -.06, .25))) @ Matrix.Rotation(pi / 2 + .1, 4, 'X') @ Matrix.Scale(1.45 / .85 * .8, 4); H.matrix_world = M0.lerp(M1, al)
+        P1.oynat(t - 5.1, sag_ + V3((0, -.2, .3)), True); f = 9.6; u = sik((t - f) / .55); gk = yum(12.3, 12.9, t); by = V3(d); yr = V3((2.9, .9, yz(2.9, .9) + .1)); p = by.lerp(yr, u) - V3((0, 0, (by.z - yr.z) * (u * u - u))); p = p.lerp(by, gk) + V3((0, 0, .1 * abs(s) * sv * gk)); B.oynat(t, p, -.75, ad((gk > 0 and gk < 1, 1), (True, .5 * sv)), .8 * (5.2 < t < 6.2 or 8.9 < t < 9.6) + .7 * sv * (s > 0), -2.6 * u * (1 - gk) + .1, (1.3 if 5.2 < t < 9.6 else 1) * kirp(t, 2, 6.6, 9.0)); P2.oynat(t - f - .55, yr); kalp_oynat(K, t, 13.0, (2.3, -1.6, 1.6))
+        w = yum(8.4, 8.9, t) * (1 - yum(10.6, 11.6, t)); v = yum(10.8, 12, t); k.bak((.35 + .5 * v, -9.3 + .5 * w, 2.75), (.30 + .55 * v, 0, 1.90 + .10 * w), (.3, -.9, 2.2))
+    return poz
+
+def p_kartopu():   # her isabette şişen kardan adam
+    d, ky = dekor(False); A = KardanAdam(don=.7); T = Tavsancik((4.3, -1.3, 0), .85); B = Kizilgerdan(); N = havuc(A.yuva, isirik=True); goster(A.delik, False); bx, by = 4.3, -1.3; bz = yz(bx, by)
+    AT = [2.0, 3.3, 4.2, 4.9, 5.5, 6.0, 6.4, 6.8, 7.2, 7.6]; HD = [(.55, -.75, 1.0), (.5, -.65, 1.9), (.62, -.7, .8), (.5, -.72, 1.6), (.6, -.75, 1.1), (.45, -.6, 2.0), (.6, -.8, .9), (.5, -.7, 1.5), (.6, -.8, 1.1), (.45, -.55, 3.3)]; S = [kure(kar_malz(isik=.1), (0, 0, -9), .17, ince=20) for _ in AT]; P = [Puf(12, None, (.04, .1), 20 + i, 1.7) for i in range(len(AT))]; BP = Puf(110, None, (.08, .30), 31, 7.5); BP2 = Puf(60, None, (.08, .22), 33, 5.); L1 = kure(kar_malz(), (bx, by, bz + .75), (.56, .52, .82), ince=48); L2 = kure(kar_malz(), V3(d) + V3((0, 0, .22)), (.30, .29, .32), ince=32); P1, P2 = Puf(24, None, (.05, .12), 41, 2.3), Puf(14, None, (.04, .09), 42, 1.7); k = Kamera(34, 5)
+    def poz(t):
+        ky.oynat(t); pt = 10.4; sis_ = sum(yum(a + .55, a + .75, t) for a in AT) / len(AT); sis_ *= t < pt; sar = yum(8.6, 9.4, t) * (t < pt); L = pt + .1 < t < 13.0; L_2 = pt + .1 < t < 13.7; gl = yum(13.4, 13.8, t); s = sin(t * 18); tit = .03 * sin(t * 50) * sar; gur = 1 - yum(8.4, 8.8, t)
+        A.egil(tit, 0, 0, (.10 * sis_ - .18 * gl, tit * 2, .15 * sin(t * 2) * (t < 2)), .1 * abs(s) * gl + .12 * sum(darbe(a + .5, a + .85, t) for a in AT)); b = 1 + .62 * sis_ + .18 * sar; A.alt.scale = tuple(np.array(A.alt.scale) * (b, b, 1 + .20 * sis_)); A.orta.scale = (1 + .60 * sis_ + .15 * sar, 1 + .60 * sis_ + .15 * sar, 1 + .12 * sis_); A.bas.location.z += .12 * sis_; A.alt.location.z = .80 + .15 * sis_
+        kc = .75 * sis_; A.eller(SOL0.lerp((-1.35 - kc, -.4, 1.9 + .2 * sis_), max(sis_, .0)).lerp((-.95, -.5, 2.7), yum(pt, pt + .3, t) * (1 - gl)).lerp((-.55, -.8, 1.75), gl), SAG0.lerp((1.35 + kc, -.4, 1.9 + .2 * sis_), max(sis_, .0)).lerp((.95, -.5, 2.7), yum(pt, pt + .3, t) * (1 - gl)).lerp((.55, -.8, 1.75), gl)); A.atki(t)
+        vr = sum(darbe(a + .5, a + .95, t) for a in AT); A.ifade(goz=ad((gl > .5, 0), (9.4 < t < pt + .15, 0), (True, 1.1 * kirp(t, 1.0, 2.62, 3.95, 8.3, 11.4, 12.2))), gul=ad((t < 8.4, .8), (t < pt, -.3), (True, 1)), ac=ad((gl > .3, .5 + .25 * abs(s)), (t < 8.4, .4 * min(1, vr) + .2 * (sis_ > .3)), (True, .0)), kalk=.6, kas=.6 * sar, bak=(ad((2.6 < t < 3.3, 0), (8.5 < t < 9.4, 0), (True, .7)), -.9 * (2.6 < t < 3.3 or 8.5 < t < 9.4)))
+        fr = sum(darbe(a - .30, a + .25, t) for a in AT); fr = min(1, fr); T.kok.location = (bx, by, bz + .35 * abs(sin(t * pi * 2)) * (7.9 < t < 8.8)); T.kok.rotation_euler = (0, 0, -.85); kk = L; ac2 = yum(8.8, 9.3, t) * (t < pt); T.eller(V3((-.36, -.36, .6)).lerp((-.30, -.45, 1.05), max(ac2, 1 - yum(1.4, 1.7, t))).lerp((-.2, -.45, .6), gl), V3((.40, -.36, .7)).lerp((.55, .05, 1.35), fr * (sin(t * 40) * 0 + 1) * (any(a - .30 < t < a for a in AT))).lerp((.30, -.75, .95), any(a <= t < a + .2 for a in AT)).lerp((.30, -.45, 1.05), ac2).lerp((.2, -.45, .6), gl)); T.poz((-.18 * gl, 0, 0), goz=ad((gl > .5, 0), (True, (1.05 + .3 * ac2) * kirp(t, .7, 3.0, 8.5))), gul=ad((ac2 > .4, -.3), (True, 1)), ac=ad((gl > .3, .5 + .25 * abs(s)), (ac2 > .5, .4), (True, .3 * fr)), kalk=.7, bak=(-.6, .1)); T.kulak(t, 1 - .5 * ac2, .08 + .15 * fr)
+        for o, a, h, p in zip(S, AT, HD, P):
+            hd = A.kok.matrix_world @ V3(h) + V3((.35 * sis_, -.35 * sis_, 0)); el = V3((bx - .5, by - .45, bz + 1.0)); o.location = at(t, a, a + .55, el, hd, .55) if a <= t < a + .55 else (0, 0, -9); p.oynat(t - a - .55, hd, True)
+        goster(L1, L); goster(L2, L_2); L1.rotation_euler = (0, .06 * sin(t * 30) * yum(12.3, 12.9, t), 0); L2.location = V3(d) + V3((.02 * sin(t * 45) * yum(13.0, 13.6, t), 0, .22)); BP.oynat((t - pt) * .75, (0, -.6, 1.7), True); BP2.oynat((t - pt) * .8, (.3, -.8, 1.4)); P1.oynat(t - 13.0, (bx, by, bz + .8)); P2.oynat(t - 13.7, V3(d) + V3((0, 0, .3)))
+        goster(B.kok, not L_2); B.oynat(t, V3(d) + V3((0, 0, .06 * abs(s) * gl)), .2 if t < 8.6 else -.6, .5 * gl + .4 * min(1, vr), .8 * (sin(t * 14) > 0) * max(gl, min(1, vr)), -.15 * gl, 0 if gl > .8 else kirp(t, 1.7, 5.2, 9.0))
+        z = yum(5.5, 8.5, t) * (1 - yum(pt + .3, 12, t)); k.bak((1.9, -10.2 + .2 * z, 2.2), (1.85, 0, 1.15), (1.2, -1., 1.8), .07 * sin(t * 50) * darbe(pt, 11.2, t))
+    return poz
+
+def p_kartavsan():   # kardan tavşan yaparlar; arkalarından göz kırpar
+    d, ky = dekor(False); A = KardanAdam((.3, 0, 0)); T = Tavsancik((0, 0, 0), .85); B = Kizilgerdan(); N = havuc(A.yuva, isirik=True); goster(A.delik, False); X, Y = -2.75, -.75; Z = yz(X, Y); G = Tavsancik((X, Y, Z), 1.12, .62); km = kar_malz(isik=.06);
+    for o in G.kok.children_recursive:
+        if o.material_slots and o.material_slots[0].material in (G.kr, malz('kece', '#fff1dc', olcek=1.2)): o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = km
+    goster(G.brn, False); M = Muz(G.yuva); M.g.scale = (.8,) * 3; M2 = Muz(); M2.g.scale = (.9,) * 3; b1, b2 = kure(kar_malz(), ince=48), kure(kar_malz(), ince=48); PP = [Puf(16, None, (.05, .12), 50 + i, 1.9) for i in range(4)]; P1 = Puf(14, [malz('parlak', c) for c in ('#ffd23f', '#ffffff')], (.03, .06), 4, 1.6); k = Kamera(35, 5)
+    def poz(t):
+        ky.oynat(t); yap = 6.9; mz = 8.8; u = yum(.2, 3.4, t); x = kar(3.4, X, u); y = kar(-2.5, Y, u); r = kar(.22, .60, u); b1.location = (x, y, yz(x, y) + r * .95); b1.scale = (r,) * 3; b1.rotation_euler = (0, -x * 1.8, 0); kal = yum(4.0, 5.2, t); r2 = .42; b2.location = V3((-.45, -1.75, .42)).lerp((X, Y, Z + 1.42), kal) + V3((0, -.3 * sin(pi * kal), .9 * sin(pi * kal))); b2.scale = (r2,) * 3; [goster(o, t < yap) for o in (b1, b2)]; goster(b2, 2.6 < t < yap); goster(G.kok, t >= yap); goster(G.brn, False)
+        goster(M.g, t >= mz); goster(M2.g, 7.4 < t < mz); cn = 12.4 < t < 13.5 or t > 15.4; kc = yum(15.4, 15.8, t); sar = .42 + .58 * yum(16.6, 17.3, t) * (1 - yum(18.2, 18.6, t)); M.sark(sar); gz = ad((12.6 < t < 13.0, 1.1), (13.0 <= t < 13.2, .1), (13.2 <= t < 13.45, 1.1), (15.5 < t < 15.9, 1.15), (15.9 <= t < 16.2, 0), (16.2 <= t < 18.3, 1.15), (True, 0)); hz = .30 * abs(sin(t * pi * 2)) * yum(17.6, 18.0, t); G.kok.location = (X, Y, Z + hz); t >= yap and G.poz((0, .12 * sin(t * 6) * yum(17.6, 18, t), 0), goz=gz, gul=.6 if not cn else 1, ac=.35 * yum(15.5, 15.8, t), kalk=.5, bak=(.6 * (t < 13.6), 0)); G.kulak(t if cn else 0, 1, .22 if cn else .0)
+        goster(G.brn, False); sk = yum(11.4, 11.8, t) * (1 - yum(13.5, 13.75, t)); kr = yum(16.0, 16.2, t) * (1 - yum(17.3, 17.7, t)); gl = yum(17.5, 17.9, t); hay = yum(9.3, 9.8, t) * (1 - yum(11.2, 11.6, t)); s = sin(t * 18); ptp = yum(5.9, 6.1, t) * (1 - yum(6.9, 7.2, t)); tut = yum(3.5, 3.9, t) * (1 - yum(5.2, 5.6, t)); mu = yum(7.4, 7.8, t) * (1 - yum(8.9, 9.3, t))
+        dn = kar(-.65, .30, sk) ; dn = kar(dn, -.55, yum(13.5, 13.75, t)) if t > 13 else dn; A.kok.rotation_euler.z = dn; A.egil(-.35 * max(ptp, mu * yum(8.2, 8.7, t)) + .10 * s * gl * .2, .15 * ptp, .35 * darbe(16.0, 16.6, t), (.10 * ptp - .15 * gl - .1 * hay, -.10 * hay, 0), -.3 * kr + .1 * abs(s) * gl); inv = Matrix.Rotation(-dn, 3, 'Z'); D = lambda w: inv @ (V3(w) - V3((.3, 0, 0)))
+        bl = b2.location; mzp = V3((X + .25, Y - .75, Z + 1.55)); sol = SOL0.lerp(D(bl + V3((-.35, -.1, 0))), tut).lerp(D((X + .5, Y - .5, Z + 1.0 + .25 * sin(t * 20))), ptp).lerp(D(V3((-.6, -1.5, 1.7)).lerp(mzp + V3((.3, -.1, 0)), yum(8.1, 8.7, t))), mu).lerp((-1.05, -.5, 2.9), kr).lerp((-.55, -.8, 1.75), gl); sag = SAG0.lerp(D(bl + V3((.40, -.05, 0))), tut).lerp(D((X + .8, Y - .3, Z + 1.3 - .25 * sin(t * 20))), ptp).lerp((1.05, -.5, 2.9), kr).lerp((.55, -.8, 1.75), gl); A.eller(sol, sag); A.atki(t)
+        if 7.4 < t < mz: M2.sark(0); M2.g.location = A.kok.matrix_world @ sol + V3((-.12, -.05, .12)); M2.g.rotation_euler = (0, 0, -.4)
+        A.ifade(goz=ad((gl > .5, 0), (True, (1.05 + .25 * kr) * kirp(t, 1.4, 4.9, 9.2, 12.1, 14.3, 14.9) * (1 - .3 * hay))), gul=ad((13.6 < t < 17.4, 0), (True, .9)), ac=ad((gl > .3, .5 + .25 * abs(s)), (kr > .2, .7), (True, .25 * hay)), kalk=.5 + .5 * max(kr, hay), bak=ad((t < 11.4, (-.5, -.4)), (t < 13.5, (.1, .1)), (14.5 < t < 15.4, (.6, 0)), (True, (-.7, 0))))
+        iv = V3((X + 1.5, Y - 1.05, 0)); by = V3((x + .95, y - .25, 0)); p = by.lerp(iv, yum(3.3, 3.9, t)) if t > 3.3 else by; p.z = yz(p.x, p.y) + .12 * abs(sin(t * 9)) * (t < 3.4) + .5 * darbe(16.0, 16.5, t); T.kok.location = p; it = 1 - yum(3.3, 3.6, t); T.kok.rotation_euler = (0, 0, kar(kar(-1.45, -.85, yum(3.3, 3.8, t)), .25, sk) if t < 13.4 else kar(.25, -.85, yum(13.5, 13.8, t))); T.eller(V3((-.36, -.36, .6)).lerp((-.25, -.62, .75 + .1 * sin(t * 9)), it).lerp((-.25, -.65, .9 + .2 * sin(t * 20)), ptp).lerp((-.5, -.25, 1.2), max(kr, hay)).lerp((-.2, -.45, .6), gl), V3((.36, -.36, .6)).lerp((.25, -.62, .75 - .1 * sin(t * 9)), it).lerp((.25, -.65, .9 - .2 * sin(t * 20)), ptp).lerp((.5, -.25, 1.2), max(kr, hay)).lerp((.2, -.45, .6), gl))
+        T.poz((-.18 * gl, .1 * sin(t * 6) * hay, 0), goz=ad((gl > .5, 0), (True, (1.05 + .25 * kr) * kirp(t, 2.2, 5.5, 9.9, 12.2, 14.4))), gul=ad((13.6 < t < 17.4, 0), (True, 1)), ac=ad((gl > .3, .5 + .25 * abs(s)), (kr > .2, .6), (True, .2 * hay)), kalk=.7, bak=(-.4 * (t < 11) - .5 * (t > 13.5), .2)); T.kulak(t, 1, .08 + .2 * kr)
+        us = V3((X + .1, Y - .1, Z + 2.55)); gt = yum(4.8, 5.8, t); gd = yum(7.0, 8.2, t); bp = V3(d).lerp(us, gt).lerp(d, gd) + V3((0, 0, .5 * sin(pi * gt) * (gt < 1) + .5 * sin(pi * gd) + .3 * darbe(16, 16.5, t))); uc = 1 if .02 < gt < 1 or .0 < gd < 1 or 5.8 <= t < 7 else .7 * hay + .8 * kr + .5 * gl; ik = yum(12.9, 13.1, t); B.oynat(t, bp, kar(-.7, -1.1, ik), max(uc, .9 * (13.1 < t < 13.6)), .8 * (sin(t * 15) > 0) * max(hay, gl, float(13.0 < t < 13.7), kr), .1, 0 if gl > .8 else kirp(t, 2, 9, 14.6)); [q.oynat(t - a, (X + .1, Y - .5, Z + h)) for q, a, h in zip(PP, (5.2, 6.1, 6.5, 6.9), (1.2, .9, 1.4, 1.2))]; P1.oynat(t - mz, (X + .2, Y - .8, Z + 1.5), True)
+        w = yum(3.0, 4.2, t); k.bak((kar(.2, -.75, w), -9.0 + .4 * w, 2.45), (kar(.2, -.75, w), 0, 1.65), (-1.2, -1., 1.8))
+    return poz
+
+def p_bis():   # final şakası: burnu ısırmaya gelir, öper
+    d, ky = dekor(False); A = KardanAdam(don=.55); T = Tavsancik((0, 0, 0), .85); B = Kizilgerdan(); N = havuc(A.yuva, isirik=True); goster(A.delik, False); mx, my = 1.85, -1.75; kure(kar_malz(), (mx + .15, my, -.05), (.95, .8, 1.40), ince=48); K = kalpler(); PH = [(5.2, -2.4), (4.1, -2.3), (3.1, -2.1), (mx, my)]; k = Kamera(40, 5)
+    def poz(t):
+        ky.oynat(t); uy = 1 - yum(5.1, 5.2, t); ns = sin(t * 2.6); mt = yum(8.0, 8.5, t); A.egil(.12, .16, 0, (.16 * uy + .03 * ns * uy, .06, 0), .35 + .10 * ns * uy - .2 * mt); A.eller((-1.15, -.4, 1.4), (1.1, -.35, 1.4)); A.atki(t, .2); A.ifade(goz=ad((t < 5.15, 0), (t < 7.9, 1.0 * kirp(t, 6.0, 6.3)), (True, 0)), gul=ad((t < 5.15, .4), (t < 7.4, 0), (True, 1)), ac=.16 * max(0, ns) * uy, kalk=.3 + .4 * (1 - uy), bak=(.75, -.35))
+        a = [(.6, 1.2), (1.5, 2.1), (2.5, 3.2)]; px, py, pz = PH[0][0], PH[0][1], yz(*PH[0]); hop = 0
+        for i, (t0, t1) in enumerate(a):
+            if t >= t0: u = sik((t - t0) / (t1 - t0)); q0, q1 = PH[i], PH[i + 1]; z0 = yz(*q0); z1 = yz(*q1) if i < 2 else 1.30; px, py, pz = kar(q0[0], q1[0], u), kar(q0[1], q1[1], u), kar(z0, z1, u); hop = (.45 if i < 2 else .8) * 4 * u * (1 - u)
+        eg = yum(3.7, 4.9, t) * (1 - yum(7.0, 7.3, t)); op = darbe(7.5, 8.3, t); T.kok.location = (px - .62 * eg - .80 * op, py + .16 * eg + .22 * op, pz + hop); T.kok.rotation_euler = (0, -.10 * eg - .15 * op, -1.05); T.poz((-.10 * eg, 0, 0), goz=ad((4.0 < t < 5.2, 0), (7.6 < t < 8.2, 0), (t > 9, 0), (True, (1.05 + .3 * (5.2 < t < 7)) * kirp(t, 2.3, 6.1, 6.5))), gul=ad((5.25 < t < 6.9, -.1), (True, 1)), ac=max(.95 * eg * (t < 7), .0), kalk=.6 + .4 * (5.2 < t < 7), bak=(-.5, .5 * (t > 3)))
+        T.dis.hide_render = eg > .5; T.kulak(t, 1 - .25 * eg, .06 + .2 * (hop > .02)); T.eller(V3((-.36, -.36, .6)).lerp((-.3, -.42, .62), max(eg, op)), V3((.36, -.36, .6)).lerp((.3, -.42, .62), max(eg, op))); kalp_oynat(K, t, 8.0, (1.0, -1.5, 2.7), .17)
+        bpy.context.view_layer.update(); pm = A.sapka.matrix_world @ V3((0, 0, .85)); g = yum(8.8, 9.9, t); B.oynat(t, V3(d).lerp(pm, g) + V3((0, 0, .5 * sin(pi * g))), -.55 + .9 * g, 1 if 0 < g < 1 else 0, .7 * (4.2 < t < 5.0) * (sin(t * 16) > 0), .1, 0 if t > 10.4 else kirp(t, 1.4, 3.3, 6.2)); w = yum(8.6, 11.8, t); k.bak((.9, -7.1 - 2.4 * w, 2.6 + .3 * w), (.95, 0, 2.15 + .45 * w), (.8, -1.3, 2.4))
+    return poz
+
+KUR = {'acilis': p_acilis, 'dusus': p_dusus, 'yuvar': p_yuvar, 'muz': p_muz, 'boru': p_boru, 'balon': p_balon, 'ters': p_ters, 'tavsan': p_tavsan, 'takma': p_takma, 'son': p_son,
+       'ara': p_ara, 'iz': p_iz, 'buz': p_buz, 'kovuk': p_kovuk, 'kusburun': p_kusburun, 'kizak': p_kizak, 'can': p_can, 'yedek': p_yedek, 'kartopu': p_kartopu, 'kartavsan': p_kartavsan, 'bis': p_bis}
