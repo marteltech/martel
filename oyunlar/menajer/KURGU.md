@@ -1,5 +1,7 @@
 # İlçeler Ligi: kurgu
 
+Yapımcı: Dokuyucu. Logo bu oyun için çizilmiş el yazısıdır (`index.html`, açılış jeneriği).
+
 Bu ülkede futbolun kalbi ilçelerde atar. İl takımı yoktur; Türkiye'nin 973 ilçesinin tamamı sekiz kademede yarışır.
 Her ilçe bağlı olduğu ille yazılır: "Ardeşen (Rize)". Resmî ilçe sayılan 51 merkez ilçe de "Rize (Merkez)" biçiminde yer alır.
 
@@ -45,6 +47,22 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 - **Sponsor:** Sabit ödeme ya da %70 taban + lig galibiyeti başına %75 prim (başa baş noktası %40 galibiyet).
 - **Borç:** Kasa eksideyken oyuncu alınamaz ve güven her hafta düşer; satış listesindekilere dönem dışında da teklif gelir. Dört hafta üst üste ekside kalırsa yönetim borcu kapatacak en ucuz oyuncuyu değerinin %75'ine satar.
 - Oynayabilecek oyuncu 13'ün altına inerse ya da kaleci kalmazsa altyapıdan takviye gelir.
+
+## Maç
+
+- Maç 1x hızda yaklaşık 3-4 dakika sürer; 2x ve 4x vardır, sonuca atlama yoktur. 1-5 dakika uzatma oynanır.
+- **Taktik:** Oyun anlayışı, pres, pas oyunu, hücum yönü, tempo, mücadele ve diziliş maç içinde değişir. Yüksek pres kısa pası bozar, uzun top yüksek presin arkasına sarkar. Sert oyun rakibi yavaşlatır ama kart getirir.
+- **Karar anları:** Bazı şutların yerine gelir, maçta en çok altı kez. Doğru seçenek metindeki ipucundan anlaşılır (kontra, serbest vuruş, korner, karşı karşıya, penaltı ve bunların savunması). Doğru okumak maç başına yaklaşık 0,3 puan kazandırır.
+- **Kenardan seslenme** 10 dakika sürer, 12 dakikada bir yapılır. Cesaret geride, sakinleştirme öndeyken, bastırma 70'ten sonra daha etkilidir. Devre arası konuşması ters tepebilir.
+- **Oyuncu puanı** 6'dan başlar; gol, asist, şut, kurtarış, top kapma, kart ve takımın skoru değiştirir.
+- **Anlatım:** Spiker Kemal Coşar ve yorumcu Rıfat Hoca (ikisi de kurgusal) `anlatim.js` içindeki sözlerle anlatır.
+- **Canlı puan durumu:** Aynı saatteki maçlar seninkiyle birlikte oynanır; önce başlayanlar bitmiş, sonrakiler başlamamış sayılır.
+
+## Takvim
+
+- İlk sezon Ağustos 2026'da başlar (15 Ağustos ya da sonraki ilk cumartesi). Devre arasında üç hafta maç yoktur.
+- Üst iki lig cuma-pazar, 2-4. Lig cumartesi ve pazar, BAL pazar 14.00'te oynar. Son üç haftada bütün maçlar aynı saattedir. Kupa çarşamba 20.00'dedir.
+- Oyun maç gününe ilerletilir; haftalık gelir, gelişim ve teklifler maç haftası bitince işlenir.
 
 ## Diğer kurallar
 

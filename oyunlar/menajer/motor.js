@@ -13,9 +13,26 @@ const slots = f => [{ pos: 'K', x: .06, y: .5 }].concat(...FORM[f].map(([pos, n,
   ({ pos, x: x + (n > 3 && (i === 0 || i === n - 1) ? .035 : 0), y: n === 1 ? .5 : .5 + (i - (n - 1) / 2) * (n === 2 ? .3 : .8 / (n - 1)) }))));
 const STIL = { savunma: ['Savunma', .8, .82], dengeli: ['Dengeli', 1, 1], hucum: ['Hücum', 1.2, 1.17] }; // [ad, kendi şansı, rakibin şansı]
 const PRES = { dusuk: ['Düşük', .95, .75], orta: ['Orta', 1, 1], yuksek: ['Yüksek', 1.07, 1.35] };       // [ad, orta saha, yorgunluk]
+const PAS = { kisa: ['Kısa pas', 1.04, .96], karma: ['Karma', 1, 1], uzun: ['Uzun top', .96, 1.05] };            // [ad, orta saha, kendi şansı]
+const YON = { kanat: ['Kanatlar', 1.09, .93], karma: ['Karma', 1, 1], merkez: ['Merkez', .92, 1.1] };             // [ad, şut sayısı, şut kalitesi]
+const TEMPO = { dusuk: ['Yavaş', .9, .85], normal: ['Normal', 1, 1], yuksek: ['Hızlı', 1.11, 1.2] };              // [ad, iki takımın şansı, yorgunluk]
+const SERT = { yumusak: ['Temiz', .5, 1.04], normal: ['Normal', 1, 1], sert: ['Sert', 1.8, .96] };               // [ad, faul ve kart, rakibin şansı]
+const TAK = { stil: [STIL, 'Oyun anlayışı', 'dengeli'], pres: [PRES, 'Pres', 'orta'], pas: [PAS, 'Pas oyunu', 'karma'], yon: [YON, 'Hücum yönü', 'karma'], tempo: [TEMPO, 'Tempo', 'normal'], sert: [SERT, 'Mücadele', 'normal'] };
 const ANT = { dengeli: 'Dengeli', kondisyon: 'Kondisyon', hucum: 'Hücum', savunma: 'Savunma', genc: 'Genç oyuncular' };
 const HAFTA = () => G.fix.length; // sezon uzunluğu gruptaki takım sayısına bağlı
 let G = null;
+
+// --- Takvim. Günler 1970'ten beri geçen gün sayısıdır; G.gun bugündür. İlk sezon 2026 ağustosunda başlar ---
+const ilkCts = y => { let d = Date.UTC(2025 + y, 7, 15) / 864e5; while ((d + 4) % 7 !== 6) d++; return d; };
+const cts = w => ilkCts(G.year) + 7 * (w + (w >= HAFTA() / 2 ? 3 : 0)); // haftanın cumartesisi, devre arasında üç hafta boşluk
+// Haftanın maçlarının gün ve saatleri, fikstür sırasıyla. z: başlangıç sırası. Son üç haftada bütün maçlar aynı saattedir
+function program(w) { const F = G.fix[w] || [], S = w >= HAFTA() - 3 ? [[99, 1, '17.00']] : G.tier < 2 ? [[1, -1, '20.00'], [3, 0, '16.00'], [3, 1, '16.00'], [99, 1, '20.00']] : G.tier < 5 ? [[4, 0, '14.00'], [99, 1, '14.00']] : [[99, 1, '14.00']];
+  const own = F.findIndex(m => m.includes(G.me)), l = F.map((_, i) => (i + w) % F.length).filter(i => i !== own), out = []; if (own >= 0) l.splice(G.tier < 2 ? 1 + w % 6 : w % F.length, 0, own);
+  l.forEach((i, n) => { let z = 0; while (n >= S[z][0]) n -= S[z++][0]; out[i] = { z, g: cts(w) + S[z][1], s: S[z][2] }; }); return out; }
+const benimMac = w => { const F = G.fix[w], i = F ? F.findIndex(m => m.includes(G.me)) : -1; return i < 0 ? { g: cts(w) + 1, s: '' } : program(w)[i]; };
+const kupaGun = r => cts(CUPW[r] - 1) + 4, poGun = r => cts(HAFTA() - 1) + 8 + 7 * r;
+const siradaki = () => G.cup && G.cup.due ? { g: kupaGun(G.cup.r), s: '20.00' } : G.week < HAFTA() ? benimMac(G.week) : G.po && G.po.my ? { g: poGun(G.po.my.r), s: '19.00' } : null;
+const gunKur = () => { G.gun = G.week ? cts(G.week - 1) + 1 : cts(0) - 10; };
 
 const act = () => G.L[G.tier][G.gi], isAct = t => act().includes(t), shuf = a => a.map(x => [rnd(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const squad = t => Object.values(G.P).filter(p => p.t === t);
@@ -32,7 +49,8 @@ const mwage = p => .0168 * 1.17 ** (p.p - 70);     // aynı güçteki oyuncunun 
 // Sözleşme alanları: w maaş, until sözleşmenin bittiği sezon. Eski kayıtlara da eklenir.
 const contract = (p, extra) => { p.w = mwage(p) * (.9 + rnd() * .2); p.until = p.t < 0 ? 0 : G.year + extra; return p; };
 // Transfer sistemi alanları; eski kayıtlara eksikler eklenir
-function defaults(g) { g.sc ??= 1; g.watch ??= []; g.debt ??= []; g.pay ??= []; g.bol ??= -1; g.red ??= 0; g.sey ??= [0, 0, 0]; Object.values(g.P).forEach(p => { p.sb ??= rnd() * 1.4 - .7; p.h ??= p.t >= 0 && rnd() < .4 ? BASE[p.t].g : ri(0, 80); }); }
+const newIst = () => ({ o: 0, a: Array(12).fill(0), b: Array(12).fill(0), gd: Array(6).fill(0), yd: Array(6).fill(0), t0: 0 });
+function defaults(g) { g.ist ??= newIst(); if (g.gun == null && g.fix.length) gunKur(); g.sc ??= 1; g.watch ??= []; g.debt ??= []; g.pay ??= []; g.bol ??= -1; g.red ??= 0; g.sey ??= [0, 0, 0]; Object.values(g.P).forEach(p => { p.sb ??= rnd() * 1.4 - .7; p.h ??= p.t >= 0 && rnd() < .4 ? BASE[p.t].g : ri(0, 80); }); }
 function migrate(g) { const o = G; G = g; if (g.v < 3) g.P = Object.fromEntries(Object.entries(g.P).filter(([, p]) => p.t === g.me)); defaults(g); Object.values(g.P).forEach(p => { if (!(p.w > 0) || p.until == null) contract(p, ri(0, 3)); });
   if (g.v < 3) reseat(g);
   if (g.v === 3) { g.v = 4; // kupa eklendi, 4. Lig'den yükselen sayısı değişti
@@ -90,14 +108,14 @@ function newGame(me, own, tier) {
 function takeOver(t) {
   const [tr, g] = where(t); if (tr !== G.tier || g !== G.gi) { activate(tr, g); G.fix = fixOf(act()); G.res = Array(G.week).fill(null); }
   const s = strength(t); G.me = t; G.watch = []; G.debt = []; G.pay = []; G.bol = -1; G.red = 0; G.conf = 60; G.offers = []; G.market = []; G.po = null; G.form = [];
-  G.cash = Math.round(5 * 1.17 ** (s - 70) * 100) / 100; G.cap = cap0(t, tr, s); G.sey = [0, 0, 0]; G.acad = tr < 1 ? 3 : tr < 4 ? 2 : 1; G.sc = tr < 1 ? 3 : tr < 4 ? 2 : 1;
-  tac(t).stil = 'dengeli'; tac(t).pres = 'orta'; if (G.fix.length && G.week >= HAFTA()) { finishOthers(); startPO(); } cupCheck(); }
+  G.cash = Math.round(5 * 1.17 ** (s - 70) * 100) / 100; G.cap = cap0(t, tr, s); G.sey = [0, 0, 0]; G.ist = newIst(); G.acad = tr < 1 ? 3 : tr < 4 ? 2 : 1; G.sc = tr < 1 ? 3 : tr < 4 ? 2 : 1;
+  for (const k in TAK) tac(t)[k] = TAK[k][2]; if (G.fix.length) gunKur(); if (G.fix.length && G.week >= HAFTA()) { finishOthers(); startPO(); } cupCheck(); }
 const strength = t => isAct(t) ? avg(squad(t).map(p => p.p).sort((a, b) => b - a).slice(0, 14)) : G.s[t];
 
-function startSeason() { G.sey = [0, 0, 0];
+function startSeason() { G.sey = [0, 0, 0]; G.ist = newIst();
   G.week = 0; G.res = []; G.form = []; G.log = []; G.news = []; G.po = null; G.T = Object.fromEntries(act().map(t => [t, tac(t)])); G.L = G.L.map(l => l.map(shuf)); newTables(); G.fix = fixOf(act()); setTarget();
-  Object.values(G.P).forEach(p => Object.assign(p, { g: 0, as: 0, gp: 0, y: 0, sus: 0, inj: 0, c: 100 }));
-  newCup(); fillMarket(); }
+  Object.values(G.P).forEach(p => Object.assign(p, { g: 0, as: 0, rt: 0, rn: 0, mm: 0, cs: 0, gp: 0, y: 0, sus: 0, inj: 0, c: 100 }));
+  newCup(); fillMarket(); gunKur(); }
 const safe = () => act().length - (LIG[G.tier].dn || 2);
 function setTarget() {
   const r = act().filter(t => strength(t) > strength(G.me)).length + 1;
@@ -166,38 +184,93 @@ const sayi = v => v.toLocaleString('tr-TR');
 function newMatch(h, a) {
   const side = t => { const T = tac(t); if (t !== G.me) autoXI(t); else fixXI(t);
     const xi = [...T.xi], rest = squad(t).filter(p => usable(p) && !xi.includes(p.id)).sort((x, y) => y.p - x.p), gk = rest.find(p => p.pos === 'K');
-    return { t, f: T.f, stil: T.stil, pres: T.pres, xi, sl: slots(T.f), bench: [gk, ...rest.filter(p => p !== gk)].filter(Boolean).slice(0, 8).map(p => p.id), subs: 0, gol: 0, sut: 0, isa: 0, top: 0, y: {}, played: new Set(xi) }; };
-  return { S: [side(h), side(a)], min: 0, ev: [], need: false }; }
-function rates(s) { const l = s.xi.map((id, i) => id ? [s.sl[i].pos, eff(G.P[id], s.sl[i].pos)] : null).filter(Boolean);
+    const o = Object.fromEntries(Object.keys(TAK).map(k => [k, T[k] || TAK[k][2]])); if (t !== G.me) { o.pas = pick(Object.keys(PAS)); o.yon = pick(Object.keys(YON)); o.pres = pick(['dusuk', 'orta', 'orta', 'yuksek']); o.sert = pick(['yumusak', 'normal', 'normal', 'sert']); }
+    return { t, f: T.f, ...o, xg: 0, bs: 0, kor: 0, faul: 0, ofs: 0, ps: 0, pi: 0, mud: 0, kart: 0, pu: Object.fromEntries(xi.map(id => [id, 6 + rnd() * .8 - .4])), xi, sl: slots(T.f), bench: [gk, ...rest.filter(p => p !== gk)].filter(Boolean).slice(0, 8).map(p => p.id), subs: 0, gol: 0, sut: 0, isa: 0, top: 0, y: {}, played: new Set(xi) }; };
+  return { S: [side(h), side(a)], min: 0, ev: [], need: false, mo: [], ks: 0, kd: 0 }; }
+function rates(s) { const B = s.bo || { A: 1, M: 1, D: 1 }, l = s.xi.map((id, i) => id ? [s.sl[i].pos, eff(G.P[id], s.sl[i].pos)] : null).filter(Boolean);
   const w = k => { let a = 0, b = 0; for (const [p, e] of l) { a += e * k[p]; b += k[p]; } return b ? a / b : 30; }, n = q => l.filter(x => x[0] === q).length, miss = .93 ** (11 - l.length);
-  return { A: w({ K: 0, D: .1, O: .5, F: 1 }) * (1 + .035 * (n('F') - 2) + .012 * (n('O') - 4)) * miss, M: w({ K: 0, D: .3, O: 1, F: .3 }) * (1 + .05 * (n('O') - 4)) * miss * PRES[s.pres][1], D: w({ K: 1.6, D: 1, O: .35, F: 0 }) * (1 + .03 * (n('D') - 4)) * miss }; }
+  return { A: w({ K: 0, D: .1, O: .5, F: 1 }) * (1 + .035 * (n('F') - 2) + .012 * (n('O') - 4)) * miss * B.A, M: w({ K: 0, D: .3, O: 1, F: .3 }) * (1 + .05 * (n('O') - 4)) * miss * PRES[s.pres][1] * B.M, D: w({ K: 1.6, D: 1, O: .35, F: 0 }) * (1 + .03 * (n('D') - 4)) * miss * B.D }; }
 const who = (s, k, not) => { const l = s.xi.map((id, i) => [id, i]).filter(([id]) => id && id !== not); if (!l.length) return null;
   const w = l.map(([id, i]) => k[s.sl[i].pos] * (G.P[id].p / 65) ** 2); let r = rnd() * sum(w); for (let j = 0; j < l.length; j++) if ((r -= w[j]) <= 0) return l[j][0]; return l[l.length - 1][0]; };
 function doSub(M, k, out, inn) { const s = M.S[k], i = s.xi.indexOf(out), b = s.bench.indexOf(inn); if (i < 0 || b < 0 || s.subs >= 5) return false;
-  s.xi[i] = inn; s.bench.splice(b, 1); s.subs++; s.played.add(inn); M.ev.push({ m: M.min, k, tip: 'deg', a: inn, b: out }); return true; }
+  s.xi[i] = inn; s.bench.splice(b, 1); s.subs++; s.played.add(inn); s.pu[inn] = 6; M.ev.push({ m: M.min, k, tip: 'deg', a: inn, b: out }); return true; }
 function autoSub(M, k, out) { const s = M.S[k], i = s.xi.indexOf(out), pos = s.sl[i].pos, c = s.bench.map(x => G.P[x]).sort((a, b) => eff(b, pos) - eff(a, pos))[0];
   return !!c && fit(c, pos) > .4 && doSub(M, k, out, c.id); }
-// Bir dakikayı oynatır. auto: oyuncunun takımını da bilgisayar yönetir (hızlı bitirme)
+const ver = (s, id, v) => { if (id && s.pu[id] != null) s.pu[id] += v; };
+// Şut: g gol olasılığı (gol beklentisi). ek: { a vuran, pt penaltı, yas asist yok }
+function vurus(M, k, g, ek = {}) { const s = M.S[k], o = M.S[1 - k], a = ek.a || who(s, { K: 0, D: .25, O: 1, F: 2.4 }); if (!a) return null;
+  g = clamp(g, .01, .93); s.sut++; s.xg += g; if (g > .28) s.bs++;
+  const z = rnd(), kal = ek.pt ? .7 : .3; let res = z < g ? 'gol' : z < g + (ek.pt ? (1 - g) * kal : kal) ? 'kurtar' : z < g + (ek.pt ? (1 - g) * .85 : kal + .04) ? 'direk' : 'dis';
+  if (res === 'gol' || res === 'kurtar') s.isa++;
+  const as = !ek.pt && !ek.yas && rnd() < .75 ? who(s, { K: .03, D: .5, O: 1.6, F: 1 }, a) : null, gk = o.xi[0];
+  if (res === 'gol') { s.gol++; G.P[a].g++; if (as) G.P[as].as++; ver(s, a, 1.05); ver(s, as, .6); ver(o, gk, -.15); } else { ver(s, a, res === 'dis' ? -.06 : .12); if (res === 'kurtar') ver(o, gk, .18 + g); }
+  const e = { m: M.min, k, tip: 'sut', res, a, b: as, kl: gk, g, pt: ek.pt, sk: M.S.map(x => x.gol) }; if (res !== 'gol' && !ek.pt && rnd() < .3 * (s.yon === 'kanat' ? 1.35 : 1)) { s.kor++; e.kor = 1; }
+  M.ev.push(e); return e; }
+function kartVer(M, k, a, red) { const x = M.S[k]; if (!a) return null; red ||= !!x.y[a]; x.y[a] = 1; x.kart++; G.P[a].y++; ver(x, a, red ? -1.5 : -.3); const e = { m: M.min, k, tip: red ? 'kirmizi' : 'sari', a }; M.ev.push(e);
+  if (red) { x.xi[x.xi.indexOf(a)] = null; G.P[a].sus = 2; } else if (G.P[a].y % 4 === 0) G.P[a].sus = 2; return e; }
+// Oyuncu puanı (1-10): olaylar, takımın skoru ve savunma katkısı
+function puan(M, k, id) { const s = M.S[k], d = s.gol - M.S[1 - k].gol, y = M.S[1 - k].gol, p = G.P[id]; if (!p) return 6; return clamp(s.pu[id] + clamp(d, -3, 3) * .16 + (p.pos === 'K' || p.pos === 'D' ? (y ? -.14 * y : M.min / 90 * .45) : 0), 3, 10); }
+const enIyi = M => { let b = null; M.S.forEach((s, k) => Object.keys(s.pu).forEach(id => { const r = puan(M, k, +id); if (!b || r > b.r) b = { id: +id, k, r }; })); return b; };
+
+// --- Karar anları: yalnızca canlı maçta, bir şutun yerine gelir. Her seçenek: [yazı, gol olasılığı, sonuç cümlesi, kart görür mü] ---
+// biz 1: karar hücumda, 0: savunmada. Doğru seçenek metindeki ipucundan anlaşılır.
+const KARAR = [
+  { biz: 1, w: 3, b: 'Kontra atak!', t: '{a} topu kaptı, önünde bomboş saha var. Rakip kaleci çizgisinden epey açılmış.', o: [['Uzaktan aşırt', .3, 'Kalecinin üstünden denedi!'], ['Topu sürüp vur', .19, 'Koştu, koştu ve vurdu.'], ['Arkadaşlarını bekle', .08, 'Bekledi, savunma da yerleşti.']] },
+  { biz: 1, w: 3, b: 'Kontra atak!', t: '{a} ceza sahasına giriyor. Karşısında iki savunmacı var, {b} öbür tarafta bomboş.', o: [['Pası ver', .33, 'Pas tam zamanında!'], ['Kendin vur', .12, 'İki kişinin arasından denedi.'], ['Geri çevir', .07, 'Atağı yavaşlattı, uzaktan vuruş geldi.']] },
+  { biz: 1, w: 2, b: 'Serbest vuruş', t: 'Kaleye 20 metre. Baraj düzensiz kurulmuş, kaleci hâlâ bağırıp duruyor.', o: [['Direkt kaleye vur', .24, 'Topun başına geçti ve vurdu.'], ['Ortala', .13, 'Ceza sahasına kesti.'], ['Kısa kullan', .08, 'Kısa oynadılar.']] },
+  { biz: 1, w: 2, b: 'Serbest vuruş', t: 'Sol çizgiye yakın bir faul. Açı dar ama uzun boylu stoperlerin ceza sahasında bekliyor.', o: [['Stoperlere ortala', .24, 'Orta geldi, kafa vuruşu!'], ['Direkt kaleye vur', .06, 'Dar açıdan şansını denedi.'], ['Kısa kullan', .1, 'Kısa oynayıp içeri çevirdiler.']] },
+  { biz: 1, w: 2, b: 'Korner', t: 'Rakip bütün uzunlarını arka direğe yığmış. Ön direkte kimse yok.', o: [['Ön direğe sert kes', .25, 'Ön direkte dokundu!'], ['Arka direğe ortala', .08, 'Arka direk kalabalıktı ama vurmayı başardı.'], ['Ceza yayına çıkar', .12, 'Yaydan gelişine vurdu.']] },
+  { biz: 1, w: 2, b: 'Korner', t: 'Herkes ceza sahasına dolmuş. Ceza yayında {a} tek başına el sallıyor.', o: [['{a} için geriye çıkar', .23, 'Gelişine vurdu!'], ['Kalabalığa ortala', .1, 'Kalabalıkta bir kafa.'], ['Kısa korner', .08, 'Kısa oynadılar, sonra şut.']] },
+  { biz: 1, w: 2, b: 'Karşı karşıya', t: '{a} savunmanın arkasına sarktı. Kaleci hızla üstüne geliyor.', o: [['Kaleciyi çalımla', .42, 'Kaleciyi geçmeye çalıştı!'], ['Hemen vur', .27, 'Beklemeden vurdu.'], ['Yan pas ara', .17, 'Pası aradı, sonra vurmak zorunda kaldı.']] },
+  { biz: 1, w: 2, b: 'Karşı karşıya', t: '{a} kaleciyle baş başa. Kaleci çizgisinde kaldı, köşeler boş görünüyor.', o: [['Köşeye plase', .42, 'Köşeyi aradı.'], ['Kaleciyi çalımla', .22, 'Kaleci çalımı yemedi, açı daraldı.'], ['Aşırtma', .15, 'Aşırtmayı denedi, kaleci yerindeydi.']] },
+  { biz: 0, w: 3, b: 'Rakip kontraya çıktı', t: '{a} orta sahayı hızla geçiyor. Savunman eksik, en yakın adamın ona yetişebilir.', o: [['Taktik faul yap', 0, 'Atak kesildi, sarı kart geldi. Bazen en iyi savunma utanmadan çekmektir.', 1], ['Geri çekilip bekle', .2, 'Savunma geri koştu ama şut geldi.'], ['Üstüne bas', .27, 'Baskı kırıldı, şut geldi!']] },
+  { biz: 0, w: 3, b: 'Rakip baskı kuruyor', t: 'Top ceza sahanın çevresinde dönüyor. Rakip pas atacak adam arıyor, şut çeken yok.', o: [['Pas yollarını kapat', .07, 'Aradılar, bulamadılar, uzaktan vurdular.'], ['Topa koş', .22, 'Bir adam boş kaldı, şut geldi.'], ['Ofsayta düşür', .17, 'Çizgi çıktı ama biri unuttu.']] },
+  { biz: 0, w: 2, b: 'Aleyhte serbest vuruş', t: '{a} topun başında. Uzaktan sert vurmasıyla tanınıyor, gözü kalede.', o: [['Barajı kalabalık kur', .08, 'Barajı aşmaya çalıştı.'], ['Adam adama dur', .2, 'Doğrudan kaleye vurdu.'], ['Barajı zıplatma', .14, 'Barajın üstünden geçirdi.']] },
+  { biz: 0, w: 2, b: 'Aleyhte korner', t: 'Rakibin uzun stoperleri geldi. {a} penaltı noktasında tek başına dolaşıyor.', o: [['{a} için adam ver', .08, 'Markajdaydı, zor pozisyonda vurdu.'], ['Alan savunması yap', .19, 'Alanda bekleyen çok, topa çıkan az.'], ['Bir adamı kontraya bırak', .23, 'Bir kişi eksik savundun.']] },
+  { biz: 1, pen: 1, w: 1.1, b: 'Penaltı kazandın!' }, { biz: 0, pen: 1, w: 1.1, b: 'Rakip penaltı kazandı' } ];
+const KOSE = ['sola', 'ortaya', 'sağa'];
+function kararSec(M, k, me) { const biz = +(k === me), l = KARAR.filter(d => d.biz === biz && d !== M.sonK); let z = rnd() * sum(l.map(d => d.w)), d = l.find(d => (z -= d.w) <= 0) || l[0]; M.sonK = d;
+  const s = M.S[k], a = who(s, d.pen ? { K: 0, D: .1, O: .6, F: 2 } : { K: 0, D: .15, O: 1, F: 2 }), b = who(s, { K: 0, D: .2, O: 1, F: 1.5 }, a); if (!a) return null; M.ks++; M.kd = M.min;
+  const ad = x => x.replace('{a}', G.P[a].n).replace('{b}', b ? G.P[b].n : 'takım arkadaşı');
+  if (d.pen) { const e = pick([0, 0, 1, 2, 2]); return { k, a, pen: 1, biz, e, b: d.b, t: biz ? `${G.P[a].n} topu noktaya koydu. Kaleci ${KOSE[e]} ${e === 1 ? 'kilitlenmiş, hiç kıpırdamıyor' : 'doğru ufak ufak kayıyor'}. Nereye vurulsun?` : `${G.P[a].n} topun başında, gözü ${KOSE[e]} kayıyor. Kalecin ne yapsın?`, o: biz ? ['Sola vur', 'Ortaya vur', 'Sağa vur'] : ['Sola atla', 'Ortada kal', 'Sağa atla'] }; }
+  return { k, a, biz, b: d.b, t: ad(d.t), d, o: d.o.map(o => ad(o[0])) }; }
+function kararCoz(M, i) { const K = M.karar, k = K.k, H = M.S.map(rates), q = clamp(H[k].A / H[1 - k].D, .75, 1.35); M.karar = null;
+  if (K.pen) { const x = rnd() < .6 ? K.e : pick([0, 1, 2].filter(v => v !== K.e)), ayni = x === i, e = vurus(M, k, ayni ? .3 : .92, { a: K.a, pt: 1 }); return { ev: e, say: ayni ? (K.biz ? 'Kaleci köşeyi bildi!' : 'Kalecin doğru köşede!') : (K.biz ? 'Kaleci ters köşede!' : 'Kalecin ters tarafta kaldı!') }; }
+  const o = K.d.o[i]; if (!o[1]) { const x = M.S[1 - k], id = who(x, { K: 0, D: 1.2, O: 1, F: .2 }); x.faul++; return { ev: o[3] ? kartVer(M, 1 - k, id) : null, say: o[2] }; }
+  return { ev: vurus(M, k, o[1] * q, { a: K.a }), say: o[2] }; }
+// Kenardan seslenme: 10 dakika sürer, 12 dakikada bir yapılabilir. Etkisi skora ve dakikaya göre değişir
+const SES = { cesaret: 'Cesaret ver', sakin: 'Sakinleştir', bastir: 'Bastırın!' };
+function seslen(M, k, v) { const s = M.S[k], d = s.gol - M.S[1 - k].gol, gec = M.min >= 70; let iyi = true, B;
+  if (v === 'cesaret') { iyi = d < 0; B = { A: iyi ? 1.09 : 1.02, M: iyi ? 1.04 : 1.01, D: 1 }; } else if (v === 'sakin') { iyi = d > 0; B = { A: .98, M: iyi ? 1.04 : 1, D: iyi ? 1.09 : 1.02 }; }
+  else { iyi = gec && d <= 0; B = { A: iyi ? 1.12 : 1.05, M: 1, D: .95 }; s.xi.forEach((id, i) => { if (id && i) G.P[id].c = Math.max(20, G.P[id].c - 2.5); }); }
+  s.bo = { ...B, t: M.min + 10 }; s.sesT = M.min; return iyi; }
+const sesHazir = (M, s) => s.sesT == null || M.min - s.sesT >= 12;
+// Devre arası konuşması
+const KONUS = { ov: 'Öv', gaz: 'Gaza getir', kiz: 'Fırça at' };
+function konus(M, k, v) { const s = M.S[k], d = s.gol - M.S[1 - k].gol, iyi = rnd() < { ov: d > 0 ? .85 : d ? .3 : .6, gaz: .62, kiz: d < 0 ? .68 : d ? .15 : .4 }[v], c = iyi ? (v === 'kiz' ? 1.09 : 1.06) : (v === 'kiz' ? .94 : .98);
+  s.bo = { A: c, M: c, D: iyi ? 1.03 : 1, t: M.min + 22 }; s.xi.forEach(id => { if (id) G.P[id].m = clamp(G.P[id].m + (iyi ? 2 : v === 'kiz' ? -4 : -1), 10, 100); }); return iyi; }
+
+// Bir dakikayı oynatır. auto: oyuncunun takımını da bilgisayar yönetir. M.canli: karar anları çıkabilir
 function minute(M, auto) {
-  M.min++; const [H, A] = M.S, r = [rates(H), rates(A)]; let out = null;
+  M.min++; const [H, A] = M.S; M.S.forEach(s => { if (s.bo && M.min > s.bo.t) s.bo = null; }); const r = [rates(H), rates(A)]; let out = null, yan = null;
   M.S.forEach((s, k) => { const mine = s.t === G.me && !auto, d = s.gol - M.S[1 - k].gol;
-    s.xi.forEach((id, i) => { if (id && i) { const p = G.P[id]; p.c = Math.max(20, p.c - .29 * PRES[s.pres][2] * (p.a > 31 ? 1.15 : 1)); } });
+    s.xi.forEach((id, i) => { if (id && i) { const p = G.P[id]; p.c = Math.max(20, p.c - .29 * PRES[s.pres][2] * TEMPO[s.tempo][2] * (p.a > 31 ? 1.15 : 1)); } });
     if (s.t !== G.me) s.stil = M.min > 70 && d < 0 ? 'hucum' : M.min > 80 && d > 0 ? 'savunma' : s.stil;
     if (!mine && [60, 70, 78].includes(M.min)) { const l = s.xi.slice(1).filter(Boolean).sort((a, b) => G.P[a].c - G.P[b].c)[0]; if (l) autoSub(M, k, l); } });
-  const mh = r[0].M ** 3 * (M.nt ? 1 : 1.12), k = rnd() < mh / (mh + r[1].M ** 3) ? 0 : 1, s = M.S[k], o = M.S[1 - k]; s.top++;
+  const ust = (s, o) => PAS[s.pas][1] * (s.pas === 'kisa' && o.pres === 'yuksek' ? .94 : 1), mh = (r[0].M * ust(H, A)) ** 3 * (M.nt ? 1 : 1.12), k = rnd() < mh / (mh + (r[1].M * ust(A, H)) ** 3) ? 0 : 1, s = M.S[k], o = M.S[1 - k]; s.top++;
   const q = clamp(r[k].A / r[1 - k].D, .5, 2) ** 1.5 * (M.nt ? 1 : k ? .95 : 1.05);
-  if (rnd() < .25 * q * STIL[s.stil][1] * STIL[o.stil][2]) { s.sut++;
-    const a = who(s, { K: 0, D: .25, O: 1, F: 2.4 }), z = rnd(), g = .115 * q; let res = z < g ? 'gol' : z < g + .3 ? 'kurtar' : z < g + .34 ? 'direk' : 'dis';
-    if (res === 'gol' || res === 'kurtar') s.isa++;
-    const as = rnd() < .75 ? who(s, { K: .03, D: .5, O: 1.6, F: 1 }, a) : null;
-    if (res === 'gol') { s.gol++; G.P[a].g++; if (as) G.P[as].as++; }
-    out = { m: M.min, k, tip: 'sut', res, a, b: as, kl: o.xi[0], sk: [H.gol, A.gol] }; M.ev.push(out);
-  } else if (rnd() < .04) { const f = 1 - k, x = M.S[f], a = who(x, { K: .05, D: 1.4, O: 1, F: .5 }); if (a) { const red = rnd() < .03 || x.y[a]; x.y[a] = 1; G.P[a].y++;
-      out = { m: M.min, k: f, tip: red ? 'kirmizi' : 'sari', a }; M.ev.push(out);
-      if (red) { x.xi[x.xi.indexOf(a)] = null; G.P[a].sus = 2; } else if (G.P[a].y % 4 === 0) G.P[a].sus = 2; } }
+  for (const [x, n, z] of [[s, ri(6, 10), r[k].M], [o, ri(1, 4), r[1 - k].M]]) { const m = Math.max(1, n + (x.pas === 'kisa' ? 2 : x.pas === 'uzun' ? -2 : 0)); x.ps += m; const ac = clamp(.74 + (z - 58) / 220 + (x.pas === 'kisa' ? .05 : x.pas === 'uzun' ? -.08 : 0), .5, .92); for (let i = 0; i < m; i++) if (rnd() < ac) x.pi++; }
+  if (rnd() < .3) { o.mud++; ver(o, who(o, { K: 0, D: 1.3, O: 1, F: .2 }), .05); } ver(s, who(s, { K: 0, D: .8, O: 1.2, F: .8 }), .035); ver(o, pick(o.xi), -.03);
+  let gu = 1;
+  if (rnd() < .25 * q * STIL[s.stil][1] * STIL[o.stil][2] * PAS[s.pas][2] * (s.pas === 'uzun' && o.pres === 'yuksek' ? 1.1 : 1) * YON[s.yon][1] * TEMPO[s.tempo][1] * TEMPO[o.tempo][1] * SERT[o.sert][2]) { gu = 3;
+    if (M.canli && !auto && M.ks < 6 && M.min - M.kd > 7 && rnd() < .28) M.karar = kararSec(M, k, H.t === G.me ? 0 : 1);
+    if (!M.karar) { out = vurus(M, k, .115 * q * YON[s.yon][2] * (rnd() < .15 ? 3 : .65)); if (out && out.g > .28) gu = 5; }
+  } else if (rnd() < .04 * SERT[o.sert][1]) { o.faul++; out = kartVer(M, 1 - k, who(o, { K: .05, D: 1.4, O: 1, F: .5 }), rnd() < .03); }
   else if (rnd() < .0035) { const a = who(s, { K: .2, D: 1, O: 1, F: 1 }); if (a) { G.P[a].inj = ri(2, 7); out = { m: M.min, k, tip: 'sakat', a }; M.ev.push(out);
       if (s.t === G.me && !auto && s.subs < 5 && s.bench.length) M.need = a; else if (!autoSub(M, k, a)) s.xi[s.xi.indexOf(a)] = null; } }
-  return { poss: k, ev: out }; }
+  else { const z = rnd(), f = .17 * SERT[o.sert][1]; if (z < f) { o.faul++; yan = { tip: 'faul', k: 1 - k, a: who(o, { K: 0, D: 1.2, O: 1, F: .6 }) }; } else if (z < f + .035) { s.ofs++; yan = { tip: 'ofs', k, a: who(s, { K: 0, D: .1, O: .6, F: 2 }) }; } else if (z < f + .065) { s.kor++; yan = { tip: 'kor', k }; } }
+  M.mo.push(k ? -gu : gu);
+  return { poss: k, ev: out, yan }; }
 
 // --- İlçeler Kupası ---
 // 973 ilçe, tek maç eleme, on tur. En güçlü 51 ilçe ilk turu bay geçer; kalan 922 ilçe 461 maçla ikinci tura kalanları belirler.
@@ -227,13 +300,20 @@ function endCup(M) { const [h, a] = M.S, me = G.me, k = h.t === me ? 0 : 1, r = 
   G.conf = clamp(G.conf + ((win ? 1 : 0) - e) * 8 + (win && r === 9 ? 25 : 0), 0, 100);
   { const n = att(M); if (!k || r === 9) money('Kupa bilet geliri (' + sayi(n) + ' seyirci)', n * LIG[G.tier].bilet * (r === 9 ? .5 : 1) / 1e6); }
   squad(me).forEach(p => { if (p.sus) p.sus--; if (p.inj && M.ev.some(v => v.tip === 'sakat' && v.a === p.id)) news(p.n + ' kupada sakatlandı, ' + p.inj + ' hafta yok.', 1); p.c = Math.min(100, p.c + (100 - p.c) * .4 + 4); p.m = clamp(p.m + (win ? 4 : -3), 10, 100); });
-  cupRound([h.t, a.t, x, y, M.pen]); cover(); fixXI(me); return { win, r, opp }; }
+  G.gun = kupaGun(r); cupRound([h.t, a.t, x, y, M.pen]); cover(); fixXI(me); return { win, r, opp }; }
 
 // --- Hafta sonu ---
 const pts = r => r[1] * 3 + r[2];
 const cmp = (a, b) => b.p - a.p || (b.a - b.y) - (a.a - a.y) || b.a - a.a || a.t - b.t;
 const table = (tier = G.tier, g = G.gi) => G.L[tier][g].map(t => { const r = G.tb[t]; return { t, o: r[0], g: r[1], b: r[2], m: r[3], a: r[4], y: r[5], p: pts(r) }; }).sort(cmp);
 const derby = (a, b) => CLUBS[a].il === CLUBS[b].il && (G.tier < 3 || BASE[a].rakip === b); // üst liglerde aynı ilin ilçeleri, alt liglerde ezeli rakip
+
+// Haftanın öbür maçları: önce başlayanlar bitmiştir, aynı saattekiler seninkiyle birlikte oynanır, sonrakiler başlamamıştır
+function yanMac(M) { const w = G.week, P = program(w), F = G.fix[w], ben = P[F.findIndex(m => m.includes(G.me))]; M.yan = [];
+  F.forEach((f, i) => { if (f.includes(G.me)) return; const x = { m: newMatch(...f), p: P[i], z: Math.sign(P[i].z - ben.z) }; if (x.z < 0) while (x.m.min < 90) minute(x.m, true); M.yan.push(x); }); }
+// O anki skorlarla puan durumu
+function canliTablo(M, sh) { const ids = act(), eski = ids.map(t => [...G.tb[t]]), once = table().map(r => r.t); addRes([M.S[0].t, M.S[1].t, ...sh]); M.yan.forEach(x => { if (x.z <= 0) addRes([x.m.S[0].t, x.m.S[1].t, x.m.S[0].gol, x.m.S[1].gol]); });
+  const l = table().map((r, i) => ({ ...r, i: i + 1, f: once.indexOf(r.t) - i })); ids.forEach((t, i) => G.tb[t] = eski[i]); return l; }
 
 // --- Play-off ---
 // Her grupta dört takım: 1-4 ve 2-3 eşleşir, final galibi yükselir. G.po.up[kademe][grup] = yükselen
@@ -244,7 +324,7 @@ function startPO() { G.po = { up: LIG.map(() => []), my: null };
     if (i >= 0) { const opp = q[3 - i]; G.po.my = { t, g, r: 0, h: i < 2 ? G.me : opp, a: i < 2 ? opp : G.me, other: i === 0 || i === 3 ? [q[1], q[2]] : [q[0], q[3]] }; }
     else G.po.up[t][g] = ko(ko(q[0], q[3]), ko(q[1], q[2])); })); }
 function pens() { const s = [0, 0]; for (let i = 0; i < 5; i++) for (const k of [0, 1]) if (rnd() < .76) s[k]++; while (s[0] === s[1]) for (const k of [0, 1]) if (rnd() < .76) s[k]++; return s; }
-function endPO(M) { const m = G.po.my, [x, y] = M.S.map(s => s.gol); if (x === y && !M.pen) M.pen = pens();
+function endPO(M) { G.gun = poGun(G.po.my.r); const m = G.po.my, [x, y] = M.S.map(s => s.gol); if (x === y && !M.pen) M.pen = pens();
   const w = (M.pen ? M.pen[0] > M.pen[1] : x > y) ? m.h : m.a, me = G.me, win = w === me, t = m.t; let out;
   if (m.h === G.me) money('Play-off bilet geliri (' + sayi(att(M)) + ' seyirci)', att(M) * LIG[G.tier].bilet / 1e6);
   squad(G.me).forEach(p => { p.c = Math.min(100, p.c + (100 - p.c) * .55 + 6); if (p.inj) p.inj--; if (p.sus) p.sus--; });
@@ -257,13 +337,16 @@ const money = (x, v) => { G.cash += v; G.log.unshift({ x, v, w: G.week }); G.log
 function endWeek(M) {
   const res = [], me = G.me, W = G.week, all = M ? [M] : [], before = G.conf; let k = -1, drb = false; // M yoksa bay haftası
   for (const [h, a] of G.fix[W]) { if (h === me || a === me) { res.push([h, a, M.S[0].gol, M.S[1].gol]); continue; }
-    const m = newMatch(h, a); while (m.min < 90) minute(m, true); all.push(m); res.push([h, a, m.S[0].gol, m.S[1].gol]); }
+    const x = M && M.yan && M.yan.find(x => x.m.S[0].t === h), m = x ? x.m : newMatch(h, a); while (m.min < 90) minute(m, true); all.push(m); res.push([h, a, m.S[0].gol, m.S[1].gol]); }
   if (M) { k = M.S[0].t === me ? 0 : 1; const mine = M.S[k], opp = M.S[1 - k], R = Math.sign(mine.gol - opp.gol), diff = strength(me) - strength(opp.t) + (k ? -2 : 2);
   drb = derby(me, opp.t); G.conf = clamp(G.conf + ((R + 1) / 2 - 1 / (1 + 10 ** (-diff / 18))) * (drb ? 20 : 13), 0, 100);
   if (G.conf < before) G.conf = Math.max(0, before - (before - G.conf) * (1 + G.bt.lv * .2)); // verilen söz baskıyı artırır
   G.form.push(R);
   if (drb && R) news(CLUBS[opp.t].n + ' derbisini ' + (R > 0 ? 'kazandın, ilçe bayram ediyor.' : 'kaybettin, taraftar üzgün.'), R < 0); }
   if (M) att(M); // tablo değişmeden önce
+  all.forEach(m => { const b = enIyi(m); if (b && G.P[b.id]) G.P[b.id].mm = (G.P[b.id].mm || 0) + 1; m.S.forEach((s, i) => Object.keys(s.pu).forEach(id => { const p = G.P[id]; if (!p) return; p.rt = (p.rt || 0) + puan(m, i, +id); p.rn = (p.rn || 0) + 1; if (p.pos === 'K' && !m.S[1 - i].gol) p.cs = (p.cs || 0) + 1; })); });
+  if (M) { const I = G.ist, sa = s => [s.gol, s.xg, s.sut, s.isa, s.bs, s.top / Math.max(1, M.S[0].top + M.S[1].top) * 100, s.ps, s.pi, s.kor, s.faul, s.kart, s.mud]; I.o++; sa(M.S[k]).forEach((v, i) => I.a[i] = Math.round((I.a[i] + v) * 100) / 100); sa(M.S[1 - k]).forEach((v, i) => I.b[i] = Math.round((I.b[i] + v) * 100) / 100); if (!M.S[1 - k].gol) I.t0++;
+    M.ev.forEach(e => { if (e.res === 'gol') I[e.k === k ? 'gd' : 'yd'][Math.min(5, Math.floor((e.m - 1) / 15))]++; }); }
   G.res.push(res); res.forEach(addRes); otherGroups(W);
   const played = new Set(Object.values(G.P).filter(p => p.out && !p.inj && rnd() < .8).map(p => (p.gp++, p.id))); all.forEach(m => m.S.forEach((s, i) => { const r = Math.sign(s.gol - m.S[1 - i].gol);
     squad(s.t).forEach(p => { const pl = s.played.has(p.id); if (pl) { p.gp++; played.add(p.id); }
@@ -281,7 +364,7 @@ function endWeek(M) {
   if (k === 0) { G.att = M.att; G.sey[0] += M.att; G.sey[1]++; G.sey[2] = Math.max(G.sey[2], M.att); money('Bilet geliri (' + G.att.toLocaleString('tr-TR') + ' seyirci)', G.att * LIG[G.tier].bilet / 1e6); }
   money('Sponsor ödemesi', G.spons * (G.bt.sp === 'prim' ? .7 : 1)); if (G.bt.sp === 'prim' && G.form.length && M && G.form[G.form.length - 1] > 0) money('Sponsor galibiyet primi', G.spons * .75); money('Haftalık maaşlar', -sum(squad(me).map(wage)));
   { const x = sum(loansOut().map(p => p.w * p.out.f)); if (x) money('Kiradaki oyuncuların maaş payı', -x); }
-  G.week++;
+  G.week++; G.gun = cts(W) + 1;
   if (M) M.S[k].xi.concat(squad(me).map(p => p.id)).filter((x, i, a) => a.indexOf(x) === i).forEach(id => { const p = G.P[id], e = t => M.ev.some(e => t.includes(e.tip) && e.a === id); if (!p || p.t !== me) return;
     if (p.inj && e(['sakat'])) news(p.n + ' sakatlandı, ' + p.inj + ' hafta yok.', 1); else if (p.sus && e(['sari', 'kirmizi'])) news(p.n + ' cezalı, bir maç yok.', 1); });
   cover(); fixXI(me); scoutWeek(); rivalWeek(); makeOffers(); fillMarket();
