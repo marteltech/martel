@@ -30,8 +30,8 @@ const LIG = [
   { n: 'Süper Lig', g: 1, n2: 16, up: 0, po: 0, dn: 3, s: 75, bilet: 18, cap: 30000, para: 1, sp: .16, acad: 2.5, kural: 'Birinci şampiyon olur, son 3 takım düşer.' },
   { n: '1. Lig', g: 1, n2: 18, up: 2, po: 3, dn: 4, s: 69, bilet: 11, cap: 16000, para: .35, sp: .05, acad: 1.2, kural: 'İlk 2 yükselir, 3-6 arası play-off oynar, son 4 düşer.' },
   { n: '2. Lig', g: 2, n2: 36, up: 1, po: 2, dn: 4, s: 64, bilet: 8, cap: 10000, para: .16, sp: .025, acad: .6, kural: 'Birinci yükselir, 2-5 arası play-off oynar, son 4 düşer.' },
-  { n: '3. Lig', g: 4, n2: 72, up: 1, po: 2, dn: 2, s: 59, bilet: 6, cap: 6000, para: .09, sp: .016, acad: .35, kural: 'Birinci yükselir, 2-5 arası play-off oynar, son 2 düşer.' },
-  { n: '4. Lig', g: 4, n2: 72, up: 1, po: 2, dn: 4, s: 55, bilet: 5, cap: 4000, para: .05, sp: .01, acad: .2, kural: 'Birinci yükselir, 2-5 arası play-off oynar, son 4 düşer.' },
+  { n: '3. Lig', g: 4, n2: 72, up: 1, po: 2, dn: 4, s: 59, bilet: 6, cap: 6000, para: .09, sp: .016, acad: .35, kural: 'Birinci yükselir, 2-5 arası play-off oynar, son 4 düşer.' },
+  { n: '4. Lig', g: 4, n2: 72, up: 3, po: 4, dn: 4, s: 55, bilet: 5, cap: 4000, para: .05, sp: .01, acad: .2, kural: 'İlk 3 yükselir, 4-7 arası play-off oynar, son 4 düşer.' },
   { n: 'BAL 1', g: 16, n2: 256, up: 1, po: 0, dn: 2, s: 50, bilet: 3, cap: 2000, para: .025, sp: .006, acad: .1, kural: 'Yalnızca birinci yükselir, son 2 düşer.' },
   { n: 'BAL 2', g: 16, n2: 256, up: 1, po: 2, dn: 2, s: 46, bilet: 2.5, cap: 1300, para: .015, sp: .004, acad: .06, kural: 'Birinci yükselir, 2-5 arası play-off oynar, son 2 düşer.' },
   { n: 'BAL 3', g: 16, n2: 247, up: 1, po: 2, dn: 0, s: 42, bilet: 2, cap: 800, para: .01, sp: .003, acad: .04, kural: 'Birinci yükselir, 2-5 arası play-off oynar. En alt kademe, düşme yok.' }];
@@ -45,8 +45,7 @@ const BASE = [];
   const var_ = new Set(BASE.map(c => c.il + '/' + c.n));
   ILLER.forEach((x, g) => { const dolu = new Set(BASE.filter(c => c.g === g).map(c => c.l)), havuz = x.lk.concat(GENEL.map((_, i) => GENEL[(i + g * 7) % GENEL.length])).filter(l => !dolu.has(l) && dolu.add(l)); let k = 0;
     x.ic.forEach(n => { if (!var_.has(x.il + '/' + n)) ekle(n, x.il, havuz[k++], g); }); });
-  const say = {}; BASE.forEach(c => say[c.n] = (say[c.n] || 0) + 1); // aynı adlı ilçeler ve merkez ilçeler il adıyla yazılır
-  BASE.forEach(c => { if (c.n === 'Merkez') c.n = c.il + ' Merkez'; else if (say[c.n] > 1) c.n += ' (' + c.il + ')'; });
+  BASE.forEach(c => { c.n = c.ad + ' (' + c.il + ')'; }); // her ilçe bağlı olduğu ille yazılır
   let s = 1923; const rs = () => (s = s * 48271 % 2147483647) / 2147483647;
   const sira = BASE.map((_, i) => i).slice(132).map(i => [rs(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]); let j = 0;
   [...Array(132).keys(), ...sira].forEach((i, r) => { while (r >= j) { const t = LIG.findIndex((l, q) => r < LIG.slice(0, q + 1).reduce((a, x) => a + x.n2, 0)); BASE[i].tier = t; BASE[i].s = Math.round((LIG[t].s + ((i * 7) % 12 - 5.5) * .6) * 10) / 10; j++; } });
@@ -55,5 +54,5 @@ const BASE = [];
 const CLUBS = BASE.map(c => ({ ...c }));
 // Oyuncunun kendi kulübünde değiştirdiği lakap ve forma (eski kayıtlarda ilçe adı da olabilir)
 function applyOwn(o) { BASE.forEach((c, i) => CLUBS[i] = { ...c }); if (!o || !BASE[o.i] || !/^#[0-9a-f]{6}$/i.test(o.c) || !/^#[0-9a-f]{6}$/i.test(o.k) || !DESEN[o.d]) return;
-  Object.assign(CLUBS[o.i], { l: String(o.l).slice(0, 18), c: o.c, k: o.k, d: o.d }); if (o.n) Object.assign(CLUBS[o.i], { n: String(o.n).slice(0, 18), il: String(o.il || CLUBS[o.i].il).slice(0, 18) }); }
+  Object.assign(CLUBS[o.i], { l: String(o.l).slice(0, 18), c: o.c, k: o.k, d: o.d }); if (o.n) { const ad = String(o.n).slice(0, 18), il = String(o.il || CLUBS[o.i].il).slice(0, 18); Object.assign(CLUBS[o.i], { ad, il, n: ad + ' (' + il + ')' }); } }
 const kisa = (t, g) => LIG[t].n + (LIG[t].g > 1 ? ', ' + (g + 1) + '. grup' : '');
