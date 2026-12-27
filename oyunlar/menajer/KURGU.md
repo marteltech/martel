@@ -66,6 +66,8 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 - **Anlatım:** Spiker Kemal Coşar ve yorumcu Rıfat Hoca (ikisi de kurgusal) `anlatim.js` içindeki sözlerle anlatır.
 - **Canlı puan durumu:** Aynı saatteki maçlar seninkiyle birlikte oynanır; önce başlayanlar bitmiş, sonrakiler başlamamış sayılır.
 
+- **Kesinleşme:** Kalan maçların en kötü ve en iyi sonucunda bile değişmeyecek şampiyonluk, yükselme, play-off ve düşme puan durumunda işaretlenir (`motor.js`, `kesin`). Puan eşitliği maç bitene kadar açık sayılır.
+
 ## Takvim
 
 - İlk sezon Ağustos 2026'da başlar (15 Ağustos ya da sonraki ilk cumartesi). Devre arasında üç hafta maç yoktur.
