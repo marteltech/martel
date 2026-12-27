@@ -65,6 +65,14 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 - Üst iki lig cuma-pazar, 2-4. Lig cumartesi ve pazar, BAL pazar 14.00'te oynar. Son üç haftada bütün maçlar aynı saattedir. Kupa çarşamba 20.00'dedir.
 - Oyun maç gününe ilerletilir; haftalık gelir, gelişim ve teklifler maç haftası bitince işlenir.
 
+## Oyuncu özellikleri
+
+- Saha oyuncularında 12, kalecilerde 9 özellik vardır (1-99). Güç, mevkinin beş ana özelliğinin ortalamasıdır; lig düzeyi yükseldikçe özellikler de aynı oranda yükselir (Süper Lig ortalaması 75, BAL 3 ortalaması 42).
+- Potansiyel her özellik için ayrı hesaplanır: teknik ve zihin daha çok, fizik daha az gelişir. 30 yaşından sonra hız ve dayanıklılık düşer, oyun görüşü ve soğukkanlılık artar.
+- **İstisnalar:** 23 yaş altının yaklaşık %3'ü ligini aşan cevherdir. 31 yaş ve üstünün yaklaşık %4'ü alt lige inmiş eski yıldızdır. On beş oyuncudan birinin tek bir özelliği liginin çok üstündedir.
+- Maça etkisi: şut golü, refleks kurtarışı, soğukkanlılık penaltıyı, duran top serbest vuruşu, hız kontrayı, kafa korneri, dayanıklılık yorulmayı, oyun görüşü asisti, top kapma müdahaleyi etkiler.
+- Başka kulüplerin oyuncularında özellikler aralıkla görünür, potansiyel ancak izletince açılır.
+
 ## Diğer kurallar
 
 - 18 takımlı gruplarda sezon 34, diğerlerinde 30 haftadır. 15 takımlı grupta her takım sezonda iki hafta bay geçer.
