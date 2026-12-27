@@ -1,0 +1,77 @@
+package com.dokuyucu.oblonfutbol;
+
+import android.app.Activity;
+import android.content.pm.ApplicationInfo;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.Gravity;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.TextView;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+
+/** Oyunu tam ekran bir web görünümünde açar. Dosyalar uygulamanın içinden gelir, internet kullanılmaz. */
+public class Oyun extends Activity {
+  // Kariyer kaydı bu adrese bağlıdır; değiştirilirse eski kayıtlar görünmez
+  private static final String KOK = "https://oyun.oblonfutbol.invalid/";
+  // Geri tuşu: pencere açıksa kapat, başka sekmedeyse ana sekmeye dön, yoksa uygulamadan çık
+  private static final String GERI = "(function(){try{var l=document.getElementById('live');if(document.getElementById('jen')||(l&&!l.hidden))return 0;"
+      + "if(dlg.open){var o=new Event('cancel',{cancelable:true});if(dlg.dispatchEvent(o))dlg.close();return 1}"
+      + "var a=Object.keys(TAB)[0];if(G&&view!==a){A.tab(a);return 1}}catch(e){}return 0})()";
+  private WebView web;
+  private long sonCokme = -60000;
+
+  @Override protected void onCreate(Bundle b) {
+    super.onCreate(b);
+    if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
+    kur();
+  }
+
+  private void kur() {
+    web = new WebView(this);
+    web.setBackgroundColor(getColor(R.color.koyu));
+    web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
+    WebSettings s = web.getSettings();
+    s.setJavaScriptEnabled(true);
+    s.setDomStorageEnabled(true);
+    s.setMediaPlaybackRequiresUserGesture(false);
+    s.setAllowFileAccess(false);
+    s.setAllowContentAccess(false);
+    web.setWebViewClient(new WebViewClient() {
+      @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+        if (r.getUrl().toString().equals(KOK)) try { return new WebResourceResponse("text/html", "utf-8", getAssets().open("oyun.html")); } catch (IOException e) { }
+        return new WebResourceResponse("text/plain", "utf-8", 404, "Yok", null, new ByteArrayInputStream(new byte[0]));
+      }
+      @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return true; }
+      // Sistem belleği boşaltmak için görünümü kapatırsa oyun son kayıttan yeniden açılır
+      @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+        if (v != web) return true;
+        long an = SystemClock.elapsedRealtime(); boolean ustuste = an - sonCokme < 60000; sonCokme = an;
+        if (ustuste) uyar(); else kur();
+        v.destroy();
+        return true;
+      }
+    });
+    setContentView(web);
+    web.loadUrl(KOK);
+  }
+
+  // Web motoru üst üste çökerse yeniden denemek yerine ne yapılacağını söyler
+  private void uyar() {
+    web = null;
+    TextView y = new TextView(this);
+    y.setText("Oyun açılamadı.\n\nPlay Store’dan “Android System WebView” ve “Chrome” uygulamalarını güncelleyip oyunu yeniden aç. Kariyerin silinmez.");
+    y.setTextColor(0xFFFFFFFF); y.setTextSize(18); y.setGravity(Gravity.CENTER); y.setPadding(60, 60, 60, 60);
+    setContentView(y);
+  }
+
+  @Override public void onBackPressed() { if (web == null) { finish(); return; } web.evaluateJavascript(GERI, r -> { if (!"1".equals(r)) moveTaskToBack(true); }); }
+  @Override protected void onPause() { if (web != null) web.onPause(); super.onPause(); }
+  @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
+  @Override protected void onDestroy() { if (web != null) web.destroy(); super.onDestroy(); }
+}
