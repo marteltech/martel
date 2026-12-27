@@ -21,7 +21,22 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 | PGL 2 | 128 | 8 × 16 | birinci | 2-5 | gruptan son 2 |
 | PGL 3 | 128 | 8 × 16 | birinci | 2-5 | gruptan son 2 |
 | PGL 4 | 128 | 8 × 16 | birinci | 2-5 | gruptan son 4 |
-| PGL 5 | 247 | 16 grup, 15 ya da 16 takımlı | birinci | 2-5 | yok |
+| PGL 5 | 247 | 16 grup, 15 ya da 16 takımlı | birinci | 2-5 | gruptan son 2 lig dışı kalır |
+
+## Kovulma yok, oyunun sonu
+
+- Yönetim menajeri kovmaz. Güven düşükse bütçe küçülür ve yönetim bir plan ister; yeni sezon en az 35 güvenle başlar.
+- Oyun yalnızca kulüp PGL 5'te son iki sıraya düşünce biter: bütün liglerden düşülmüştür. Kariyer özeti gösterilir, yeni kariyere başlanır. Uyarı sezon boyunca ana ekranda durur.
+- Bilgisayarın yönettiği lig dışı ilçeler yaz elemesiyle geri döner; böylece 973 ilçe hep oyundadır.
+
+## Menajerin dünyası (`olay.js`, ekranlar `menajer.js`)
+
+- **Olaylar:** Haftaların yarısından çoğunda bir olay çıkar; iki ya da üç seçeneğin etkisi ve varsa ihtimali önceden yazar. Bazılarının devamı gelir ya da söz verdirir. Karar vermemek ceza getirmez.
+- **Görevler:** Aynı anda üç görev vardır, süre sınırı yoktur. Bitince iki ödülden biri seçilir; haftada bir görev değiştirilebilir.
+- **Menajer:** Maç, görev, olay ve başarımlar deneyim kazandırır. Her seviye bir yetenek puanıdır; altı yetenek üçer basamaktır. 25 başarım vardır.
+- **Taraftar desteği:** Sonuçlarla ve kararlarla değişir, maça gelen seyirciyi etkiler.
+- **Basın:** Lig maçından sonra isteğe bağlı bir açıklama yapılır.
+- Oyunda gerçek para, şans kutusu, günlük giriş zorunluluğu ya da oynamayana ceza yoktur.
 
 Üç aşamalı eski kayıtlarda gruplar bozulmadan yeni aşamalara dağıtılır (`motor.js`, `pglBol`).
 
@@ -102,7 +117,7 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 
 - 18 takımlı gruplarda sezon 34, diğerlerinde 30 haftadır. 15 takımlı grupta her takım sezonda iki hafta bay geçer.
 - Gruplar her sezon coğrafi sıraya göre yeniden kurulur, yakın iller bir araya gelir.
-- **Seyirci:** Ev sahibi ilçenin nüfusunun kademeye göre %2,5'i (PGL 5) ile %25'i (Süper Lig) arası maça gelir. Lig sırası, güven, derbi ve maçın önemi bunu değiştirir; stat kapasitesi sınırlar. Başlangıç statları da nüfusa göre büyür ya da küçülür. Nüfuslar yaklaşıktır (`nufus.js`, kaynak ve lisans dosyada).
+- **Seyirci:** Ev sahibi ilçenin nüfusunun kademeye göre %2,5'i (PGL 5) ile %25'i (Süper Lig) arası maça gelir. Lig sırası, taraftar desteği, derbi ve maçın önemi bunu değiştirir; stat kapasitesi sınırlar. Başlangıç statları da nüfusa göre büyür ya da küçülür. Nüfuslar yaklaşıktır (`nufus.js`, kaynak ve lisans dosyada).
 - Derbi: ilk üç ligde aynı ilin ilçeleri, alt liglerde ezeli rakipler. Seyirci artar, sonucun etkisi büyür.
 - Play-off tek maçtır; beraberlikte penaltılara gidilir.
 - Yalnızca oyuncunun grubunda tüm kadrolar tutulur; öbür gruplar güç puanıyla simüle edilir.

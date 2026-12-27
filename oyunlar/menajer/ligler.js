@@ -36,7 +36,7 @@ const LIG = [
   { n: 'PGL 2', g: 8, n2: 128, up: 1, po: 2, dn: 2, s: 48, bilet: 2.75, cap: 1600, para: .02, sp: .005, acad: .08, kural: 'Birinci yükselir, 2-5 arası play-off oynar, son 2 düşer.' },
   { n: 'PGL 3', g: 8, n2: 128, up: 1, po: 2, dn: 2, s: 46, bilet: 2.5, cap: 1300, para: .015, sp: .004, acad: .06, kural: 'Birinci yükselir, 2-5 arası play-off oynar, son 2 düşer.' },
   { n: 'PGL 4', g: 8, n2: 128, up: 1, po: 2, dn: 4, s: 44, bilet: 2.2, cap: 1000, para: .012, sp: .0035, acad: .05, kural: 'Birinci yükselir, 2-5 arası play-off oynar, son 4 düşer.' },
-  { n: 'PGL 5', g: 16, n2: 247, up: 1, po: 2, dn: 0, s: 42, bilet: 2, cap: 800, para: .01, sp: .003, acad: .04, kural: 'Birinci yükselir, 2-5 arası play-off oynar. En alt kademe, düşme yok.' }];
+  { n: 'PGL 5', g: 16, n2: 247, up: 1, po: 2, dn: 0, cik: 2, s: 42, bilet: 2, cap: 800, para: .01, sp: .003, acad: .04, kural: 'Birinci yükselir, 2-5 arası play-off oynar. Son 2 bütün liglerin dışında kalır.' }];
 const GENEL = 'Fırtınalar,Boralar,Yıldırımlar,Şafaklar,Doruklar,Çınarlar,Kuzgunlar,Şahinler,Doğanlar,Vaşaklar,Geyikler,Tilkiler,Yaban Atları,Ceylanlar,Kunduzlar,Turnalar,Leylekler,Kırlangıçlar,Arılar,Demirciler,Marangozlar,Değirmenler,Çobanlar,Meşeler,Ardıçlar,Kavaklar,Pınarlar,Irmaklar,Kayalar,Kuleler,Meteorlar,Kutup Yıldızları,Gökkuşakları,Çelikler,Yelkenler,Papatyalar'.split(',');
 // Kulüp listesi. İlk 132 kulüp üst liglerden başlar, kalan 841 ilçe sabit bir karışımla dağıtılır.
 const BASE = [];
