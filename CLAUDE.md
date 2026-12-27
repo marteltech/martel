@@ -23,7 +23,7 @@ Tüm akış: `/yeni-bolum [konu]` (`.claude/skills/yeni-bolum/SKILL.md`).
 - `bolumler/NNN-ad/`: `hikaye.md`, `senaryo.json`, `zamanlama.json`, `youtube.md`, `gorseller/`; üretilenler `cikti/` (git'e girmez).
 - `varliklar/arkaplanlar/`: yapay zekâ mekân kütüphanesi (bölümler arasında tekrar kullanılır).
 - `bolumler/ARSIV.md`: bölümler, kalıcı karakterler, mekân kütüphanesi.
-- `oyunlar/menajer/`: kanaldan bağımsız futbol menajerlik oyunu (düz HTML/JS). Kurgu ve lig kuralları `KURGU.md`; `ilceler.js` 973 ilçe, `ligler.js` kademeler ve kulüpler, `armalar.js` özgün ilçe armaları, `motor.js` kurallar ve simülasyon, `arayuz.js` ekranlar ve canlı maç.
+- `oyunlar/menajer/`: kanaldan bağımsız futbol menajerlik oyunu (düz HTML/JS). Kurgu ve lig kuralları `KURGU.md`; `ilceler.js` 973 ilçe, `ligler.js` kademeler ve kulüpler, `nufus.js` yaklaşık ilçe nüfusları, `armalar.js` özgün ilçe armaları, `motor.js` kurallar ve simülasyon, `arayuz.js` ekranlar ve canlı maç.
 - İlk iş: `bash kurulum.sh`. Yapay zekâ için ortamda `generativelanguage.googleapis.com` ağ sırrı (`x-goog-api-key`) gerekir.
 
 ## Kurallar

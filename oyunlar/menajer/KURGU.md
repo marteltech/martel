@@ -50,6 +50,7 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 
 - 18 takımlı gruplarda sezon 34, diğerlerinde 30 haftadır. 15 takımlı grupta her takım sezonda iki hafta bay geçer.
 - Gruplar her sezon coğrafi sıraya göre yeniden kurulur, yakın iller bir araya gelir.
+- **Seyirci:** Ev sahibi ilçenin nüfusunun kademeye göre %2,5'i (BAL 3) ile %25'i (Süper Lig) arası maça gelir. Lig sırası, güven, derbi ve maçın önemi bunu değiştirir; stat kapasitesi sınırlar. Başlangıç statları da nüfusa göre büyür ya da küçülür. Nüfuslar yaklaşıktır (`nufus.js`, kaynak ve lisans dosyada).
 - Derbi: ilk üç ligde aynı ilin ilçeleri, alt liglerde ezeli rakipler. Seyirci artar, sonucun etkisi büyür.
 - Play-off tek maçtır; beraberlikte penaltılara gidilir.
 - Yalnızca oyuncunun grubunda tüm kadrolar tutulur; öbür gruplar güç puanıyla simüle edilir.

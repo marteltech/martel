@@ -32,7 +32,7 @@ const mwage = p => .0168 * 1.17 ** (p.p - 70);     // aynı güçteki oyuncunun 
 // Sözleşme alanları: w maaş, until sözleşmenin bittiği sezon. Eski kayıtlara da eklenir.
 const contract = (p, extra) => { p.w = mwage(p) * (.9 + rnd() * .2); p.until = p.t < 0 ? 0 : G.year + extra; return p; };
 // Transfer sistemi alanları; eski kayıtlara eksikler eklenir
-function defaults(g) { g.sc ??= 1; g.watch ??= []; g.debt ??= []; g.pay ??= []; g.bol ??= -1; g.red ??= 0; Object.values(g.P).forEach(p => { p.sb ??= rnd() * 1.4 - .7; p.h ??= p.t >= 0 && rnd() < .4 ? BASE[p.t].g : ri(0, 80); }); }
+function defaults(g) { g.sc ??= 1; g.watch ??= []; g.debt ??= []; g.pay ??= []; g.bol ??= -1; g.red ??= 0; g.sey ??= [0, 0, 0]; Object.values(g.P).forEach(p => { p.sb ??= rnd() * 1.4 - .7; p.h ??= p.t >= 0 && rnd() < .4 ? BASE[p.t].g : ri(0, 80); }); }
 function migrate(g) { const o = G; G = g; if (g.v < 3) g.P = Object.fromEntries(Object.entries(g.P).filter(([, p]) => p.t === g.me)); defaults(g); Object.values(g.P).forEach(p => { if (!(p.w > 0) || p.until == null) contract(p, ri(0, 3)); });
   if (g.v < 3) reseat(g);
   if (g.v === 3) { g.v = 4; // kupa eklendi, 4. Lig'den yükselen sayısı değişti
@@ -90,11 +90,11 @@ function newGame(me, own, tier) {
 function takeOver(t) {
   const [tr, g] = where(t); if (tr !== G.tier || g !== G.gi) { activate(tr, g); G.fix = fixOf(act()); G.res = Array(G.week).fill(null); }
   const s = strength(t); G.me = t; G.watch = []; G.debt = []; G.pay = []; G.bol = -1; G.red = 0; G.conf = 60; G.offers = []; G.market = []; G.po = null; G.form = [];
-  G.cash = Math.round(5 * 1.17 ** (s - 70) * 100) / 100; G.cap = Math.round(LIG[tr].cap * clamp(1 + (s - LIG[tr].s) * .06, .7, 1.4) / 100) * 100; G.acad = tr < 1 ? 3 : tr < 4 ? 2 : 1; G.sc = tr < 1 ? 3 : tr < 4 ? 2 : 1;
+  G.cash = Math.round(5 * 1.17 ** (s - 70) * 100) / 100; G.cap = cap0(t, tr, s); G.sey = [0, 0, 0]; G.acad = tr < 1 ? 3 : tr < 4 ? 2 : 1; G.sc = tr < 1 ? 3 : tr < 4 ? 2 : 1;
   tac(t).stil = 'dengeli'; tac(t).pres = 'orta'; if (G.fix.length && G.week >= HAFTA()) { finishOthers(); startPO(); } cupCheck(); }
 const strength = t => isAct(t) ? avg(squad(t).map(p => p.p).sort((a, b) => b - a).slice(0, 14)) : G.s[t];
 
-function startSeason() {
+function startSeason() { G.sey = [0, 0, 0];
   G.week = 0; G.res = []; G.form = []; G.log = []; G.news = []; G.po = null; G.T = Object.fromEntries(act().map(t => [t, tac(t)])); G.L = G.L.map(l => l.map(shuf)); newTables(); G.fix = fixOf(act()); setTarget();
   Object.values(G.P).forEach(p => Object.assign(p, { g: 0, as: 0, gp: 0, y: 0, sus: 0, inj: 0, c: 100 }));
   newCup(); fillMarket(); }
@@ -151,6 +151,18 @@ function fixXI(t) { // sakat, cezalı ya da ayrılan oyuncuların yerini dolduru
   return n; }
 
 // --- Maç ---
+// --- Seyirci: ev sahibi ilçenin nüfusuyla orantılı, stat kapasitesiyle sınırlı ---
+const ILGI = [.25, .18, .13, .1, .08, .05, .035, .025]; // kademeye göre maça gelen nüfus payı
+const talep = t => BASE[t].nuf * ILGI[where(t)[0]];
+const cap0 = (t, tr, s) => Math.max(200, Math.round(LIG[tr].cap * clamp(1 + (s - LIG[tr].s) * .06, .7, 1.4) * clamp(Math.sqrt(BASE[t].nuf * ILGI[tr] / (LIG[tr].cap * .8)), .5, 1.6) / 100) * 100);
+const stat = t => t === G.me ? G.cap : cap0(t, where(t)[0], G.s[t]);
+// Beklenen seyirci: sıralama, güven, derbi ve maçın önemi ilgiyi değiştirir
+function seyirci(h, a, tur) { if (tur === 'final') return Math.round(Math.min(40000, (talep(h) + talep(a)) * 1.5));
+  let c = 1; if (isAct(h) && !tur) { const n = act().length, i = table().findIndex(r => r.t === h); c = 1.15 - .35 * (G.week ? i / (n - 1) : .5); if (derby(h, a)) c *= 1.35; } if (h === G.me) c *= 1 + (G.conf - 60) / 300; if (tur === 'po') c *= 1.5; if (tur === 'kupa') c *= .9 + G.cup.r * .08;
+  return Math.max(20, Math.round(Math.min(stat(h), talep(h) * c))); }
+const att = M => M.att ??= Math.min(M.nt ? 40000 : stat(M.S[0].t), Math.round(seyirci(M.S[0].t, M.S[1].t, M.nt ? 'final' : M.po ? 'po' : M.cup ? 'kupa' : '') * (.94 + rnd() * .12)));
+const sayi = v => v.toLocaleString('tr-TR');
+
 function newMatch(h, a) {
   const side = t => { const T = tac(t); if (t !== G.me) autoXI(t); else fixXI(t);
     const xi = [...T.xi], rest = squad(t).filter(p => usable(p) && !xi.includes(p.id)).sort((x, y) => y.p - x.p), gk = rest.find(p => p.pos === 'K');
@@ -213,7 +225,7 @@ function endCup(M) { const [h, a] = M.S, me = G.me, k = h.t === me ? 0 : 1, r = 
   const win = (M.pen ? M.pen[k] > M.pen[1 - k] : M.S[k].gol > M.S[1 - k].gol), e = 1 / (1 + 10 ** (-(strength(me) - G.s[opp]) / 18));
   M.ev.forEach(v => { if (v.res === 'gol') { G.P[v.a].g--; if (v.b) G.P[v.b].as--; } }); // gol krallığı yalnızca lig golleridir
   G.conf = clamp(G.conf + ((win ? 1 : 0) - e) * 8 + (win && r === 9 ? 25 : 0), 0, 100);
-  if (!k || r === 9) money('Kupa bilet geliri', G.cap * LIG[G.tier].bilet * (r === 9 ? 1 : .9) / 1e6);
+  { const n = att(M); if (!k || r === 9) money('Kupa bilet geliri (' + sayi(n) + ' seyirci)', n * LIG[G.tier].bilet * (r === 9 ? .5 : 1) / 1e6); }
   squad(me).forEach(p => { if (p.sus) p.sus--; if (p.inj && M.ev.some(v => v.tip === 'sakat' && v.a === p.id)) news(p.n + ' kupada sakatlandı, ' + p.inj + ' hafta yok.', 1); p.c = Math.min(100, p.c + (100 - p.c) * .4 + 4); p.m = clamp(p.m + (win ? 4 : -3), 10, 100); });
   cupRound([h.t, a.t, x, y, M.pen]); cover(); fixXI(me); return { win, r, opp }; }
 
@@ -234,7 +246,7 @@ function startPO() { G.po = { up: LIG.map(() => []), my: null };
 function pens() { const s = [0, 0]; for (let i = 0; i < 5; i++) for (const k of [0, 1]) if (rnd() < .76) s[k]++; while (s[0] === s[1]) for (const k of [0, 1]) if (rnd() < .76) s[k]++; return s; }
 function endPO(M) { const m = G.po.my, [x, y] = M.S.map(s => s.gol); if (x === y && !M.pen) M.pen = pens();
   const w = (M.pen ? M.pen[0] > M.pen[1] : x > y) ? m.h : m.a, me = G.me, win = w === me, t = m.t; let out;
-  if (m.h === G.me) money('Play-off bilet geliri', G.cap * LIG[G.tier].bilet / 1e6);
+  if (m.h === G.me) money('Play-off bilet geliri (' + sayi(att(M)) + ' seyirci)', att(M) * LIG[G.tier].bilet / 1e6);
   squad(G.me).forEach(p => { p.c = Math.min(100, p.c + (100 - p.c) * .55 + 6); if (p.inj) p.inj--; if (p.sus) p.sus--; });
   if (m.r === 1) { G.po.up[t][m.g] = w; G.po.my = null; out = win ? 'up' : 'out'; }
   else { const o = ko(...m.other); if (win) { const ev = strength(o) <= strength(me); G.po.my = { t, g: m.g, r: 1, h: ev ? me : o, a: ev ? o : me }; out = 'final'; } else { G.po.up[t][m.g] = ko(w, o); G.po.my = null; out = 'out'; } }
@@ -251,6 +263,7 @@ function endWeek(M) {
   if (G.conf < before) G.conf = Math.max(0, before - (before - G.conf) * (1 + G.bt.lv * .2)); // verilen söz baskıyı artırır
   G.form.push(R);
   if (drb && R) news(CLUBS[opp.t].n + ' derbisini ' + (R > 0 ? 'kazandın, ilçe bayram ediyor.' : 'kaybettin, taraftar üzgün.'), R < 0); }
+  if (M) att(M); // tablo değişmeden önce
   G.res.push(res); res.forEach(addRes); otherGroups(W);
   const played = new Set(Object.values(G.P).filter(p => p.out && !p.inj && rnd() < .8).map(p => (p.gp++, p.id))); all.forEach(m => m.S.forEach((s, i) => { const r = Math.sign(s.gol - m.S[1 - i].gol);
     squad(s.t).forEach(p => { const pl = s.played.has(p.id); if (pl) { p.gp++; played.add(p.id); }
@@ -265,7 +278,7 @@ function endWeek(M) {
     if (p.p < p.pot) p.p = Math.min(p.pot, p.p + up * rnd() * 2); else if (grp && p.a < 31 && p.p < 90) p.p += .015;
     if (p.a > 31) p.p -= .03 * (p.a - 31); });
   // para
-  if (k === 0) { const pos = table().findIndex(r => r.t === me), fill = clamp(.88 - pos * .4 / act().length + (G.conf - 60) / 400 + (drb ? .15 : 0), .4, 1); G.att = Math.round(G.cap * fill); money('Bilet geliri (' + G.att.toLocaleString('tr-TR') + ' seyirci)', G.att * LIG[G.tier].bilet / 1e6); }
+  if (k === 0) { G.att = M.att; G.sey[0] += M.att; G.sey[1]++; G.sey[2] = Math.max(G.sey[2], M.att); money('Bilet geliri (' + G.att.toLocaleString('tr-TR') + ' seyirci)', G.att * LIG[G.tier].bilet / 1e6); }
   money('Sponsor ödemesi', G.spons * (G.bt.sp === 'prim' ? .7 : 1)); if (G.bt.sp === 'prim' && G.form.length && M && G.form[G.form.length - 1] > 0) money('Sponsor galibiyet primi', G.spons * .75); money('Haftalık maaşlar', -sum(squad(me).map(wage)));
   { const x = sum(loansOut().map(p => p.w * p.out.f)); if (x) money('Kiradaki oyuncuların maaş payı', -x); }
   G.week++;
@@ -277,7 +290,7 @@ function endWeek(M) {
   cupCheck();
   debtWeek(); if (G.week === 6 || G.week === HAFTA() / 2 || G.week === HAFTA() / 2 + 4) news(winOpen() ? 'Devre arası transfer dönemi açıldı.' : 'Transfer dönemi kapandı.');
   if (G.week === HAFTA()) { finishOthers(); startPO(); }
-  return { res, dc: Math.round(G.conf - before), fired: G.conf < 8 }; }
+  return { res, att: M && M.att, dc: Math.round(G.conf - before), fired: G.conf < 8 }; }
 
 // Dönem kapalıyken kadro tükenmesin: oynayabilecek oyuncu azalırsa altyapıdan takviye gelir
 function cover() { const l = () => squad(G.me).filter(usable), up = pos => news('Kadro daraldı. Altyapıdan ' + youth(pos).n + ' acil olarak A takıma çıktı.'); if (!l().some(p => p.pos === 'K')) up('K'); while (l().length < 13) up(); }
