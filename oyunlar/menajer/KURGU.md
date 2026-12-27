@@ -67,6 +67,7 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 
 ## Oyuncu özellikleri
 
+- Her oyuncunun uydurma bir portresi, doğum tarihi, boyu, kilosu, ayağı, karakteri ve uğraşı vardır (`yuzler.js`). Hepsi oyuncunun adı ve kimliğinden hesaplanır, hep aynı kalır; gerçek kişilere benzetilmemiştir. Yaş sezon içinde doğum gününde artar, oyun hesapları sezon başı yaşını kullanır.
 - Saha oyuncularında 12, kalecilerde 9 özellik vardır (1-99). Güç, mevkinin beş ana özelliğinin ortalamasıdır; lig düzeyi yükseldikçe özellikler de aynı oranda yükselir (Süper Lig ortalaması 75, BAL 3 ortalaması 42).
 - Potansiyel her özellik için ayrı hesaplanır: teknik ve zihin daha çok, fizik daha az gelişir. 30 yaşından sonra hız ve dayanıklılık düşer, oyun görüşü ve soğukkanlılık artar.
 - **İstisnalar:** 23 yaş altının yaklaşık %3'ü ligini aşan cevherdir. 31 yaş ve üstünün yaklaşık %4'ü alt lige inmiş eski yıldızdır. On beş oyuncudan birinin tek bir özelliği liginin çok üstündedir.
