@@ -20,46 +20,112 @@
   },
   {
    "tip": "plan",
-   "ad": "muz",
+   "ad": "ara",
    "bas": 34,
+   "sure": 12
+  },
+  {
+   "tip": "plan",
+   "ad": "iz",
+   "bas": 46,
+   "sure": 20
+  },
+  {
+   "tip": "plan",
+   "ad": "muz",
+   "bas": 66,
    "sure": 8
   },
   {
    "tip": "plan",
+   "ad": "buz",
+   "bas": 74,
+   "sure": 12
+  },
+  {
+   "tip": "plan",
    "ad": "boru",
-   "bas": 42,
+   "bas": 86,
    "sure": 10
   },
   {
    "tip": "plan",
+   "ad": "kovuk",
+   "bas": 96,
+   "sure": 12
+  },
+  {
+   "tip": "plan",
+   "ad": "can",
+   "bas": 108,
+   "sure": 16
+  },
+  {
+   "tip": "plan",
+   "ad": "kusburun",
+   "bas": 124,
+   "sure": 20
+  },
+  {
+   "tip": "plan",
    "ad": "balon",
-   "bas": 52,
+   "bas": 144,
    "sure": 16
   },
   {
    "tip": "plan",
    "ad": "ters",
-   "bas": 68,
+   "bas": 160,
    "sure": 10
   },
   {
    "tip": "plan",
    "ad": "tavsan",
-   "bas": 78,
+   "bas": 170,
    "sure": 16
   },
   {
    "tip": "plan",
    "ad": "takma",
-   "bas": 94,
+   "bas": 186,
    "sure": 10
   },
   {
    "tip": "plan",
+   "ad": "yedek",
+   "bas": 196,
+   "sure": 16
+  },
+  {
+   "tip": "plan",
+   "ad": "kizak",
+   "bas": 212,
+   "sure": 22
+  },
+  {
+   "tip": "plan",
+   "ad": "kartopu",
+   "bas": 234,
+   "sure": 16
+  },
+  {
+   "tip": "plan",
+   "ad": "kartavsan",
+   "bas": 250,
+   "sure": 20
+  },
+  {
+   "tip": "plan",
    "ad": "son",
-   "bas": 104,
+   "bas": 270,
    "sure": 18
+  },
+  {
+   "tip": "plan",
+   "ad": "bis",
+   "bas": 288,
+   "sure": 12
   }
  ],
- "toplam": 122
+ "toplam": 300
 }
