@@ -3,7 +3,7 @@ const $ = q => document.querySelector(q), KEY = 'kulube-menajer-1', esc = x => S
 const N = t => `${CLUBS[t].ad} <small class="il">(${CLUBS[t].p})</small>`;
 const ar = t => `<i class="ar">${crest(CLUBS[t])}</i>`, T1 = t => `<span class="tk"><span>${N(t)}</span>${ar(t)}</span>`, T2 = t => `<span class="tk">${ar(t)}<span>${N(t)}</span></span>`; // armayla takım adı
 const eur = v => { const a = Math.abs(v), s = v < 0 ? '−' : ''; return a >= 1 ? s + a.toLocaleString('tr-TR', { maximumFractionDigits: a < 10 ? 2 : 1 }) + ' mn €' : a > 0 && a < .001 ? s + Math.round(a * 1e6) + ' €' : s + (a * 1000).toLocaleString('tr-TR', { maximumFractionDigits: a < .1 ? 1 : 0 }) + ' bin €'; };
-const IMZA = $('.dky') ? $('.dky').outerHTML.replace('dky ', 'dky imza ') : ''; // yapımcı imzası
+const IMZA = $('.dky') ? $('.dky').outerHTML.replace('dky', 'dky imza').replace(/\b(im\d|mur)\b/g, '$1b') : ''; // yapımcı imzası
 let ilT = 0, ay = null, kr = 'g', view = 'ana', selId = null, tf = 'al', mpos = '', L = null, sayT = 0, hafta = null, ls = null, ct = 5, cq = '', cil = '', cn = 24;
 const say = x => { $('#say').textContent = x; clearTimeout(sayT); sayT = setTimeout(() => $('#say').textContent = '', 2800); };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(G)); } catch (e) {} };
@@ -373,4 +373,4 @@ function paint() {
   if (L.say) { const g = L.say.startsWith('GOL!'), z = g ? 7 : 4.2; c.font = `700 ${z}px "Barlow Condensed",sans-serif`; const w = c.measureText(L.say).width + 6, y = g ? 34 : 7; c.fillStyle = g ? '#ffd21f' : '#0a2516e0'; c.fillRect(52.5 - w / 2, y - z * .75, w, z * 1.5); c.fillStyle = g ? '#1c1a05' : '#fff'; c.fillText(L.say, 52.5, y + .2); } }
 start();
 // Açılış jeneriği: kendiliğinden biter, dokununca geçilir
-{ const j = $('#jen'); if (j) { const bit = () => { if (j.className) return; j.className = 'son'; setTimeout(() => j.remove(), 380); }; j.onclick = bit; setTimeout(bit, matchMedia('(prefers-reduced-motion:reduce)').matches ? 1600 : 5600); } }
+{ const j = $('#jen'); if (j) { const bit = () => { if (j.className) return; j.className = 'son'; setTimeout(() => j.remove(), 380); }; j.onclick = bit; setTimeout(bit, matchMedia('(prefers-reduced-motion:reduce)').matches ? 1600 : 6000); } }

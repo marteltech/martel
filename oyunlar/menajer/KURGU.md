@@ -1,6 +1,6 @@
 # İlçeler Ligi: kurgu
 
-Yapımcı: Dokuyucu. Logo bu oyun için çizilmiş el yazısıdır (`index.html`, açılış jeneriği).
+Yapımcı: Dokuyucu. Yapımcının soyadıdır; logo kâğıda dolma kalemle atılmış bir imza olarak çizildi (`index.html`, açılış jeneriği).
 
 Bu ülkede futbolun kalbi ilçelerde atar. İl takımı yoktur; Türkiye'nin 973 ilçesinin tamamı sekiz kademede yarışır.
 Her ilçe bağlı olduğu ille yazılır: "Ardeşen (Rize)". Resmî ilçe sayılan 51 merkez ilçe de "Rize (Merkez)" biçiminde yer alır.
