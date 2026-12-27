@@ -1,20 +1,25 @@
 # İlçeler Ligi: kurgu
 
-Bu ülkede futbolun kalbi il merkezlerinde değil, ilçelerde atar. İl takımı kurmak yasaktır; 132 ilçe beş kademede yarışır.
-Teknik direktör isterse BAL'dan başlayıp Süper Lig'e tırmanır, isterse listede olmayan ilçesini kendisi kurar.
+Bu ülkede futbolun kalbi ilçelerde atar. İl takımı yoktur; Türkiye'nin 973 ilçesinin tamamı sekiz kademede yarışır.
+Resmî ilçe sayılan 51 merkez ilçe de "Rize Merkez" gibi adlarla yer alır.
 
-İlçeler gerçektir. Kulüpler, lakaplar, renkler ve oyuncular kurgusaldır; lakaplar ilçenin ürününden, zanaatından ya da doğasından gelir.
-Kademe sırası Türkiye'deki lig sırasını izler, grup ve takım sayıları oyun için küçültülmüştür (her grup 12 takım, 22 hafta).
+İlçeler gerçektir. Kulüpler, lakaplar, renkler, ezeli rakipler ve oyuncular kurgusaldır.
+İlk 132 kulüp elle seçildi ve üst liglerden başlar; kalanların başlangıç kademesi sabit bir karışımla belirlenir.
 
-| Kademe | Grup | Doğrudan yükselen | Play-off (bir takım yükselir) | Düşen |
-|---|---|---|---|---|
-| Süper Lig | 1 | birinci şampiyon olur | yok | son 3 |
-| 1. Lig | 1 | ilk 2 | 3-6. sıralar | son 3 |
-| 2. Lig | 2 | grup birincileri | ikinciler ve üçüncüler | her gruptan son 2 |
-| 3. Lig | 3 | grup birincileri | ikinciler ve en iyi üçüncü | her gruptan son 2 |
-| BAL | 4 | grup birincileri | ikinciler; iki yarı final galibi de yükselir | yok |
+| Kademe | Takım | Grup | Doğrudan yükselen | Play-off (gruptan bir takım) | Düşen |
+|---|---|---|---|---|---|
+| Süper Lig | 16 | 1 | birinci şampiyon olur | yok | son 3 |
+| 1. Lig | 18 | 1 | ilk 2 | 3-6 | son 4 |
+| 2. Lig | 36 | 2 × 18 | birinci | 2-5 | gruptan son 4 |
+| 3. Lig | 72 | 4 × 18 | birinci | 2-5 | gruptan son 2 |
+| 4. Lig | 72 | 4 × 18 | birinci | 2-5 | gruptan son 4 |
+| BAL 1 | 256 | 16 × 16 | birinci | yok | gruptan son 2 |
+| BAL 2 | 256 | 16 × 16 | birinci | 2-5 | gruptan son 2 |
+| BAL 3 | 247 | 16 grup, 15 ya da 16 takımlı | birinci | 2-5 | yok |
 
-- Gruplar her sezon bölgelere göre yeniden kurulur, böylece yakın ilçeler karşılaşır.
-- Aynı ilin iki ilçesi eşleşirse maç derbidir: seyirci artar, sonucun moral ve yönetim güvenine etkisi büyür.
-- Play-off maçları tek maçtır; beraberlikte penaltılara gidilir.
+- 18 takımlı gruplarda sezon 34, diğerlerinde 30 haftadır. 15 takımlı grupta her takım sezonda iki hafta bay geçer.
+- Gruplar her sezon coğrafi sıraya göre yeniden kurulur, yakın iller bir araya gelir.
+- Derbi: ilk üç ligde aynı ilin ilçeleri, alt liglerde ezeli rakipler. Seyirci artar, sonucun etkisi büyür.
+- Play-off tek maçtır; beraberlikte penaltılara gidilir.
 - Yalnızca oyuncunun grubunda tüm kadrolar tutulur; öbür gruplar güç puanıyla simüle edilir.
+- İlçe listesi `ilceler.js` içindedir; iki açık veri paketi (turkey-neighbourhoods, memleketim-tr-cities) birebir aynı 973 ilçeyi verdi.

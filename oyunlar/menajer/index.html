@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kulübe menajerlik oyunu</title>
-<meta name="claude:search" content="Türkçe futbol menajerlik oyunu. Yalnızca ilçe takımlarının yarıştığı, Süper Lig’den BAL’a inen beş kademeli kurgusal lig piramidinde oyuncu 132 ilçeden birini seçer ya da kendi ilçesini kurar, kadroyu ve dizilişi kurar, transfer yapar, oyuncularla sözleşme ve maaş pazarlığı eder, antrenman ve stat yönetir, maçları kuşbakışı izler, play-off oynar, yükselir ya da düşer. Yeşil saha, formalar ve puan tablosu görünümlü, telefona uygun bir football manager oyunu.">
+<meta name="claude:search" content="Türkçe futbol menajerlik oyunu. Yalnızca ilçe takımlarının yarıştığı, Süper Lig’den BAL 3’e inen sekiz kademeli kurgusal lig piramidinde oyuncu Türkiye’nin 973 ilçesinden birini seçer, formasını düzenler, kadroyu ve dizilişi kurar, transfer yapar, oyuncularla sözleşme ve maaş pazarlığı eder, antrenman ve stat yönetir, maçları kuşbakışı izler, play-off oynar, yükselir ya da düşer. Yeşil saha, formalar ve puan tablosu görünümlü, telefona uygun bir football manager oyunu.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
@@ -65,7 +65,7 @@ td .dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-rig
 dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);width:min(480px,calc(100vw - 24px));max-height:88vh;overflow:auto;padding:20px}dialog::backdrop{background:#04140bb8}
 input[type=range]{width:100%;height:44px;accent-color:var(--turf)}
 #say{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;font-weight:600;z-index:30;width:max-content;max-width:90vw}#say:empty{display:none}
-.pyr{display:grid;gap:4px;justify-items:center;margin-bottom:12px}.pyr button{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 19px/1.1 "Barlow Condensed";background:var(--turf);color:#fff;padding:6px 14px}.pyr small{font:500 14px Barlow}.pyr button[aria-pressed=true]{background:var(--card);color:#1c1a05}
+.pyr{display:grid;gap:4px;justify-items:center;margin-bottom:12px}.pyr button{min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 19px/1.1 "Barlow Condensed";background:var(--turf);color:#fff;padding:6px 14px}.pyr small{font:500 14px Barlow}.pyr button[aria-pressed=true]{background:var(--card);color:#1c1a05}
 .z{display:inline-block;width:24px;text-align:center;border-radius:4px;margin-right:6px;font-weight:700}.zu{background:#157a3e;color:#fff}.zp{background:#2b6cb8;color:#fff}.zd{background:#b3261e;color:#fff}
 .clubs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .clubs button{display:grid;grid-template-columns:62px 1fr;gap:12px;text-align:left;align-items:center;padding:12px}.clubs svg{width:62px}.clubs b{font:700 22px/1.1 "Barlow Condensed";display:block}.clubs small{font-weight:500;font-size:14px;display:block;line-height:1.35}
@@ -86,6 +86,7 @@ canvas{width:100%;display:block;border-radius:6px;aspect-ratio:113/76}
 <div id="live" hidden></div>
 <dialog id="dlg" aria-label="Pencere"></dialog>
 <div id="say" role="status"></div>
+<script src="ilceler.js"></script>
 <script src="ligler.js"></script>
 <script src="motor.js"></script>
 <script src="arayuz.js"></script>
