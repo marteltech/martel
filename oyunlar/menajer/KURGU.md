@@ -103,3 +103,8 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 - `bilgi.js`: yüzölçümü, ilçe olduğu yıl, rakım, öne çıkanlar, görülecek yerler, yakın ilçeler. `ilceler.js` sırasıyla; kaynakta net olmayan alan boş bırakılır.
 - `futbol.js`: gerçek kulüpler ve öne çıkan yıllar. Gerçek kulüpler yalnızca burada geçer, oyunun kurgusal takımlarıyla karıştırılmaz.
 - İki dosyanın kaynağı Türkçe Vikipedi'dir (Kasım 2023 ve Nisan 2026 dökümleri, CC BY-SA 4.0).
+
+## Açılış
+
+- Dokuyucu imzası, ardından beş saniye boyunca 973 ilçenin arması: kullanıcının kulübü ortada başlar, görüntü uzaklaşıp hepsini gösterir. Dokununca geçilir, Ayarlar'dan kapatılır.
+- Armalar özgün çizimdir (`armalar.js`); belediyelerin gerçek amblemleri marka ve telif nedeniyle kullanılmaz.

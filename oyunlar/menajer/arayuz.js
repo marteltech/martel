@@ -423,5 +423,14 @@ function paint() {
   const B = L.ball, h = (B.h || 0) * 3; c.fillStyle = '#0006'; c.beginPath(); c.arc(B.x + .5 + h * .4, B.y + .6 + h * .4, .9, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(B.x, B.y - h * .3, .95 + h * .15, 0, 7); c.fill(); c.strokeStyle = '#222'; c.lineWidth = .2; c.stroke();
   if (L.say) { const g = L.say.startsWith('GOL!'), z = g ? 7 : 4.2; c.font = `700 ${z}px "Barlow Condensed",sans-serif`; const yz = T(L.say), w = c.measureText(yz).width + 6, y = g ? 34 : 7; c.fillStyle = g ? '#ffd21f' : '#0a2516e0'; c.fillRect(52.5 - w / 2, y - z * .75, w, z * 1.5); c.fillStyle = g ? '#1c1a05' : '#fff'; c.fillText(yz, 52.5, y + .2); } }
 start();
-// Açılış jeneriği: kendiliğinden biter, dokununca geçilir
-{ const j = $('#jen'); if (j) { const bit = () => { if (j.className) return; j.className = 'son'; setTimeout(() => j.remove(), 380); }; j.onclick = bit; setTimeout(bit, j.style.display === 'none' ? 0 : matchMedia('(prefers-reduced-motion:reduce)').matches ? 1600 : 6000); } }
+// Açılış jeneriği: imza, ardından beş saniye boyunca 973 ilçenin arması. Kendiliğinden biter, dokununca geçilir
+{ const j = $('#jen'), az = matchMedia('(prefers-reduced-motion:reduce)').matches; if (j) { const bit = () => { if (j.className) return; j.className = 'son'; setTimeout(() => j.remove(), 380); }; j.onclick = bit; const gizli = j.style.display === 'none'; setTimeout(bit, gizli ? 0 : az ? 5000 : 9100); if (!gizli) duvar($('#duvar')); } }
+function duvar(k) { // bütün armalar tek tuvale, küçük parçalar halinde çizilir; kulübün varsa ortada durur
+  const w = k.clientWidth, h = k.clientHeight, n = CLUBS.length; if (!w || !h) return;
+  let s = 1; while (Math.ceil(n / s) * (w / s) * 1.12 > h) s++; // sütun sayısı: hepsi ekrana sığsın
+  const g = w / s, sat = Math.ceil(n / s), px = Math.min(76, Math.sqrt(9e6 / (s * sat * 1.12))) | 0, py = Math.round(px * 1.12), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = s * px; c.height = sat * py; c.style.width = w + 'px'; c.style.height = sat * g * py / px + 'px'; c.style.setProperty('--b', Math.max(2, Math.min(w / 3.4, 150) / g)); k.append(c);
+  const sira = CLUBS.map((_, i) => i), orta = (sat >> 1) * s + (s >> 1); if (G) [sira[orta], sira[G.me]] = [G.me, orta];
+  const uz = i => Math.hypot(i % s - s / 2, (i / s | 0) - sat / 2), yer = sira.map((_, i) => i).sort((a, b) => uz(a) - uz(b)); let q = 0; // ortadan dışa doğru çizilir
+  const parca = () => { if (q >= n || !k.isConnected) return; const p = yer.slice(q, q += 12), im = new Image(); im.onload = () => { p.forEach((i, z) => x.drawImage(im, z * px, 0, px, py, (i % s + (i >= n - n % s ? (s - n % s) / 2 : 0)) * px, (i / s | 0) * py, px, py)); setTimeout(parca); }; im.onerror = () => setTimeout(parca);
+    im.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${p.length * px}" height="${py}"><style>.dis{stroke:#0a2516}</style>${p.map((i, z) => crest(CLUBS[sira[i]]).replace('<svg ', `<svg x="${z * px + 1}" y="1" width="${px - 2}" height="${py - 2}" `)).join('')}</svg>`); };
+  parca(); }

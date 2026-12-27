@@ -935,6 +935,7 @@ Aydınlık=Light
 Koyu=Dark
 Maç başlangıç hızı=Match starting speed
 Hareketli geçişler=Animations
+973 ilçe, sekiz lig, bir kupa=973 districts, eight leagues, one cup
 Açılış jeneriği=Opening titles
 Kariyerin=Your career
 Hakkında=About
