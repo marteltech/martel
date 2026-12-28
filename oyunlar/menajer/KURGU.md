@@ -131,6 +131,13 @@ Oyuncu hareketi: hızlanırken ve dönüşte yaslanır, savunurken yüzünü top
 - Her kulübün addan hesaplanan kendi tezahürat ezgisi ve ritmi vardır.
 - Ses ayarı kariyer kaydından ayrı tutulur (`kulube-ses`).
 
+## Kadro ve transfer ekranları (`kadro.js`, `pazar.js`)
+
+- **Kadro** üç bölümdür. İlk 11: takım gücü ve hatların gücü, sorun uyarıları, saha, mevkiye göre yedekler; bir oyuncu seçilince yedeklerde güç farkı yazar. Taktik: seçimlere göre değişen tahta (savunma çizgisi, presin başladığı yer, hücum yönü, pas bağlantıları), resimli dizilişler ve oyun planları, ayrıntılı ayarlar. Oyuncular: bütün kadro, beş sıralama.
+- Taktik tahtası ayarın ne anlama geldiğini gösterir, maç hesabına girmez; etkileri `mac.js` belirler.
+- **Transfer** üstte bütçe, maaş tavanı ve dönem durumuyla açılır. Listede yeşil güç kutusu ilk 11'e girecek oyuncuyu, kırmızı bedel bütçeyi aşanı gösterir. Açık filtreler dokununca kalkar.
+- Oyuncu listelerinin hepsi aynı kartı kullanır (`okart`).
+
 ## Ayarlar ve dil
 
 - Ayarlar `ayarlar.js` içindedir ve kariyer kaydından ayrı durur (`kulube-ayar`): ses, titreşim, dil, görünüm, maç hızı, kamera, görüntü kalitesi, kare hızı, geçişler, jenerik.
