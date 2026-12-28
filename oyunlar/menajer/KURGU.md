@@ -35,7 +35,7 @@ Sütunlar: oynanan maç, galibiyet, beraberlik, mağlubiyet, attığı gol, yedi
 
 ## Maç sahnesi (`saha3.js`, yedeği `gorsel.js`)
 
-Maç üç boyutlu çizilir; yayın kamerası topu izler, pozisyonda alçalır, golde sevince geçer. İstenirse bütün saha görünür. Cihaz üç boyutu açamazsa ya da ayardan kapatılırsa iki boyutlu sahne gelir. Kare hızı düşerse çözünürlük, gölge ve seyirci sayısı kendiliğinden azalır. Tribünün büyüklüğü stat kapasitesine, doluluğu seyirciye göredir. Hava ve gece, maçın tarihinden ve saatinden hesaplanır; yalnızca görüntüdür, sonucu etkilemez. Pozisyonlarda kamera yaklaşır; Hareketli geçişler kapalıysa kamera, konfeti ve tribün hareketi durur.
+Maç üç boyutlu çizilir; yayın kamerası topu izler, pozisyonda alçalır, golde sevince geçer. Kamera düğmesi altı görünümü gezer: Yayın, Saha kenarı, Kale arkası (oyuncunun kendi kalesinden hücum yönüne), Kuşbakışı, Bütün saha ve 2 boyutlu. Cihaz üç boyutu açamazsa iki boyutlu sahne gelir. Kare hızı düşerse çözünürlük, gölge ve seyirci sayısı kendiliğinden azalır. Tribünün büyüklüğü stat kapasitesine, doluluğu seyirciye göredir. Hava ve gece, maçın tarihinden ve saatinden hesaplanır; yalnızca görüntüdür, sonucu etkilemez. Pozisyonlarda kamera yaklaşır; Hareketli geçişler kapalıysa kamera, konfeti ve tribün hareketi durur.
 
 ## Menajerin dünyası (`olay.js`, ekranlar `menajer.js`)
 

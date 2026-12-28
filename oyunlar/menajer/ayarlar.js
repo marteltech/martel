@@ -1,11 +1,13 @@
 // Ayarlar: kariyer kaydından ayrı tutulur, kariyer silinse de kalır
-const SURUM = '4.2';
-const Ayar = { dil: 'tr', tit: true, hiz: 1, gor: 'oto', an: true, jen: true, g3: true, kam: 'tv', ilkTema: document.documentElement.dataset.theme };
-try { const x = JSON.parse(localStorage.getItem('kulube-ayar')) || {}; for (const k of ['dil', 'tit', 'hiz', 'gor', 'an', 'jen', 'g3', 'kam']) if (typeof x[k] === typeof Ayar[k]) Ayar[k] = x[k]; } catch (e) {}
+const SURUM = '4.3';
+// Maç görünümleri: beş üç boyutlu kamera ve iki boyutlu sahne; kamera düğmesi bu sırayla gezer
+const KAMERA = { tv: 'Yayın', kenar: 'Saha kenarı', kale: 'Kale arkası', tepe: 'Kuşbakışı', genis: 'Bütün saha', iki: '2 boyutlu' };
+const Ayar = { dil: 'tr', tit: true, hiz: 1, gor: 'oto', an: true, jen: true, kam: 'tv', ilkTema: document.documentElement.dataset.theme };
+try { const x = JSON.parse(localStorage.getItem('kulube-ayar')) || {}; for (const k of ['dil', 'tit', 'hiz', 'gor', 'an', 'jen', 'kam']) if (typeof x[k] === typeof Ayar[k]) Ayar[k] = x[k]; if (x.g3 === false || !KAMERA[Ayar.kam]) Ayar.kam = x.g3 === false ? 'iki' : 'tv'; } catch (e) {}
 const TITRER = typeof navigator.vibrate === 'function' && matchMedia('(pointer:coarse)').matches;
 const titre = d => { if (Ayar.tit && TITRER) try { navigator.vibrate(d); } catch (e) {} };
 function ayarUygula() { const k = document.documentElement; if (Ayar.gor !== 'oto') k.dataset.theme = Ayar.gor; else if (Ayar.ilkTema) k.dataset.theme = Ayar.ilkTema; else delete k.dataset.theme; k.classList.toggle('dur', !Ayar.an); }
-function ayarla(k, v) { Ayar[k] = v; const { dil, tit, hiz, gor, an, jen, g3, kam } = Ayar; try { localStorage.setItem('kulube-ayar', JSON.stringify({ dil, tit, hiz, gor, an, jen, g3, kam })); } catch (e) {} ayarUygula(); }
+function ayarla(k, v) { Ayar[k] = v; const { dil, tit, hiz, gor, an, jen, kam } = Ayar; try { localStorage.setItem('kulube-ayar', JSON.stringify({ dil, tit, hiz, gor, an, jen, kam })); } catch (e) {} ayarUygula(); }
 ayarUygula();
 if (!Ayar.jen || !Ayar.an) { const j = document.getElementById('jen'); if (j) j.style.display = 'none'; }
 const CARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" d="M10.300 3h3.400l.5 2.600 1.700.7 2.200-1.500 2.400 2.400-1.500 2.200.7 1.700 2.600.5v3.400l-2.600.5-.7 1.700 1.500 2.200-2.400 2.400-2.200-1.500-1.700.7-.5 2.600h-3.400l-.5-2.600-1.700-.7-2.200 1.500-2.400-2.400 1.500-2.200-.7-1.700L1.700 15v-3.400l2.600-.5.7-1.700-1.500-2.200 2.400-2.400 2.200 1.500 1.700-.7z" transform="translate(1.200 .3) scale(.9)"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.900"/></svg>';
@@ -17,7 +19,7 @@ function ayarDlg() { const y = dlg.querySelector('.ayr') ? dlg.scrollTop : 0, s 
   ${anahtar('tit', 'Titreşim', Ayar.tit && TITRER, TITRER ? 'Golde, kartta, karar anında ve bitiş düdüğünde titrer.' : 'Bu cihaz ya da tarayıcı titreşimi desteklemiyor. iPhone’da kullanılamaz.', !TITRER)}
   <div class="sat"><span>Dil</span><div class="seg" data-trok>${[['tr', 'Türkçe'], ['en', 'English']].map(([k, n]) => `<button lang="${k}" data-a="ayarS" data-v="dil:${k}" aria-pressed="${Ayar.dil === k}">${n}</button>`).join('')}</div></div>
   ${sec('gor', { oto: 'Cihaza göre', light: 'Aydınlık', dark: 'Koyu' }, 'Görünüm')}${sec('hiz', { 1: '1x', 2: '2x', 4: '4x' }, 'Maç başlangıç hızı')}
-  ${anahtar('g3', 'Üç boyutlu maç', Ayar.g3 && Saha3.durum() >= 0, Saha3.durum() < 0 ? 'Bu cihazda açılamadı, maçlar iki boyutlu çiziliyor.' : 'Telefonun ısınır ya da yavaşlarsa kapat.', Saha3.durum() < 0)}${sec('kam', { tv: 'Yayın', genis: 'Bütün saha' }, 'Maç kamerası')}
+  <div class="kamsec">${Saha3.durum() < 0 ? '<div class="sat"><span>Maç kamerası</span><small>Bu cihazda üç boyut açılamadı, maçlar iki boyutlu çiziliyor.</small></div>' : sec('kam', KAMERA, 'Maç kamerası') + '<small>Telefonun ısınır ya da yavaşlarsa 2 boyutluyu seç.</small>'}</div>
   ${anahtar('an', 'Hareketli geçişler', Ayar.an)}${anahtar('jen', 'Açılış jeneriği', Ayar.jen && Ayar.an, '', !Ayar.an)}
   ${L ? '' : `<h3>Kariyerin</h3><div class="row">${G ? '<button data-a="code">Kayıt kodunu al</button>' : ''}<button data-a="load">Kod yükle</button>${G ? '<button data-a="reset">Yeni kariyer</button>' : ''}</div>`}
   <div class="row alt2"><button class="main g" data-a="close">Kapat</button><button data-a="hakkinda">Hakkında</button></div></div>`); dlg.scrollTop = y; }
