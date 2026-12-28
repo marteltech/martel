@@ -4,7 +4,7 @@
 const Saha3 = (() => {
   let durum = 0, R = null, K = null, govde = null, ince = null; // durum: 0 yüklenmedi, 1 yükleniyor, 2 hazır, -1 kullanılamıyor
   const px = x => x - 52.5, pz = y => y - 34, PI = Math.PI, kar = (a, b, t) => a + (b - a) * t, yum = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
-  function yukle() { if (durum || Ayar.kam === 'iki') return; durum = 1; const s = document.createElement('script'); s.src = 'three.min.js'; s.onload = () => { durum = typeof THREE === 'object' ? 2 : -1; }; s.onerror = () => { durum = -1; }; document.head.append(s); }
+  function yukle() { if (durum) return; durum = 1; const s = document.createElement('script'); s.src = 'three.min.js'; s.onload = () => { durum = typeof THREE === 'object' ? 2 : -1; }; s.onerror = () => { durum = -1; }; document.head.append(s); }
   const doku = (w, h, f, tekrar) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (tekrar) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
 
   // --- İnsan vücudu: kemik çevresindeki hacimler yumuşakça birleştirilip yüzeye çevrilir ---
@@ -187,10 +187,10 @@ void main(){ vec3 d=normalize(v); float y=max(d.y,0.); vec3 c=mix(b,a,pow(y,.42)
   const sil = (S, h) => { S.sahne.remove(h.g); h.m.material.dispose(); h.m.skeleton.dispose(); };
   function kapat(S) { if (!S) return; S.sahne.traverse(o => { if (o.geometry && o.geometry !== govde && o.geometry !== ince) o.geometry.dispose(); for (const m of [].concat(o.material || [])) { m.map?.dispose(); m.emissiveMap?.dispose(); m.dispose(); } o.skeleton?.dispose(); o.shadow?.map?.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
 
-  function hazir() { yukle(); $('#kam')?.classList.toggle('yok', durum < 0); if (Ayar.kam === 'iki') { $('#cv3')?.remove(); if (K) K.ara = 1; return false; } return durum === 2; } // iki boyutluyken sahne bellekte bekler, geri dönüş anında olur
+  function hazir() { yukle(); $('#kam')?.classList.toggle('yok', durum < 0); return durum === 2; }
   // Her karede: durumu oku, vücutları ve kamerayı yürüt, çiz. Başarısız olursa false döner ve iki boyutlu sahne devreye girer
   function ciz(g, W, Hh) { try { const cv2 = $('#cv'), M = L.M; let cv = $('#cv3'); if (!R || R.domElement !== cv) { if (!R) { const c = document.createElement('canvas'); c.id = 'cv3'; c.setAttribute('aria-hidden', 'true'); R = new THREE.WebGLRenderer({ canvas: c, antialias: true, powerPreference: 'high-performance' }); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1; R.kal = Math.min(2, devicePixelRatio || 1); c.addEventListener('webglcontextlost', e => { e.preventDefault(); durum = -1; c.remove(); }); } cv2.before(R.domElement); }
-      if (!K || K.g !== g) { kapat(K); K = kur(g); K.bas = performance.now(); } const S = K; if (S.ara) { S.ara = 0; S.son = 0; S.bas = performance.now(); for (const a in S.oyn) S.oyn[a].yeni = 1; } if (S.w !== W || S.kal !== R.kal) { S.w = W; S.kal = R.kal; R.setPixelRatio(R.kal); R.setSize(W, Hh, false); S.kam.aspect = W / Hh; }
+      if (!K || K.g !== g) { kapat(K); K = kur(g); K.bas = performance.now(); } const S = K; if (S.w !== W || S.kal !== R.kal) { S.w = W; S.kal = R.kal; R.setPixelRatio(R.kal); R.setSize(W, Hh, false); S.kam.aspect = W / Hh; }
       const simdi = performance.now(), dt = clamp((simdi - (S.son || simdi)) / 1000, 0, .05); S.son = simdi; const t = simdi / 1000, B = L.ball, sans = L.ph === 'sans', gol = sans && L.shot && !L.hide && L.cur.res === 'gol', hrk = Ayar.an, dur = !L.run || L.an || dlg.open || M.karar, hizK = dur ? 1 : HIZ_ORAN[L.sp], bx = px(B.x), bz = pz(B.y);
       // vuruş anı
       if (L.fly !== S.fly) { if (L.fly && S.sahip) { const h = S.oyn[S.sahip]; if (h && !h.uc) h.vur = .25; } S.fly = L.fly; } if (L.own) S.sahip = L.own[0] + '-' + L.own[1];
@@ -238,6 +238,6 @@ void main(){ vec3 d=normalize(v); float y=max(d.y,0.); vec3 c=mix(b,a,pow(y,.42)
     S.kam.position.copy(S.poz); S.kam.lookAt(S.bak); if (Math.abs(S.kam.fov - S.fov) > .01 || S.asp !== S.kam.aspect) { S.kam.fov = S.fov; S.asp = S.kam.aspect; S.kam.updateProjectionMatrix(); } }
   // Bir oyuncunun başının üstünün ekrandaki yeri (0-1)
   const yer = a => { const h = K && K.oyn[a]; if (!h) return null; const v = new THREE.Vector3(h.x, 2.35 * h.s, h.z).project(K.kam); return [v.x * .5 + .5, .5 - v.y * .5]; };
-  if (Ayar.kam !== 'iki') addEventListener('load', () => setTimeout(yukle, 1500));
+  addEventListener('load', () => setTimeout(yukle, 1500));
   return { hazir, ciz, yer, bitti: () => { kapat(K); K = null; }, durum: () => durum, ic: () => ({ R, K }) };
 })();
