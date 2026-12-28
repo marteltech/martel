@@ -1472,6 +1472,14 @@ Beş turun ardından 32 ilçe dörderli sekiz gruba ayrılır. Herkes üç maç 
 En güçlü 51 ilçe ikinci turdan başlar. İlk dört turda yakın iller eşleşir. Bütün eşleşmeler grup aşamasından itibaren burada görünür.=The 51 strongest towns start in round 2. In the first four rounds nearby provinces are paired. From the group stage on, all matches are shown here.
 Gruptan çıktın!=You are out of the group and through!
 Kasaya {} kupa ödülü girdi.=Cup prize money: {1}.
+Görüntü kalitesi=Graphics quality
+Otomatik=Automatic
+Saniyedeki kare=Frames per second
+En yüksek=Highest
+Şu an düşük kalitede, saniyede # kare çiziliyor.=Currently drawing in low quality at # frames per second.
+Şu an orta kalitede, saniyede # kare çiziliyor.=Currently drawing in medium quality at # frames per second.
+Şu an yüksek kalitede, saniyede # kare çiziliyor.=Currently drawing in high quality at # frames per second.
+Otomatik seçiliyken oyun, maçta ölçtüğü hıza göre kaliteyi ayarlar. 30 kare pili daha az harcar.=On Automatic, the game sets quality from the speed it measures during matches. 30 frames uses less battery.
 Milliyet=Nationality
 Türkiye=Turkey
 Almanya=Germany

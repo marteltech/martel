@@ -35,9 +35,15 @@ Sütunlar: oynanan maç, galibiyet, beraberlik, mağlubiyet, attığı gol, yedi
 
 ## Maç sahnesi (`saha3.js`, yedeği `gorsel.js`)
 
-Maç üç boyutlu çizilir; yayın kamerası topu izler, pozisyonda alçalır, golde sevince geçer. Kamera düğmesi beş açıyı gezer: Yayın, Saha kenarı, Kale arkası (oyuncunun kendi kalesinden hücum yönüne), Kuşbakışı ve Bütün saha. Cihaz üç boyutu açamazsa iki boyutlu sahne gelir. Kare hızı düşerse çözünürlük, gölge ve seyirci sayısı kendiliğinden azalır. Tribünün büyüklüğü stat kapasitesine, doluluğu seyirciye göredir. Hava ve gece, maçın tarihinden ve saatinden hesaplanır; yalnızca görüntüdür, sonucu etkilemez. Pozisyonlarda kamera yaklaşır; Hareketli geçişler kapalıysa kamera, konfeti ve tribün hareketi durur.
+Maç üç boyutlu çizilir; yayın kamerası topu izler, pozisyonda alçalır, golde sevince geçer. Kamera düğmesi beş açıyı gezer: Yayın, Saha kenarı, Kale arkası (oyuncunun kendi kalesinden hücum yönüne), Kuşbakışı ve Bütün saha. Cihaz üç boyutu açamazsa iki boyutlu sahne gelir. Tribünün büyüklüğü stat kapasitesine, doluluğu seyirciye göredir. Hava ve gece, maçın tarihinden ve saatinden hesaplanır; yalnızca görüntüdür, sonucu etkilemez. Pozisyonlarda kamera yaklaşır; Hareketli geçişler kapalıysa kamera, konfeti ve tribün hareketi durur.
 
 Şutlar fizikle uçar (`fizik3.js`): yer çekimi, hava direnci ve topun dönüşünden doğan falso hesaplanır. Altı vuruş biçimi vardır: ayak içi ve ayak dışı falso, dalan, sert, yerden, plase; hızı ve biçimi vuruşta ekranda yazar. Şutun sonucunu maç motoru belirler, fizik yalnızca o sonuca varan yörüngeyi bulur. Kaleci topun varacağı yere sıçrar, ya tutar ya yana çeler.
+
+Görüntü kalitesi (`kalite.js`) düşük, orta ve yüksektir; Ayarlar'dan seçilir ya da otomatik bırakılır. Otomatikte oyun maçta kare sürelerini ölçer: yetişemezse önce çözünürlüğü, sonra kaliteyi, en son kare hızını (30) indirir; uzun süre rahatsa bir basamak çıkar. Karar sonraki maça saklanır. Kare hızı ayrıca 30, 60 ya da ekranın en yükseği seçilebilir. Duran maçta ve pencere arkasında saniyede 20 kare, sahne ekranda değilken hiç çizilmez.
+
+Çizim yükünü düşük tutan kurallar: sabit stat parçaları gerece göre birleşir; tribün 14 metrelik bölümlerdir, görünmeyen bölüm çizilmez, uzaktaki sade gövdeyle çizilir; oyuncu gövdesi uzaklığa göre üç ayrıntıdadır, gölge en sadesiyle çizilir; gürültü piksel başına hesaplanmaz, hazır dokudan okunur; vücut yüzeyleri menüdeyken ayrı iş parçacığında kurulur.
+
+Oyuncu hareketi: hızlanırken ve dönüşte yaslanır, savunurken yüzünü toptan ayırmadan yan ya da geri adım atar, top kapmada uzanır ya da kayar, faulde düşer. Duruş türü değişince eklemler kısa bir geçişle yeni duruşa gelir.
 
 ## Menajerin dünyası (`olay.js`, ekranlar `menajer.js`)
 
@@ -127,7 +133,7 @@ Maç üç boyutlu çizilir; yayın kamerası topu izler, pozisyonda alçalır, g
 
 ## Ayarlar ve dil
 
-- Ayarlar `ayarlar.js` içindedir ve kariyer kaydından ayrı durur (`kulube-ayar`): ses, titreşim, dil, görünüm, maç hızı, geçişler, jenerik.
+- Ayarlar `ayarlar.js` içindedir ve kariyer kaydından ayrı durur (`kulube-ayar`): ses, titreşim, dil, görünüm, maç hızı, kamera, görüntü kalitesi, kare hızı, geçişler, jenerik.
 - Oyun Türkçe yazılır. İngilizcede ekrana gelen her metin `dil.js` sözlüğünden çevrilir, spiker sözleri `anlatim-en.js` dosyasındadır. Yeni bir Türkçe metin eklenince sözlüğe de satırı eklenir.
 - Takım lakapları ve özel adlar çevrilmez.
 

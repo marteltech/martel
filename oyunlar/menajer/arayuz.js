@@ -51,10 +51,13 @@ function ownStart() { const l = own.l.replace(/[^\p{L}\s-]/gu, '').replace(/\s+/
 
 // --- Ana çerçeve ---
 const TAB = { ana: 'Maç', kadro: 'Kadro', transfer: 'Transfer', lig: 'Lig', kulup: 'Kulüp' };
+// Alt menü simgeleri: saha, forma, takas okları, kupa, kulüp binası
+const TABS = { ana: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14M3 9.500h3v5H3M21 9.500h-3v5h3"/><circle cx="12" cy="12" r="2.5"/>', kadro: '<path d="M9 4L4 6.5 2.5 11l3 1L6.5 11v9h11v-9l1 1 3-1L20 6.5 15 4c-.6 1.5-1.7 2.2-3 2.200S9.6 5.5 9 4z"/>', transfer: '<path d="M4 8.500h14M14.5 5L18 8.5 14.5 12M20 15.500H6M9.5 12L6 15.5 9.5 19"/>', lig: '<path d="M7.5 4h9v5.500a4.5 4.5 0 0 1-9 0zM7.5 5.500H4c0 3.5 1.5 5 3.7 5M16.5 5.500H20c0 3.5-1.5 5-3.7 5M12 14v3.500M8.5 20h7M9.5 20c0-1.5 1-2.5 2.5-2.500s2.5 1 2.5 2.5"/>', kulup: '<path d="M3 20h18M5 20V9.500L12 5l7 4.500V20M9.5 20v-5h5v5M9 11.500h.01M12 11.500h.01M15 11.500h.01"/>' };
+let sonEkran = '';
 function draw(keep) {
   if (G.son) return oyunSonu(); const y = scrollY; jn = 0;
   $('#app').innerHTML = `<header class="top"><div class="wrap">${crest(me())}<div class="who"><b>${N(G.me)}</b><small>${kisa(G.tier, G.gi)}, ${G.week < HAFTA() ? G.week + 1 + '. hafta' : G.year + '. sezon sonu'}, <span style="white-space:nowrap">${tar(G.gun).slice(0, -5)}</span></small></div><div class="cash"><small>Kasa</small>${eur(G.cash)}</div><div class="ikon">${ayarBtn()}${cikBtn()}</div></div></header>
-  <nav aria-label="Bölümler">${Object.entries(TAB).map(([k, n]) => `<button data-a="tab" data-v="${k}" ${k === view ? 'aria-current="page"' : ''}>${n}${k === 'transfer' && G.offers.length ? ' (' + G.offers.length + ')' : ''}</button>`).join('')}</nav><main>${V[view]()}</main>`;
+  <nav aria-label="Bölümler">${Object.entries(TAB).map(([k, n]) => `<button data-a="tab" data-v="${k}" ${k === view ? 'aria-current="page"' : ''}><i class="tsm"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round">${TABS[k]}</svg></i>${n}${k === 'transfer' && G.offers.length ? ' (' + G.offers.length + ')' : ''}</button>`).join('')}</nav><main ${sonEkran === view + lv ? '' : 'class="gir"'}>${V[view]()}</main>`; sonEkran = view + lv;
   scrollTo(0, keep ? y : 0); }
 const dots = f => f.length ? f.slice(-5).map(r => `<b class="${r > 0 ? 'ok' : r < 0 ? 'bad' : 'soft'}">${r > 0 ? 'G' : r < 0 ? 'M' : 'B'}</b>`).join(' ') : 'Henüz maç yok';
 const teamForm = t => G.res.filter(Boolean).map(w => w.find(m => m[0] === t || m[1] === t)).filter(Boolean).map(m => Math.sign(m[0] === t ? m[2] - m[3] : m[3] - m[2]));
@@ -399,7 +402,7 @@ function finPO(M) { const r = endPO(M), t = G.tier; if (r.out === 'up') G.kutPo 
   if (r.out === 'up') kutla({ tip: 'yuk', v: kutVeri(), alt: kisa(t, G.gi), yol: [LIG[t].n, LIG[t - 1].n], ek: ['Play-off galibi'] }, son); else son(); }
 function done() { const F = () => { const f = L.M.pen ? L.M.pen[L.k] - L.M.pen[1 - L.k] : L.sh[L.k] - L.sh[1 - L.k]; anlat('bitti'); anlat(f > 0 ? 'bittiG' : f < 0 ? 'bittiM' : 'bittiB', { k: L.k }); }; L.sh = L.M.S.map(s => s.gol); if (L.M.ko && L.M.S[0].gol === L.M.S[1].gol && !L.M.pen) { L.M.pen = pens(); L.M.ev.push({ m: 90, k: L.M.pen[0] > L.M.pen[1] ? 0 : 1, tip: 'pen', x: L.M.pen.join('–') }); } L.ph = 'son'; L.run = false; L.hide = null; L.say = L.M.pen ? 'Penaltılar ' + L.M.pen.join('–') : 'Maç bitti'; F(); L.tab = 'ista'; ctl(); feed(); sahne('son'); }
 
-function tick(now) { if (!L) return; const dt = Math.min(.05, (now - (L.last || now)) / 1000); L.last = now; L.clk = (L.clk || 0) + dt;
+function tick(now) { if (!L) return; if (!Kalite.vakti(now, !L.run || !!L.an || dlg.open || !!L.M.karar)) { L.raf = requestAnimationFrame(tick); return; } const dt = Math.min(.05, (now - (L.last || now)) / 1000); L.last = now; L.clk = (L.clk || 0) + dt;
   if (L.run && L.an === 'ara' && !dlg.open) sahneKapat();
   if (L.run && !L.an && !dlg.open) for (let i = 0; i < (L.sp > 2 ? 3 : L.sp) && L.run && L.ph !== 'son' && !L.M.karar; i++) step(dt * HIZ_ORAN[L.sp] / (L.sp > 2 ? 3 : L.sp));
   if (L && now - (L.nb || 0) > 180) { L.nb = now; Ses.nabiz(cosku(), !!L.M.karar && !dlg.open); }
