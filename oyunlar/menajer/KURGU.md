@@ -138,6 +138,10 @@ Oyuncu hareketi: hızlanırken ve dönüşte yaslanır, savunurken yüzünü top
 - **Transfer** üstte bütçe, maaş tavanı ve dönem durumuyla açılır. Listede yeşil güç kutusu ilk 11'e girecek oyuncuyu, kırmızı bedel bütçeyi aşanı gösterir. Açık filtreler dokununca kalkar.
 - Oyuncu listelerinin hepsi aynı kartı kullanır (`okart`).
 
+## Maç ekranı
+
+Oyun hızı (1x, 2x, 4x) sahnenin sağında, kamera düğmesinin altındaki saydam düğmelerdedir. Anlatım, Taktik, İstatistik, Oyuncular ve Puan sekmeleri dokunarak ya da parmağı yana kaydırarak değişir. Oyun öndeyken ekran kararmaz.
+
 ## Ayarlar ve dil
 
 - Ayarlar `ayarlar.js` içindedir ve kariyer kaydından ayrı durur (`kulube-ayar`): ses, titreşim, dil, görünüm, maç hızı, kamera, görüntü kalitesi, kare hızı, geçişler, jenerik.

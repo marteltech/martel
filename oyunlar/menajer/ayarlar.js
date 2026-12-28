@@ -1,9 +1,13 @@
 // Ayarlar: kariyer kaydından ayrı tutulur, kariyer silinse de kalır
-const SURUM = '1.0';
+const SURUM = '1.1';
 // Maç kameraları; kamera düğmesi bu sırayla gezer
 const KAMERA = { tv: 'Yayın', kenar: 'Saha kenarı', kale: 'Kale arkası', tepe: 'Kuşbakışı', genis: 'Bütün saha' };
 const Ayar = { dil: 'tr', tit: true, hiz: 1, gor: 'oto', an: true, jen: true, kam: 'tv', grf: 'oto', fps: 'oto', ilkTema: document.documentElement.dataset.theme };
 try { const x = JSON.parse(localStorage.getItem('kulube-ayar')) || {}; for (const k of ['dil', 'tit', 'hiz', 'gor', 'an', 'jen', 'kam', 'grf', 'fps']) if (typeof x[k] === typeof Ayar[k]) Ayar[k] = x[k]; if (!KAMERA[Ayar.kam]) Ayar.kam = 'tv'; if (!['oto', 'dusuk', 'orta', 'yuksek'].includes(Ayar.grf)) Ayar.grf = 'oto'; if (!['oto', 'k30', 'k60', 'en'].includes(Ayar.fps)) Ayar.fps = 'oto'; } catch (e) {}
+// Oyun açıkken ekran kararmaz. Android uygulamasında bunu Oyun.java yapar; tarayıcı kilidi sekme arkaya gidince bırakır, dönünce yeniden istenir
+let ekranK = null;
+async function ekranAcik() { if (window.OblonUygulama || !navigator.wakeLock || document.hidden || ekranK && !ekranK.released) return; try { ekranK = await navigator.wakeLock.request('screen'); } catch (e) {} }
+ekranAcik(); document.addEventListener('visibilitychange', ekranAcik); document.addEventListener('pointerup', ekranAcik);
 const TITRER = typeof navigator.vibrate === 'function' && matchMedia('(pointer:coarse)').matches;
 const titre = d => { if (Ayar.tit && TITRER) try { navigator.vibrate(d); } catch (e) {} };
 function ayarUygula() { const k = document.documentElement; if (Ayar.gor !== 'oto') k.dataset.theme = Ayar.gor; else if (Ayar.ilkTema) k.dataset.theme = Ayar.ilkTema; else delete k.dataset.theme; k.classList.toggle('dur', !Ayar.an); }
