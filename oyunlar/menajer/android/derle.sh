@@ -3,7 +3,8 @@
 # Gerekenler: SDK içinde android-35 (platform) ve android-15 (derleme araçları). İmza anahtarı depoya konmaz.
 set -e
 cd "$(dirname "$0")"; C=$(realpath -m "$1"); P=$SDK/android-35/android.jar; BT=$SDK/android-15; T=$(mktemp -d)
-SUR=$(grep -o "SURUM = '[0-9.]*" ../ayarlar.js | grep -o '[0-9.]*$'); KOD=$(echo "$SUR" | awk -F. '{print $1*100+$2}')
+# İç sürüm kodu hep artmalı, yoksa telefon güncellemeyi reddeder. Deneme sürümleri 601'e kadar gitti; yayın sürümü 1.0 = 700, 1.1 = 701.
+SUR=$(grep -o "SURUM = '[0-9.]*" ../ayarlar.js | grep -o '[0-9.]*$'); KOD=$(echo "$SUR" | awk -F. '{print 600+$1*100+$2}')
 mkdir -p $T/{assets,sinif,dex,r}; (cd .. && python3 tek-dosya.py $T/assets/oyun.html)
 $BT/aapt2 compile --dir res -o $T/res.zip
 $BT/aapt2 link -o $T/a.apk -I $P --manifest AndroidManifest.xml --java $T/r -A $T/assets --min-sdk-version 26 --target-sdk-version 34 --version-code $KOD --version-name $SUR ${2:+--debug-mode} $T/res.zip
