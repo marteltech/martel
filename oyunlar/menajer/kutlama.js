@@ -22,8 +22,8 @@ function kutla(o, sonra) { // o: { tip, v: kutVeri(), alt, yol: [eski lig, yeni 
     <div class="tkm ${ku ? 'kur' : 'oto'}" aria-hidden="true"><div class="sr">${ar_.join('')}</div><div class="sr">${on.join('')}</div>${ku ? kursu(c, c.ad) : otobus(c, c.ad)}</div></div>
     <canvas class="onde"></canvas><footer><p class="cip">${[...(o.ek || []), r[0] ? (r[1] * 3 + r[2]) + ' puan' : '', r[1] ? r[1] + ' galibiyet' : '', r[4] ? r[4] + ' gol' : ''].filter(Boolean).map(x => `<span>${x}</span>`).join('')}</p><p class="spk"><b>${SPIKER}</b> <span>${pick(KUTS[ku ? 'kupa' : o.tip])}</span></p><button class="main" data-a="ktson">Devam</button><small>${az ? '' : 'Gökyüzüne dokun, havai fişek at.'}</small></footer>`;
   k.style.setProperty('--r1', c.c); k.className = az ? 'ac2 sade' : ''; if (!k.open) k.showModal(); k.querySelector('.main').focus({ preventScroll: true });
-  kut = kutSahne(k, c, ku, az); Ses.kutla(c.ad, o.tip === 'ulke' || ku); }
-function kutBitir() { if (!kut) return; cancelAnimationFrame(kut.raf); removeEventListener('resize', kut.boy); kut = null; Ses.bitir(); const k = $('#ktl'); k.close(); k.innerHTML = ''; const f = kutSon[1]; f && f(); }
+  kut = kutSahne(k, c, ku, az); MacSes.kutla(c.ad, o.tip === 'ulke' || ku); }
+function kutBitir() { if (!kut) return; cancelAnimationFrame(kut.raf); removeEventListener('resize', kut.boy); kut = null; MacSes.bitir(); const k = $('#ktl'); k.close(); k.innerHTML = ''; const f = kutSon[1]; f && f(); }
 
 function kutSahne(k, c, stat, az) {
   const [A1, O1] = k.querySelectorAll('canvas'), a = A1.getContext('2d'), o = O1.getContext('2d'), R = Math.random, R2 = (x, y) => x + R() * (y - x), S = { raf: 0 };
@@ -68,7 +68,7 @@ function kutSahne(k, c, stat, az) {
   S.ac = () => { if (act) return; act = 1; S.t1 = t; k.classList.add('ac2'); if (az) return; sars = 13; top_(0, 90); top_(1, 90); for (let i = 0; i < 5; i++) roket(W * R2(.08, .92), H * R2(.08, .4)); Ses.fanfar(); titre([90, 60, 90, 60, 90, 60, 320]); };
   S.dokun = (x, y) => { if (az) return; if (!act) return S.ac(); roket(x, Math.min(y, H * .6)); titre(20); };
   function kare(z) { S.raf = requestAnimationFrame(kare); const dt = Math.min(.05, (z - (son || z)) / 1000); son = z; t += dt; if (!act) { if (!S.r) { S.r = 1; [.2, .5, .8].forEach(f => fz.push({ x: W * f, y: H * .8, x1: W * f, y1: H * .27, t: 0, s: .95, r: '#ffd21f', bos: 1 })); } if (t > .93 && !S.y) { S.y = 1; yaziAt(); } if (t > 3.1) S.ac(); }
-    else { const g = t - S.t1; if (t - sonF > (g < 6 ? .38 : .8)) { sonF = t; roket(W * R2(.06, .94), H * R2(.07, .45)); } if (g > (S.n = S.n || 4)) { S.n += 5; top_(0, 45); top_(1, 45); } Ses.nabiz(.9 + .1 * Math.sin(t)); }
+    else { const g = t - S.t1; if (t - sonF > (g < 6 ? .38 : .8)) { sonF = t; roket(W * R2(.06, .94), H * R2(.07, .45)); } if (g > (S.n = S.n || 4)) { S.n += 5; top_(0, 45); top_(1, 45); } MacSes.kutNabiz(.85 + .15 * Math.sin(t)); }
     sars *= Math.exp(-dt * 3.4); k.firstElementChild.nextElementSibling.style.transform = sars > .3 ? `translate(${R2(-1, 1) * sars}px,${R2(-1, 1) * sars}px)` : ''; ciz(dt); }
   S.boy(); addEventListener('resize', S.boy); if (az) { act = 1; ciz(0); } else S.raf = requestAnimationFrame(kare);
   S.bilgi = () => ({ t, act, pr: pr.length, kf: kf.length, yaziN }); return S; }

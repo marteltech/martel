@@ -126,10 +126,18 @@ Oyuncu hareketi: hızlanırken ve dönüşte yaslanır, savunurken yüzünü top
 
 ## Sesler
 
-- Bütün sesler `ses.js` içinde programla üretilir, hazır kayıt yoktur. Tribün kalabalığı maçın seyirci sayısına göre küçük, orta ya da büyük kurulur.
-- Tribünün coşkusu topun kaleye yakınlığı, skor, dakika, tempo, pres ve hücum anlayışıyla değişir. Ev sahibinin olayları daha çok ses getirir; tarafsız sahada iki tribün eşittir.
-- Her kulübün addan hesaplanan kendi tezahürat ezgisi ve ritmi vardır.
-- Ses ayarı kariyer kaydından ayrı tutulur (`kulube-ses`).
+Maç motoru olayların tek kaynağıdır. `oynat.js` ve `arayuz.js` gerçekleşen her olayı `MacOlay.yay` ile bir kez duyurur; tribün, saha, hakem ve kutlama sesleri yalnızca bunu dinler. Aynı olay nesnesi ikinci kez gelirse yutulur, gol iki kez çalmaz.
+
+- **Dosyalar:** `ses.js` ses motoru (kanallar, miksaj, havuz, müzik), `ses-mac.js` olay sistemi ve tribün yönetimi, `spiker.js` konuşma, `ses-mac-paket.js` ve `ses-menu-paket.js` ses paketleri. Paketleri `sesler/hazirla.py` üretir, kaynaklar `sesler/KAYNAKLAR.md` içindedir. Paketler elle değiştirilmez.
+- **Kanallar:** stadyum yatağı, seyirci tepkisi, top, oyuncu, hakem, stat efekti, arayüz, müzik. Spiker konuşurken, düdük çalarken ve golde öbür kanallar yumuşakça kısılır. Çıkışta sınırlayıcı vardır.
+- **Tribün:** yatak sesleri coşku ve gerginliğe göre birbirine geçer. Coşku topun yeri, skor, dakika, baskı süresi, tempo ve hücum anlayışıyla değişir. Ev sahibi gol yerse uğultu çöker, konuk tribünü uzaktan sevinir.
+- **Maçın önemi:** normal, kupa, derbi (iki tribün karşılıklı söyler), zirve, düşme (gergin, ıslık ve yuhalama fazla), final. Seyirci 1.500'ün altındaysa uğultu yerine tek tek sesler duyulur, saha sesleri öne çıkar.
+- **Tekrar önleme:** aynı kümeden aynı örnek art arda çalmaz, en kısa tekrar süresi ve küçük perde farkı vardır. Düdüğün perdesi neredeyse sabittir. Aynı anda en çok 26 ses çalar; dolunca önemsiz olan susar.
+- **Spiker:** kayıt yoktur, ekrandaki anlatımı cihazın kendi konuşma sesi okur. Büyük olay küçüğün sözünü keser. Bir cümle yalnızca motorda karşılığı olan olayda söylenir; yeni cümle yazarken gerçekleşmemiş pozisyon anlatılmaz.
+- **Tezahüratlar** her kulübün adından hesaplanan özgün ritim ve ezgilerdir, gerçek marş kullanılmaz.
+- **4x hızda** ayak sesi, top yuvarlanması ve sıradan anlatım kapanır.
+- Ses ayarı kariyer kaydından ayrı tutulur (`kulube-ses`). Eski sürümün iki kaydırıcısı yeni kanallara dağıtılır.
+- **Test:** `node test/ses-test.js olay`, `ayar`, `uzun`, `mix <sahne>`.
 
 ## Kadro ve transfer ekranları (`kadro.js`, `pazar.js`)
 

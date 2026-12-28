@@ -18,6 +18,7 @@ def js(m):
     return '<script>' + s + '</script>'
 h = re.sub(r'<script src="([\w-]+\.js)"></script>', js, h)
 uc = oku('three.min.js'); assert '</script' not in uc
-i = h.index('<script>'); h = h[:i] + '<script type="text/plain" id="uc-kod">' + uc + '</script>\n' + h[i:]
+paket = ''.join('<script type="text/plain" id="sp-' + p + '">' + oku('ses-' + p + '-paket.js') + '</script>\n' for p in ('mac', 'menu'))
+i = h.index('<script>'); h = h[:i] + paket + '<script type="text/plain" id="uc-kod">' + uc + '</script>\n' + h[i:]
 assert 'src="' not in h.split('id="uc-kod"')[0]
 open(sys.argv[1], 'w', encoding='utf-8').write(h)
