@@ -146,6 +146,9 @@ const Gor = (() => {
   // Golden ve karttan sonra sahnenin altında beliren tanıtım bandı
   function bant(tip, e) { const b = $('#bnt'), me = L, p = P(e.a), k = e.k; if (!b || !p) return; const kart = tip === 'gol' ? '' : `<i class="krt ${tip}"></i>`;
     b.className = tip; b.innerHTML = `<div style="--r:${L.c[k].a};--r2:${L.c[k].b}">${yuz(p, 'yz')}<span class="bb"><b>${tip === 'gol' ? 'GOL!' : tip === 'sari' ? 'Sarı kart' : 'Kırmızı kart'}</b><span>${p.n}</span><small><span>${CLUBS[M_(k)].ad}</span>, ${dk(e.m)}’${tip === 'gol' && e.sk ? ', ' + e.sk.join('–') : ''}</small></span>${kart || `<span class="ba">${crest(CLUBS[M_(k)])}</span>`}</div>`; clearTimeout(L.bz); L.bz = setTimeout(() => { if (L === me) b.innerHTML = ''; }, tip === 'gol' ? 3600 : 2300); }
+  // Şutun hızı ve biçimi, vuruş anında kısa süre görünür
+  const VUR = { falso: 'Ayak içiyle falsolu vuruş', dis: 'Ayak dışıyla falsolu vuruş', dalan: 'Dalan şut', sert: 'Sert şut', yerden: 'Yerden şut', plase: 'Plase vuruş' };
+  function vurus(u) { const b = $('#vrs'), me = L; if (!b) return; b.innerHTML = `<span><b>${u.kmh} km/sa</b> <span>${VUR[u.tip]}</span></span>`; clearTimeout(L.vz); L.vz = setTimeout(() => { if (L === me) b.innerHTML = ''; }, 2600); }
   const M_ = k => L.M.S[k].t, RK = k => k === L.k ? '#ffd21f' : '#6fb7ff';
 
   // Maç akışı: her dakikanın baskısı ve önemli anlar
@@ -163,5 +166,5 @@ const Gor = (() => {
     <p class="szn"><span><i style="background:#cfe0d6;box-shadow:0 0 0 2px #fff"></i>Gol</span><span><i style="background:#cfe0d6"></i>İsabetli</span><span><i style="border:2px solid #cfe0d6"></i>İsabetsiz</span></p><p class="soft shd">${sec ? `<b>${nm(sec.a)}</b>, ${dk(sec.m)}’, <span>${SON[sec.res]}</span>, xG ${sv(sec.g)}` : 'Henüz şut yok.'}</p>
     <h3>Gol beklentisi (xG)</h3><div class="xgg"><div class="xgy"><span>${sv(mx)}</span><span>0</span></div><svg viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Gol beklentisinin dakikalara göre artışı"><path d="M0 96H300M0 51H300M150 0V96" stroke="#ffffff2e" vector-effect="non-scaling-stroke"/>${[1 - L.k, L.k].map(k => `<path d="${yol(xg[k].p)}" fill="none" stroke="${RK(k)}" stroke-width="2.500" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`).join('')}</svg><div class="xgx"><span>0’</span><span>45’</span><span>90’</span></div></div>`; }
   document.fonts?.ready?.then(() => { eski++; });
-  return { kur, ciz, bant, akis, ista, kutla, HAVA };
+  return { kur, ciz, bant, vurus, akis, ista, kutla, HAVA };
 })();

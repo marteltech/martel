@@ -37,6 +37,8 @@ Sütunlar: oynanan maç, galibiyet, beraberlik, mağlubiyet, attığı gol, yedi
 
 Maç üç boyutlu çizilir; yayın kamerası topu izler, pozisyonda alçalır, golde sevince geçer. Kamera düğmesi beş açıyı gezer: Yayın, Saha kenarı, Kale arkası (oyuncunun kendi kalesinden hücum yönüne), Kuşbakışı ve Bütün saha. Cihaz üç boyutu açamazsa iki boyutlu sahne gelir. Kare hızı düşerse çözünürlük, gölge ve seyirci sayısı kendiliğinden azalır. Tribünün büyüklüğü stat kapasitesine, doluluğu seyirciye göredir. Hava ve gece, maçın tarihinden ve saatinden hesaplanır; yalnızca görüntüdür, sonucu etkilemez. Pozisyonlarda kamera yaklaşır; Hareketli geçişler kapalıysa kamera, konfeti ve tribün hareketi durur.
 
+Şutlar fizikle uçar (`fizik3.js`): yer çekimi, hava direnci ve topun dönüşünden doğan falso hesaplanır. Altı vuruş biçimi vardır: ayak içi ve ayak dışı falso, dalan, sert, yerden, plase; hızı ve biçimi vuruşta ekranda yazar. Şutun sonucunu maç motoru belirler, fizik yalnızca o sonuca varan yörüngeyi bulur. Kaleci topun varacağı yere sıçrar, ya tutar ya yana çeler.
+
 ## Menajerin dünyası (`olay.js`, ekranlar `menajer.js`)
 
 - **Olaylar:** Haftaların yarısından çoğunda bir olay çıkar; iki ya da üç seçeneğin etkisi ve varsa ihtimali önceden yazar. Bazılarının devamı gelir ya da söz verdirir. Karar vermemek ceza getirmez.

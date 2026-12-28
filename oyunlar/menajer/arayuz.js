@@ -312,7 +312,7 @@ function live(M) {
   M.canli = true; L = { tab: 'anlat', anl: [], sus: 0, uz: ri(1, 5), M, k, me: M.S[k], c, sp: Ayar.hiz, run: true, ph: 'oyun', t: 0, acc: 0, pass: .3, sh: [0, 0], poss: 0, seen: 0, half: false, ball: { x: 52.5, y: 34 }, own: [0, 6], fly: null, say: 'Maç başladı', last: 0, ov: {} };
   L.pl = M.S.map((s, i) => s.sl.map(z => base(i, z))); L.g = Gor.kur(M);
   const n = T1(M.S[0].t, M.cup), m = T2(M.S[1].t, M.cup), box = $('#live'); box.hidden = false; box.scrollTop = 0;
-  box.innerHTML = `<div class="wrap"><div class="sb"><span class="rk" style="--r:${c[0].a};--r2:${c[0].b}">${n}</span><span class="sc" aria-live="polite"><span id="sk"></span><small id="mn"></small><i id="sur"></i></span><span class="rk" style="--r:${c[1].a};--r2:${c[1].b}">${m}</span></div><div class="lv"><div class="sol1"><div class="gls" id="gls"></div><div class="sahne"><canvas id="cv" role="img" aria-label="Maçın kuşbakışı görünümü"></canvas><button id="kam" data-a="kam" aria-label="Kamerayı değiştir"><svg viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 11l6-3.500v9L14 13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><div id="kamad" role="status"></div><div id="bnt" aria-hidden="true"></div><div id="an" aria-hidden="true"></div></div><div id="aks"></div><div id="spk" aria-live="polite"></div><div class="row" id="ct1" style="margin-bottom:10px"></div><div id="kar"></div><div id="sira"></div></div><div><div class="seg" id="tabs"></div><div id="ipu"></div><div id="tb"></div></div></div></div>`;
+  box.innerHTML = `<div class="wrap"><div class="sb"><span class="rk" style="--r:${c[0].a};--r2:${c[0].b}">${n}</span><span class="sc" aria-live="polite"><span id="sk"></span><small id="mn"></small><i id="sur"></i></span><span class="rk" style="--r:${c[1].a};--r2:${c[1].b}">${m}</span></div><div class="lv"><div class="sol1"><div class="gls" id="gls"></div><div class="sahne"><canvas id="cv" role="img" aria-label="Maçın kuşbakışı görünümü"></canvas><button id="kam" data-a="kam" aria-label="Kamerayı değiştir"><svg viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 11l6-3.500v9L14 13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><div id="kamad" role="status"></div><div id="vrs"></div><div id="bnt" aria-hidden="true"></div><div id="an" aria-hidden="true"></div></div><div id="aks"></div><div id="spk" aria-live="polite"></div><div class="row" id="ct1" style="margin-bottom:10px"></div><div id="kar"></div><div id="sira"></div></div><div><div class="seg" id="tabs"></div><div id="ipu"></div><div id="tb"></div></div></div></div>`;
   att(M); Ses.basla(M); anlat('basla', { k: 0 }); anlat('basla2', { k: 0 }); ctl(); feed(); sahne('bas'); L.raf = requestAnimationFrame(tick); }
 // Düdük animasyonları. tip: bas (maç başı), ara (devre arası), son (maç sonu). Maç başındaki bitene kadar oyun bekler
 function sahne(tip) { const M = L.M, el = $('#an'), me = L, fark = M.pen ? M.pen[L.k] - M.pen[1 - L.k] : L.sh[L.k] - L.sh[1 - L.k]; L.an = tip; el.className = tip;
@@ -383,7 +383,7 @@ function done() { const F = () => { const f = L.M.pen ? L.M.pen[L.k] - L.M.pen[1
 
 const alan = k => L.M.S[k].xi.map((id, i) => id ? i : -1).filter(i => i >= 0);
 function kick(k, i, d) { Ses.pas(d); L.own = null; L.fly = { x: L.ball.x, y: L.ball.y, k, i, t: 0, d }; }
-function shoot(e, sus) { if (!sus && e.g > .28) anlat('buyuk', e); if (e.pt) anlat('penalti', e); const s = L.M.S[e.k], gx = e.k ? 0 : 105, i = Math.max(0, s.xi.indexOf(e.a)); L.hide = e; L.cur = e; L.ph = 'sans'; L.t = 0; L.i = i; L.shot = false;
+function shoot(e, sus) { if (!sus && e.g > .28) anlat('buyuk', e); if (e.pt) anlat('penalti', e); const s = L.M.S[e.k], gx = e.k ? 0 : 105, i = Math.max(0, s.xi.indexOf(e.a)); L.hide = e; L.cur = e; L.ph = 'sans'; L.t = 0; L.i = i; L.shot = false; L.ger = 0; e.ay = zar('ayak' + e.a)() < .74 ? 1 : -1;
   L.ov = { [e.k + '-' + i]: e.pt ? { x: gx + (e.k ? 1 : -1) * 11, y: 34 } : { x: gx + (e.k ? 1 : -1) * clamp(25 - e.g * 45 + (rnd() - .5) * 6, 6, 27), y: 34 + (rnd() - .5) * Math.max(6, 30 - e.g * 40) } }; { const p = L.ov[e.k + '-' + i]; e.sx = p.x; e.sy = p.y; } if (!(L.own && L.own[0] === e.k && L.own[1] === i)) kick(e.k, i, .9); }
 // Seçilen hızın maç zamanına oranı: 1x gerçek koşu ve pas hızına yakındır
 const HIZ_ORAN = { 1: .6, 2: 1.2, 4: 2.6 };
@@ -392,12 +392,13 @@ function step(dt) {
   // toplu ve topsuz oyuncu hareketi
   L.pl.forEach((pl, k) => { let near = -1, nd = 1e9; const opp = L.poss !== k; if (opp) alan(k).forEach(i => { const d = Math.hypot(pl[i].x - B.x, pl[i].y - B.y); if (i && d < nd) { nd = d; near = i; } });
     pl.forEach((p, i) => { const z = M.S[k].sl[i], b = base(k, z); let x, y;
-      if (!i) { x = k ? 102 - (105 - B.x) * .07 : 3 + B.x * .07; y = 34 + (B.y - 34) * .22; if (L.save && k !== L.cur.k) y = L.save; }
+      if (!i) { x = k ? 102 - (105 - B.x) * .07 : 3 + B.x * .07; y = 34 + (B.y - 34) * .22; if (L.ph === 'sans' && k !== L.cur.k) x = k ? 103.4 : 1.6; if (L.save && k !== L.cur.k) y = L.save; }
       else { const dir = k ? -1 : 1; x = b.x + (Y.x - 52.5) * .5 + dir * ((opp ? -3 : 5) + { hucum: 4, dengeli: 0, savunma: -5 }[M.S[k].stil]); y = b.y + (Y.y - b.y) * .22; if (i === near) { x = B.x - dir * 1.8; y = B.y + 1; }
         x += Math.sin(L.clk * .9 + i * 2 + k) * 1.4; y += Math.cos(L.clk * .7 + i * 3) * 1.4; }
       const o = L.ov[k + '-' + i]; if (o) { x = o.x; y = o.y; } x = clamp(x, 1, 104); y = clamp(y, 1, 67);
       const dx = x - p.x, dy = y - p.y, d = Math.hypot(dx, dy), v = Math.min(d, (o ? 16 : 12) * dt * Math.min(1, d / 3 + .2)); if (d > .05) { p.x += dx / d * v; p.y += dy / d * v; } }); });
-  if (L.fly) { const f = L.fly; f.t += dt; const q = Math.min(1, f.t / f.d), T = f.k == null ? f : L.pl[f.k][f.i], tx = f.k == null ? f.tx : T.x, ty = f.k == null ? f.ty : T.y; B.x = f.x + (tx - f.x) * q; B.y = f.y + (ty - f.y) * q; B.h = Math.sin(q * Math.PI) * f.d; if (q === 1) { L.fly = null; if (f.k != null) L.own = [f.k, f.i]; } }
+  if (L.fly && L.fly.u) { const f = L.fly; f.t += dt; const p = f.u.yer(f.t / Fizik.ORAN); B.x = p.x + 52.5; B.y = p.z + 34; B.h = (p.y - Fizik.YC) * .4; if (f.t >= f.d) L.fly = null; }
+  else if (L.fly) { const f = L.fly; f.t += dt; const q = Math.min(1, f.t / f.d), T = f.k == null ? f : L.pl[f.k][f.i], tx = f.k == null ? f.tx : T.x, ty = f.k == null ? f.ty : T.y; B.x = f.x + (tx - f.x) * q; B.y = f.y + (ty - f.y) * q; B.h = Math.sin(q * Math.PI) * f.d; if (q === 1) { L.fly = null; if (f.k != null) L.own = [f.k, f.i]; } }
   else if (L.own) { const p = L.pl[L.own[0]][L.own[1]]; B.x = p.x + (L.own[0] ? -1.1 : 1.1); B.y = p.y + .6; B.h = 0; }
   L.t += dt;
   if (L.ph === 'oyun') {
@@ -413,10 +414,12 @@ function step(dt) {
       if (M.min % 4 === 0 && L.tab === 'taktik') ctl();
       feed(); if (M.need) { A.sub(); } } }
   else if (L.ph === 'sans') { const e = L.cur, gx = e.k ? 0 : 105, out = e.k ? -1 : 1;
-    const sp = L.pl[e.k][L.i], so = L.ov[e.k + '-' + L.i]; if (!L.shot && L.t > 1.1 && !L.fly && (!so || L.t > 2.6 || Math.hypot(sp.x - so.x, sp.y - so.y) < 2)) { L.shot = true; Ses.vur(); L.t = 0; L.own = null; const y = e.res === 'gol' ? 34 + (rnd() < .5 ? -1 : 1) * (1.5 + rnd() * 1.4) : e.res === 'kurtar' ? 34 + (rnd() - .5) * 5 : e.res === 'direk' ? 34 + (rnd() < .5 ? -3.7 : 3.7) : 34 + (rnd() < .5 ? -1 : 1) * (5 + rnd() * 6);
-      L.save = e.res === 'gol' ? 34 + (y - 34) * .55 : e.res === 'dis' && Math.abs(y - 34) > 7 ? 34.01 : clamp(y, 30, 38); L.fly = { x: B.x, y: B.y, tx: e.res === 'gol' ? gx + out * 1.6 : e.res === 'kurtar' ? gx - out * 2.4 : e.res === 'direk' ? gx : gx + out * 3, ty: y, t: 0, d: .45 }; }
+    const sp = L.pl[e.k][L.i], so = L.ov[e.k + '-' + L.i]; const vur = !L.shot && (L.ger > 0 || L.t > 1.1 && !L.fly && (!so || L.t > 2.6 || Math.hypot(sp.x - so.x, sp.y - so.y) < 2));
+    if (vur && (L.ger += dt) >= .17) { L.shot = true; Ses.vur(); L.t = 0; L.own = null; const y = e.res === 'gol' ? 34 + (rnd() < .5 ? -1 : 1) * (1.5 + rnd() * 1.4) : e.res === 'kurtar' ? 34 + (rnd() - .5) * 5 : e.res === 'direk' ? 34 + (rnd() < .5 ? -3.7 : 3.7) : 34 + (rnd() < .5 ? -1 : 1) * (5 + rnd() * 6);
+      const kl = L.pl[1 - e.k][0], b = Saha3.topYer(B.x - 52.5, B.y - 34), u = Fizik.sut(e, b, { x: kl.x - 52.5, z: kl.y - 34 }, y - 34); L.sut = u; // yörünge: fizik3.js
+      L.save = 34 + clamp(u.hedef[2], -3.4, 3.4) * (e.res === 'gol' ? .6 : e.res === 'dis' && Math.abs(u.hedef[2]) > 5 ? .2 : 1) || 34.01; Gor.vurus(u); L.fly = { x: B.x, y: B.y, t: 0, d: u.T * Fizik.ORAN, u }; }
     else if (L.shot && !L.fly && L.hide) { L.hide = null; if (e.res === 'gol') { L.sh = [...e.sk]; Gor.kutla(e.k); Gor.bant('gol', e); alan(e.k).forEach((j, n) => { if (j) L.ov[e.k + '-' + j] = j === L.i ? { x: e.k ? 5 : 100, y: 7 } : { x: (e.k ? 5 : 100) + (e.k ? 1 : -1) * (3 + n % 4 * 2.6), y: 6 + (n * 7 % 11) }; }); } L.say = e.res === 'gol' ? 'GOL! ' + nm(e.a) : { kurtar: 'Kaleci kurtardı', direk: 'Direk!', dis: 'Az farkla aut' }[e.res]; L.t = 0; anlat(e.res, e); if (e.res === 'gol') { if (e.b && rnd() < .45) anlat('asist', e, 'gol'); else if (rnd() < .85) anlat('gol2', e, 'gol'); } feed(); }
-    else if (L.shot && !L.hide && L.t > (e.res === 'gol' ? 2.6 : 1)) { L.ph = 'oyun'; L.ov = {}; L.save = 0; L.acc = 0; L.pass = .6; L.poss = 1 - e.k;
+    else if (L.shot && !L.hide && L.t > (e.res === 'gol' ? 2.6 : e.res === 'kurtar' ? 1.6 : 1.3)) { L.ph = 'oyun'; L.ov = {}; L.save = 0; L.acc = 0; L.pass = e.res === 'kurtar' ? 1.1 : .6; L.poss = 1 - e.k;
       if (e.res === 'gol') { L.pl = M.S.map((s, k) => s.sl.map(z => { const b = base(k, z); return { x: 52.5 + (b.x - 52.5) * .92 + (k ? 6 : -6), y: b.y }; })); B.x = 52.5; B.y = 34; L.own = null; } else { L.own = [1 - e.k, 0]; } } } }
 function tick(now) { if (!L) return; const dt = Math.min(.05, (now - (L.last || now)) / 1000); L.last = now; L.clk = (L.clk || 0) + dt;
   if (L.run && L.an === 'ara' && !dlg.open) sahneKapat();
