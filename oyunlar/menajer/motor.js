@@ -325,7 +325,7 @@ const KONUS = { ov: 'Öv', gaz: 'Gaza getir', kiz: 'Fırça at' };
 function konus(M, k, v) { const s = M.S[k], d = s.gol - M.S[1 - k].gol, iyi = rnd() < { ov: d > 0 ? .85 : d ? .3 : .6, gaz: .62, kiz: d < 0 ? .68 : d ? .15 : .4 }[v], c = iyi ? (v === 'kiz' ? 1.09 : 1.06) : (v === 'kiz' ? .94 : .98);
   s.bo = { A: c, M: c, D: iyi ? 1.03 : 1, t: M.min + 22 }; s.xi.forEach(id => { if (id) G.P[id].m = clamp(G.P[id].m + (iyi ? 2 : v === 'kiz' ? -4 : -1), 10, 100); }); return iyi; }
 
-// --- İlçeler Kupası ---
+// --- Türkiye Kupası ---
 // 973 ilçe: beş eleme turu, 32 takımlı grup aşaması (sekiz grup, üçer maç, ilk ikisi çıkar), sonra tek maç eleme.
 // En güçlü 51 ilçe ilk turu bay geçer; kalan 922 ilçe 461 maçla ikinci tura kalanları belirler.
 // w: turun hangi lig haftasından sonra oynandığı, n: adı, p: geçme ödülü (milyon avro), g: grup maçlarının ilk turu
@@ -359,7 +359,7 @@ function cupRound(mine) { const C = G.cup, win = [], log = [], r = C.r, son = cu
     const w = m[2] === m[3] && gr ? null : (m[4] ? m[4][0] > m[4][1] : m[2] > m[3]) ? m[0] : m[1]; win.push(w); if (C.pairs.length <= 16) log.push(m);
     if (p.includes(G.me)) { C.my.push([r, ...m]); if (w === G.me) money('Kupa ödülü, ' + cupAd(r), cf().p[r]); else if (gr) { if (w == null) money('Kupa ödülü, ' + cupAd(r), GRB); } else { C.out = r; if (son) money('Kupa finalisti ödülü', 1); } } }
   if (log.length) C.log.unshift([r, log]); C.due = false; C.pairs = []; C.r++;
-  if (son) { C.champ = win[0]; news(CLUBS[win[0]].n + ' İlçeler Kupası’nı kazandı.'); return; }
+  if (son) { C.champ = win[0]; news(CLUBS[win[0]].n + ' Türkiye Kupası’nı kazandı.'); return; }
   if (gr) { if (cupGr(C.r)) C.pairs = grupFix(C.r); else grupBit(r); return; }
   const l = r === 0 ? win.concat(C.bye) : win; if (cupGr(C.r)) grupKur(l); else drawCup(l);
   if (cupGr(C.r) && grupNo(G.me) >= 0) news('Kupada grup aşamasına kaldın: ' + 'ABCDEFGH'[grupNo(G.me)] + ' grubu.'); }

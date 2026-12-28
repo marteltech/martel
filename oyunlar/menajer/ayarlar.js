@@ -1,5 +1,5 @@
 // Ayarlar: kariyer kaydından ayrı tutulur, kariyer silinse de kalır
-const SURUM = '5.1';
+const SURUM = '5.2';
 // Maç kameraları; kamera düğmesi bu sırayla gezer
 const KAMERA = { tv: 'Yayın', kenar: 'Saha kenarı', kale: 'Kale arkası', tepe: 'Kuşbakışı', genis: 'Bütün saha' };
 const Ayar = { dil: 'tr', tit: true, hiz: 1, gor: 'oto', an: true, jen: true, kam: 'tv', ilkTema: document.documentElement.dataset.theme };

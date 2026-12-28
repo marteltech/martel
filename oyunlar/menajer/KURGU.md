@@ -52,7 +52,7 @@ Maç üç boyutlu çizilir; yayın kamerası topu izler, pozisyonda alçalır, g
 
 Üç aşamalı eski kayıtlarda gruplar bozulmadan yeni aşamalara dağıtılır (`motor.js`, `pglBol`).
 
-## İlçeler Kupası
+## Türkiye Kupası
 
 - 973 ilçenin hepsi katılır. Beş eleme turu, grup aşaması ve dört eleme turu vardır. Elemede tek maç oynanır, beraberlikte penaltılara gidilir.
 - En güçlü 51 ilçe ilk turu bay geçer: 922 ilçe 461 maç oynar, ikinci tura 512, gruplara 32 ilçe kalır.
