@@ -40,7 +40,7 @@ const OLAYLAR = {
   tepki: { w: 0, b: 'Tribün sessiz', t: 'Taraftar grubu ilk on beş dakika susma kararı aldı. Nedenini sana sormak istiyorlar.', o: [['Kahveye git, dinle', { tar: 12, kon: -1 }, 'On iki çay, kırk öneri. Üçü işe yarar.'], ['Bileti ucuzlat', { tar: 9, kas: -1.5 }, 'Sessizlik ilk kornerde bozuldu.'], ['Sahada cevap ver', { mor: 5, idd: 1 }, 'Takım kenetlendi. Şimdi kazanma zamanı.']] } };
 
 const next2 = () => G.week < HAFTA() && G.fix[G.week] && G.fix[G.week].some(m => m.includes(G.me));
-function menHaz() { if (G.tar == null) G.tar = 50; if (!G.mj) { G.mj = { xp: 0, sv: 1, p: 1, y: {}, s: [0, 0, 0], g: 0 }; (G.hist || []).forEach(h => { G.mj.xp += 120; basTarih(h); }); if (G.week && G.tb[G.me]) G.mj.s = G.tb[G.me].slice(1, 4); xpVer(0); } G.bas ??= {}; G.ol ??= { s: null, son: {}, bek: [], say: 0 }; G.gr ??= []; while (G.gr.length < 3) yeniGorev(); }
+function menHaz() { if (G.tar == null) G.tar = 50; if (!G.mj) { G.mj = { xp: 0, sv: 1, p: 1, y: {}, s: [0, 0, 0], g: 0 }; (G.hist || []).forEach(h => { G.mj.xp += 120; basTarih(h); }); if (G.week && G.tb[G.me]) G.mj.s = G.tb[G.me].slice(1, 4); xpVer(0); } G.bas ??= {}; G.ol ??= { s: null, son: {}, bek: [], say: 0 }; G.gr ??= []; while (G.gr.length < 3) yeniGorev(); mzHaz(); }
 // Eski kayıtlarda geçmiş sezonların başarımları
 function basTarih(h) { if (h.yon > 0) { basar('yuk'); if (h.tier === 5) basar('pro'); if (h.tier === 1) basar('sl'); } if (h.pos === 1) basar(h.tier ? 'grup' : 'ulke'); if (h.kupa === h.t) { basar('kupa'); if (h.pos === 1) basar('cift'); } }
 function xpVer(n) { const j = G.mj; j.xp += Math.round(n); while (j.xp >= xpGerek(j.sv)) { j.xp -= xpGerek(j.sv); j.sv++; j.p++; if (n) news('Menajer seviyen ' + j.sv + ' oldu. Bir yetenek puanı kazandın.'); if (j.sv === 10) basar('sev'); } }
@@ -84,4 +84,4 @@ function menKupa(win, opp) { menHaz(); xpVer(win ? 12 : 3); tarDegis(win ? 3 : -
 // Maç sonu basın açıklaması
 const BASIN = { iyi: [['Takımı öv', { mor: 3 }], ['Taraftara teşekkür et', { tar: 3 }], ['“Daha bir şey kazanmadık”', { guv: 2 }]], kotu: [['Sorumluluğu üstlen', { mor: 4, guv: -1 }], ['Daha iyisini iste', { guv: 3, mor: -2 }], ['Taraftardan özür dile', { tar: 4, mor: -1 }]] };
 // Sezon sonu
-function menSezon(h) { menHaz(); basTarih(h); if (G.hist.filter(x => x.yon > 0).length >= 3) basar('tir'); const d = LIG[h.tier].dn || LIG[h.tier].cik; if (d && !h.yon && h.pos === h.n - d) basar('kal'); xpVer((h.yon > 0 ? 100 : 0) + (h.ok ? 60 : 20) + (h.kupa === h.t ? 100 : 0)); G.ol.s = null; G.ol.plan = G.ol.soz = null; G.ol.idd = 0; G.mb = 0; }
+function menSezon(h) { menHaz(); mzSezon(h); basTarih(h); if (G.hist.filter(x => x.yon > 0).length >= 3) basar('tir'); const d = LIG[h.tier].dn || LIG[h.tier].cik; if (d && !h.yon && h.pos === h.n - d) basar('kal'); xpVer((h.yon > 0 ? 100 : 0) + (h.ok ? 60 : 20) + (h.kupa === h.t ? 100 : 0)); G.ol.s = null; G.ol.plan = G.ol.soz = null; G.ol.idd = 0; G.mb = 0; }

@@ -44,6 +44,7 @@ Maç üç boyutlu çizilir; yayın kamerası topu izler, pozisyonda alçalır, g
 - **Menajer:** Maç, görev, olay ve başarımlar deneyim kazandırır. Her seviye bir yetenek puanıdır; altı yetenek üçer basamaktır. 25 başarım vardır.
 - **Taraftar desteği:** Sonuçlarla ve kararlarla değişir, maça gelen seyirciyi etkiler.
 - **Basın:** Lig maçından sonra isteğe bağlı bir açıklama yapılır.
+- **Kulüp müzesi** (`muze.js`, Kulüp > Müze): vitrinde şampiyonluk, kupa ve yükselmeler; 150 maç ya da 60 gole ulaşan oyuncular efsane olur; maç, seri ve transfer rekorları ile sezon özetleri tutulur. Lig, kupa ve play-off maçları sayılır. Eski kayıtlarda oyuncu sayıları süren sezondan başlar, geçmiş sezonlar ve kupalar kayıttaki geçmişten gelir.
 - Oyunda gerçek para, şans kutusu, günlük giriş zorunluluğu ya da oynamayana ceza yoktur.
 
 Üç aşamalı eski kayıtlarda gruplar bozulmadan yeni aşamalara dağıtılır (`motor.js`, `pglBol`).
