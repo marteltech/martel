@@ -78,7 +78,7 @@ const Ses = (() => {
       if (tip === 'gol') { hisir(3200, .6, .45, .3, t, .2); cal('gol', 1.5 * yan, 1, t + .04); m.h = yan; if (!ev && !nt) cal('ooh', .5, .84, t + .1); if (yan > .5) { davul(t + 2.6, .4); sonTez = 0; setTimeout(() => m && tezahurat(ilce, .95 * yan), 3400); } if (m.b === 'b' && yan === 1) [233, 294, 349].forEach(f => { const o = C.createOscillator(), k = kaz(C, 0); o.type = 'sawtooth'; o.frequency.value = f; k.gain.setValueAtTime(0, t + .5); k.gain.linearRampToValueAtTime(.035, t + .56); k.gain.setValueAtTime(.035, t + 1.5); k.gain.linearRampToValueAtTime(0, t + 1.6); o.connect(k); k.connect(cik(1, .5)); o.start(t + .5); o.stop(t + 1.65); }); }
       else if (tip === 'kurtar') { bip(190, 90, .09, .4); hisir(700, .8, .08, .6); cal('ooh', .75 * Math.max(yan, .5), ev ? 1 : .95, t + .08); cal('alkis', ev ? .35 : .7, 1, t + .7); }
       else if (tip === 'direk') { [820, 1370, 2210].forEach((f, i) => bip(f, f * .985, .7 - i * .15, .3 / (i + 1), 'sine', t, .5)); hisir(1900, 1, .04, .5); cal('ooh', 1.1, 1.05, t + .1); }
-      else if (tip === 'dis') cal('ooh', .8 * Math.max(yan, .45), ar(.94, 1.03), t);
+      else if (tip === 'dis' || tip === 'blok') cal('ooh', .8 * Math.max(yan, .45), ar(.94, 1.03), t);
       else if (tip === 'faul') { duduk([.22]); if (!ev && r() < .5) cal('yuh', .35, 1.05, t + .3); }
       else if (tip === 'ofs') { duduk([.3]); if (ev) cal('ooh', .35, .9, t + .3); }
       else if (tip === 'sari' || tip === 'kirmizi') { duduk(tip === 'sari' ? [.32] : [.7]); cal(ev || nt ? 'yuh' : 'alkis', tip === 'sari' ? .6 : 1, 1, t + .4); }

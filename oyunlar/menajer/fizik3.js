@@ -21,18 +21,20 @@ const Fizik = (() => {
     if (son === 'gol') H = [KX, .14 + r() ** 1.3 * 2.02, yan * Math.min(3.36, Math.abs(hz) + .42)];
     else if (son === 'kurtar') { const sr = Math.max(0, uz(bas.x - kal.x, bas.z - kal.z) / 25 - .15), ug = Math.min(2.65, 1.15 + 4 * sr), z = clamp(kal.z + clamp(hz * 1.15 - kal.z, -ug, ug), -3.2, 3.2), d = Math.abs(z - kal.z); H = [kal.x - yon * .42, d < .6 ? .3 + r() * 1.9 : .22 + r() * 1.95, z]; son = d > 1.35 && r() < .5 || d > 2.5 ? 'cel' : 'tut'; }
     else if (son === 'direk') { const a = .2 + r() * .45, c = .07 + YC; if (r() < .4) { n = [-yon * Math.cos(a), Math.sin(a), 0]; H = [KX + n[0] * c, 2.44 + n[1] * c, (r() - .5) * 5.4]; } else { n = [-yon * Math.cos(a), 0, yan * Math.sin(a)]; H = [KX + n[0] * c, .2 + r() * 1.9, yan * 3.66 + n[2] * c]; } }
+    else if (son === 'blok') { const g = uz(KX - bas.x, hz - bas.z), q = Math.min(3.4, g * .45) / g; H = [bas.x + (KX - bas.x) * q, .25 + r() * .75, bas.z + (hz - bas.z) * q]; } // önündeki savunmacıya çarpar
     else H = r() < .4 ? [KX, 2.8 + r() * 1.3, clamp(hz * .35, -3.2, 3.2)] : [KX, .15 + r() * 2.4, yan * (4.15 + Math.max(0, Math.abs(hz) - 5) * .42)];
-    const a = [bas.x, YC, bas.z], D = uz(H[0] - a[0], H[2] - a[2]), dx = (H[0] - a[0]) / D, dz = (H[2] - a[2]) / D, q = r();
+    const a = [bas.x, e.kafa ? 1.95 : YC, bas.z], D = uz(H[0] - a[0], H[2] - a[2]), dx = (H[0] - a[0]) / D, dz = (H[2] - a[2]) / D, q = r();
     // vuruş biçimi: iç falso, dış falso, tepesinden (dalan), sert düz, yerden, plase
-    let tip = e.pt ? (q < .5 ? 'plase' : q < .8 ? 'sert' : 'falso') : H[1] < .55 && q < .55 ? 'yerden' : D < 9 ? (q < .6 ? 'plase' : 'sert') : q < .46 ? 'falso' : q < .6 ? 'dis' : q < .78 ? 'dalan' : 'sert';
-    const hiz = { falso: 23 + r() * 4, dis: 24 + r() * 4, dalan: 25 + r() * 4, sert: 27 + r() * 5, yerden: 22 + r() * 5, plase: 18 + r() * 4 }[tip], T = clamp(D / (hiz * .9), .3, 1.5);
+    let tip = e.kafa ? 'kafa' : e.pt ? (q < .5 ? 'plase' : q < .8 ? 'sert' : 'falso') : H[1] < .55 && q < .55 ? 'yerden' : D < 9 ? (q < .6 ? 'plase' : 'sert') : q < .46 ? 'falso' : q < .6 ? 'dis' : q < .78 ? 'dalan' : 'sert';
+    const hiz = { falso: 23 + r() * 4, dis: 24 + r() * 4, dalan: 25 + r() * 4, sert: 27 + r() * 5, yerden: 22 + r() * 5, plase: 18 + r() * 4, kafa: 15 + r() * 4 }[tip], T = clamp(D / (hiz * .9), son === 'blok' ? .1 : .3, 1.5);
     // falsonun yönü: sağ ayağın içi topu sola, dışı sağa kıvırır; solaklarda tersi
-    const ayak = e.ay || 1, tur = { falso: 7.5 + r() * 3, dis: 6 + r() * 2.5, dalan: 1.5, sert: .3, yerden: 0, plase: 2.5 + r() * 2 }[tip] * Math.PI * 2, wy = tur * ayak * (tip === 'dis' ? -1 : 1), ust = tip === 'dalan' ? 48 : tip === 'falso' ? 9 : tip === 'sert' ? -4 : 0;
+    const ayak = e.ay || 1, tur = { falso: 7.5 + r() * 3, dis: 6 + r() * 2.5, dalan: 1.5, sert: .3, yerden: 0, plase: 2.5 + r() * 2, kafa: .3 }[tip] * Math.PI * 2, wy = tur * ayak * (tip === 'dis' ? -1 : 1), ust = tip === 'dalan' ? 48 : tip === 'falso' ? 9 : tip === 'sert' ? -4 : 0;
     const w = tip === 'yerden' ? [dz * hiz / YC, 0, -dx * hiz / YC] : [dz * ust, wy, -dx * ust], o = { yerden: tip === 'yerden', yalpa: tip === 'sert' && D > 16 ? 3.2 : 0, f: r() * 6, t: 0 };
-    if (o.yerden) H[1] = YC; let v = coz(a, H, w, T, o); if (o.fark > .05) { w.fill(0); o.yalpa = 0; v = coz(a, H, w, T, o); if (o.fark > .05) { o.yerden = true; H[1] = YC; v = coz(a, H, w, T, o); } tip = 'sert'; } const yol = [], p = [...a], u = [...v], W = [...w], ilk = uz(...v), N1 = Math.round(T / ADIM_), N = N1 + Math.round(4 / ADIM_); let ag = null; o.t = 0;
+    if (o.yerden) H[1] = YC; let v = coz(a, H, w, T, o); if (o.fark > .05) { w.fill(0); o.yalpa = 0; v = coz(a, H, w, T, o); if (o.fark > .05) { o.yerden = true; H[1] = YC; v = coz(a, H, w, T, o); } if (tip !== 'kafa') tip = 'sert'; } const yol = [], p = [...a], u = [...v], W = [...w], ilk = uz(...v), N1 = Math.round(T / ADIM_), N = N1 + Math.round(4 / ADIM_); let ag = null; o.t = 0;
     for (let i = 0; i <= N; i++) { yol.push(p[0], p[1], p[2]);
       if (i === N1) { o.yalpa = 0; o.yerden = false; if (son === 'tut') { u.fill(0); break; }
         if (son === 'cel') { const zy = Math.sign(H[2] - kal.z) || 1, vz = 5 + r() * 2.5, kac = Math.max(.12, (4.7 - Math.abs(p[2])) / vz), m = Math.abs(KX - p[0]); u[0] = yon * (Math.sign(p[2]) === zy ? Math.min(7, m / kac) : -2.5); u[1] = 1.2 + r() * 2.6; u[2] = zy * vz; W[0] *= -.3; W[1] = -zy * 20; W[2] *= -.3; }
+        if (son === 'blok') { const v = uz(u[0], u[2]) * (.3 + r() * .25), c = Math.atan2(u[2], u[0]) + (r() < .5 ? -1 : 1) * (1.3 + r() * 1.5); u[0] = Math.cos(c) * v; u[2] = Math.sin(c) * v; u[1] = 1.5 + r() * 3.5; W.fill(0); }
         if (n) { const d = u[0] * n[0] + u[1] * n[1] + u[2] * n[2]; for (let j = 0; j < 3; j++) u[j] -= 1.62 * d * n[j]; W[1] *= -.4; } }
       const x0 = p[0], s0 = uz(...u); it(p, u, W, i < N1 ? T / N1 : ADIM_, o); o.t += ADIM_;
       if (i >= N1) { const ic = yon * (p[0] - KX);
@@ -49,7 +51,7 @@ const Fizik = (() => {
 
   // Kalecinin hamlesi: topla buluşacağı yer ve an bilinir; sıçrayış o ana yetişecek ilk hızla başlar, sonrası serbest düşüştür
   const UZAN = 1.24, YAT = .2; // kalçadan ellere uzaklık, yan yatarken kalça yüksekliği
-  function kaleci(u, k) { // k: {x, z} kalecinin yeri
+  function kaleci(u, k) { if (u.son === 'blok') return null; // k: {x, z} kalecinin yeri
     const yon = u.yon, KX = k.x - yon * .42; let tc = u.T; if (u.son !== 'tut' && u.son !== 'cel') { let a = 0, b = u.T; for (let i = 0; i < 20; i++) { const m = (a + b) / 2; if ((u.yer(m).x - KX) * yon < 0) a = m; else b = m; } tc = (a + b) / 2; }
     const top = u.yer(tc), yan = Math.sign(top.z - k.z) || 1, kurt = u.son === 'tut' || u.son === 'cel'; let D = Math.abs(top.z - k.z); if (!kurt && D > 4.3) return null; // yetişilmez: bakakalır
     let cy = top.y, cz = D; if (!kurt) { cz = Math.min(D - (u.son === 'gol' ? .42 : .3), 2.95); cy = Math.min(cy, 2.35); if (cz < .3) cz = .3; }
@@ -67,5 +69,10 @@ const Fizik = (() => {
     if (t >= s.tl) { const b = t - s.tl; o.y = YAT; o.aci = kar_(o.aci, 1.5, clamp(b / .08, 0, 1)); o.z += s.vz * .5 * (1 - Math.exp(-5 * b)) / 5; // yerde sürtünmeyle kayar
       const k = clamp((t - s.kalk) / (s.bit - s.kalk), 0, 1); if (k) { o.kalk = k; o.aci *= 1 - yum(clamp(k / .7, 0, 1)); o.y = k < .5 ? kar_(YAT, .46, yum(k * 2)) : kar_(.46, .92, yum(k * 2 - 1)); } }
     return o; }
-  return { sut, kaleci, govdeAn, ORAN, G, YC };
+  // Pas: D metre uzağa giden topun süresi, yolun ne kadarını aldığı (q) ve yüksekliği (y).
+  // yer: çim sürtünmesiyle yavaşlar. ara: biraz daha sert, koşu yoluna. uzun ve orta: atış yayı, uzun topta bir sekme
+  function pas(D, tip) { D = Math.max(.5, D); if (tip === 'yer' || tip === 'ara') { const a = 3.4, v1 = tip === 'ara' ? 6.5 : 5 + Math.min(3, D * .08), v0 = Math.sqrt(v1 * v1 + 2 * a * D), T = (v0 - v1) / a; return { T, v0, q: t => { t = Math.min(t, T); return clamp((v0 * t - a * t * t / 2) / D, 0, 1); }, y: t => D > 9 ? .05 * Math.abs(Math.sin(t * 13)) * Math.max(0, 1 - t / T) : 0 }; }
+    const orta = tip === 'orta', T1 = orta ? .75 + D * .018 : .62 + D * .03, y1 = orta ? 1.85 : 0, vy = (y1 + G * T1 * T1 / 2) / T1, T2 = orta ? 0 : .34, pay = orta ? 1 : .9, T = T1 + T2, vy2 = G * T2 / 2; // hava direnci: top yolun başında daha hızlıdır
+    return { T, v0: uz(D * pay / T1 * 1.15, vy), q: t => { if (t >= T) return 1; if (t < T1) { const u = t / T1; return pay * (u + .15 * u * (1 - u)); } return pay + (1 - pay) * (t - T1) / T2; }, y: t => { if (t < T1) return Math.max(0, vy * t - G * t * t / 2); const u = Math.min(t, T) - T1; return orta ? y1 : Math.max(0, vy2 * u - G * u * u / 2); } }; }
+  return { sut, pas, kaleci, govdeAn, ORAN, G, YC };
 })();

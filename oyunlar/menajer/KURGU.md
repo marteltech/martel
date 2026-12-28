@@ -84,8 +84,12 @@ Maç üç boyutlu çizilir; yayın kamerası topu izler, pozisyonda alçalır, g
 
 ## Maç
 
-- Maç 1x hızda yaklaşık 3-4 dakika sürer; 2x ve 4x vardır, sonuca atlama yoktur. 1-5 dakika uzatma oynanır.
-- **Taktik:** Oyun anlayışı, pres, pas oyunu, hücum yönü, tempo, mücadele ve diziliş maç içinde değişir. Yüksek pres kısa pası bozar, uzun top yüksek presin arkasına sarkar. Sert oyun rakibi yavaşlatır ama kart getirir.
+- Maç 1x hızda yaklaşık 8, 2x hızda 4-5, 4x hızda 2 dakika sürer, sonuca atlama yoktur. 1-5 dakika uzatma oynanır.
+- **Motor (`mac.js`):** Maç, topa sahip oyuncunun art arda kararlarından oluşur: pas, sürüş, ara pası, orta, şut, uzaklaştırma. Her seçenek topun gideceği yerin tehdidine, başarı olasılığına ve takımın taktiğine göre tartılır; karar verme ve oyun görüşü yüksek oyuncu daha doğru seçer. Yerler rol ve dizilişten çıkar. İkili mücadele, faul, kart, ofsayt, taç, korner, serbest vuruş, penaltı, bloke şut ve sakatlık bu zincirin içinde doğar.
+- **Sonucu belirleyenler:** oyuncu özellikleri, mevki uyumu, kondisyon, moral, form (son puanlar), takım uyumu (birlikte geçen süre, bozulmayan kadro), taktik, saha, günün formu, skor ve dakika. Rastgelelik maçın tohumundan gelir: aynı tohum aynı maçı verir.
+- **Taktik:** Hücum (oyun anlayışı, pas oyunu, hücum yönü, geçiş, pas sıklığı), savunma (pres, blok, çizgi, markaj, hatlar arası) ve takım davranışı (tempo, genişlik, risk, mücadele). Her ayarın getirdiği ve götürdüğü vardır. Sekiz hazır oyun planı tek dokunuşla ayarların hepsini kurar. Bilgisayar takımları kadro farkına göre plan seçer, skora ve dakikaya göre değiştirir.
+- **Görüntü (`oynat.js`):** Şuttan önceki son eylemler motorun hesapladığı oyuncularla ve yerlerle oynatılır. Topsuz oyuncular rol ve taktiğe göre yer alır, koşu yapar, pres yapar; hızları özelliklerine ve yorgunluklarına bağlıdır. Pas yörüngeleri `fizik3.js` içindedir.
+- **Testler:** `node test/motor-test.js [maç sayısı]` senaryoları, `node test/goruntu-test.js` görüntü ile motorun uyumunu ölçer. Motorun sabitleri değişince ikisi de çalıştırılır.
 - **Karar anları:** Bazı şutların yerine gelir, maçta en çok altı kez. Doğru seçenek metindeki ipucundan anlaşılır (kontra, serbest vuruş, korner, karşı karşıya, penaltı ve bunların savunması). Doğru okumak maç başına yaklaşık 0,3 puan kazandırır.
 - **Kadro tahtası:** Maçtan önce ve maç sırasında oyuncular stat zemininde dizilişe göre görünür. Dokunarak ya da sürükleyerek yer ve oyuncu değişir. Maçta 5 değişiklik hakkı vardır; sahadakilerin yer değiştirmesi hak harcamaz.
 - **Kenardan seslenme** 10 dakika sürer, 12 dakikada bir yapılır. Cesaret geride, sakinleştirme öndeyken, bastırma 70'ten sonra daha etkilidir. Devre arası konuşması ters tepebilir.
@@ -109,7 +113,7 @@ Maç üç boyutlu çizilir; yayın kamerası topu izler, pozisyonda alçalır, g
 - Saha oyuncularında 12, kalecilerde 9 özellik vardır (1-99). Güç, mevkinin beş ana özelliğinin ortalamasıdır; lig düzeyi yükseldikçe özellikler de aynı oranda yükselir (Süper Lig ortalaması 75, PGL 5 ortalaması 42).
 - Potansiyel her özellik için ayrı hesaplanır: teknik ve zihin daha çok, fizik daha az gelişir. 30 yaşından sonra hız ve dayanıklılık düşer, oyun görüşü ve soğukkanlılık artar.
 - **İstisnalar:** 23 yaş altının yaklaşık %3'ü ligini aşan cevherdir. 31 yaş ve üstünün yaklaşık %4'ü alt lige inmiş eski yıldızdır. On beş oyuncudan birinin tek bir özelliği liginin çok üstündedir.
-- Maça etkisi: şut golü, refleks kurtarışı, soğukkanlılık penaltıyı, duran top serbest vuruşu, hız kontrayı, kafa korneri, dayanıklılık yorulmayı, oyun görüşü asisti, top kapma müdahaleyi etkiler.
+- Maça etkisi: on sekiz özelliğin hepsi motorda ayrı yerde kullanılır (`mac.js`). Bitiricilik yakın, şut uzak vuruşu; soğukkanlılık her vuruşu; top kontrolü pas almayı; markaj ve yer tutma rakibin pasını; hızlanma ikili mücadele ve ara pasını; karar verme seçimi etkiler. `test/motor-test.js` her birinin etkisini ölçer.
 - Başka kulüplerin oyuncularında özellikler aralıkla görünür, potansiyel ancak izletince açılır.
 
 ## Sesler
