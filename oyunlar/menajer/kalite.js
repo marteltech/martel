@@ -14,6 +14,8 @@ const Kalite = (() => {
   let kare = [], isl = [], sonK = 0, enk = [], iyi = 0, kotu = 0, deneme = 0, isin = 0, cizim = -1e9;
   function sec(ad, oran) { D.ad = ad; D.oran = oran || Math.min(P[ad].oran, devicePixelRatio || 1); D.surum++; kare = []; isl = []; iyi = kotu = 0; isin = 20; }
   function basla() { const s = oku(); deneme = 0; D.k30 = false; if (Ayar.grf !== 'oto') sec(Ayar.grf); else { sec(P[s.ad] ? s.ad : tahmin()); D.k30 = !!s.k30 && s.bek > 0; if (s.bek > 0) { deneme = 1; yaz_({ ...s, bek: s.bek - 1 }); } } isin = 40; sonK = 0; cizim = -1e9; }
+  // Sıradaki maçın başlayacağı kalite: varlıklar maçtan önce buna göre açılır
+  const sonraki = () => { if (Ayar.grf !== 'oto') return Ayar.grf; const s = oku(); return P[s.ad] ? s.ad : tahmin(); };
   const enAz = () => Math.min(D.ad === 'dusuk' ? .8 : 1, devicePixelRatio || 1);
   function sakla(bek = 0) { if (Ayar.grf === 'oto') yaz_({ ad: D.ad, k30: D.k30, bek }); } // bek: düşüşten sonra kaç maç yukarısı denenmez
   // Kare süresi bütçeyi aşıyorsa önce çözünürlük, sonra kalite, en son kare hızı iner. Rahatsa bir kez yukarısı denenir
@@ -43,5 +45,5 @@ const Kalite = (() => {
       if (m.map) { m.map.repeat.set(1, 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(T, 2)); if (renk) g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); const b = new THREE.Mesh(g, m); b.castShadow = l[0].castShadow; b.receiveShadow = l[0].receiveShadow; kok.add(b); l.forEach((o, i) => { if (i && o.material !== m) { o.material.map !== m.map && o.material.map?.dispose(); o.material.dispose(); } }); }
     const geo = new Set(sil.map(o => o.geometry)); sil.forEach(o => o.parent.remove(o)); geo.forEach(g => g.dispose());
     const bos = o => { o.children.slice().forEach(bos); if (o.isGroup && !o.children.length && o.parent && !haric.has(o)) o.parent.remove(o); }; kok.children.slice().forEach(bos); }
-  return { P, D, p: () => P[D.ad] || P.orta, basla, vakti, olc, sec, gurultu, birlestir, ayarDegisti: () => { if (L) basla(); } };
+  return { P, D, sonraki, p: () => P[D.ad] || P.orta, basla, vakti, olc, sec, gurultu, birlestir, ayarDegisti: () => { if (L) basla(); } };
 })();

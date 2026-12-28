@@ -11,8 +11,8 @@ const Gor = (() => {
   const HAVA = { gunes: 'Güneşli', bulut: 'Bulutlu', yagmur: 'Yağmurlu', kar: 'Karlı' };
 
   // Maçın saati ve havası tarihten ve takımlardan hesaplanır, aynı maç hep aynı görünür
-  function kur(M) { const s = siradaki(), gun = s ? s.g : G.gun, ay = new Date(gun * 864e5).getUTCMonth(), saat = parseInt(s && s.s || '14'), z = zar('hava' + gun + M.S[0].t + '-' + M.S[1].t)(), kis = ay === 11 || ay < 2, yaz = ay > 4 && ay < 9;
-    const kap = M.nt ? 40000 : stat(M.S[0].t); return { hava: kis && z < .22 ? 'kar' : z < (yaz ? .06 : .3) ? 'yagmur' : z < (yaz ? .25 : .6) ? 'bulut' : 'gunes', gece: saat >= (ay > 9 || ay < 2 ? 17 : 19), kap, dol: clamp(att(M) / kap, .05, 1), boy: kap < 2500 ? 0 : kap < 11000 ? 1 : 2, par: [], cam: { x: 52.5, y: WY / 2, z: 1 }, hk: { x: 50, y: 28 } }; }
+  function hava(ev, dep) { const s = siradaki(), gun = s ? s.g : G.gun, ay = new Date(gun * 864e5).getUTCMonth(), saat = parseInt(s && s.s || '14'), z = zar('hava' + gun + ev + '-' + dep)(), kis = ay === 11 || ay < 2, yaz = ay > 4 && ay < 9; return { gun, saat, hava: kis && z < .22 ? 'kar' : z < (yaz ? .06 : .3) ? 'yagmur' : z < (yaz ? .25 : .6) ? 'bulut' : 'gunes', gece: saat >= (ay > 9 || ay < 2 ? 17 : 19) }; }
+  function kur(M) { const h = hava(M.S[0].t, M.S[1].t), kap = M.nt ? 40000 : stat(M.S[0].t); return { hava: h.hava, gece: h.gece, kap, dol: clamp(att(M) / kap, .05, 1), boy: kap < 2500 ? 0 : kap < 11000 ? 1 : 2, par: [], cam: { x: 52.5, y: WY / 2, z: 1 }, hk: { x: 50, y: 28 } }; }
 
   // Değişmeyen zemin, tribün ve çevre bir kez çizilir
   function zemin(g, px) { const M = L.M, ev = CLUBS[M.S[0].t], r = zar('stat' + ev.ad), t = tuval(WX * px, WY * px), c = t.getContext('2d'), gece = g.gece, kar = g.hava === 'kar', kapali = g.hava !== 'gunes'; c.setTransform(px, 0, 0, px, -X0 * px, 0);
@@ -166,5 +166,5 @@ const Gor = (() => {
     <p class="szn"><span><i style="background:#cfe0d6;box-shadow:0 0 0 2px #fff"></i>Gol</span><span><i style="background:#cfe0d6"></i>İsabetli</span><span><i style="border:2px solid #cfe0d6"></i>İsabetsiz</span></p><p class="soft shd">${sec ? `<b>${nm(sec.a)}</b>, ${dk(sec.m)}’, <span>${SON[sec.res]}</span>, xG ${sv(sec.g)}` : 'Henüz şut yok.'}</p>
     <h3>Gol beklentisi (xG)</h3><div class="xgg"><div class="xgy"><span>${sv(mx)}</span><span>0</span></div><svg viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Gol beklentisinin dakikalara göre artışı"><path d="M0 96H300M0 51H300M150 0V96" stroke="#ffffff2e" vector-effect="non-scaling-stroke"/>${[1 - L.k, L.k].map(k => `<path d="${yol(xg[k].p)}" fill="none" stroke="${RK(k)}" stroke-width="2.500" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`).join('')}</svg><div class="xgx"><span>0’</span><span>45’</span><span>90’</span></div></div>`; }
   document.fonts?.ready?.then(() => { eski++; });
-  return { kur, ciz, bant, vurus, akis, ista, kutla, HAVA };
+  return { hava, kur, ciz, bant, vurus, akis, ista, kutla, HAVA };
 })();

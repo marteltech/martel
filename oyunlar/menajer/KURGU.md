@@ -45,6 +45,16 @@ Görüntü kalitesi (`kalite.js`) düşük, orta ve yüksektir; Ayarlar'dan seç
 
 Oyuncu hareketi: hızlanırken ve dönüşte yaslanır, savunurken yüzünü toptan ayırmadan yan ya da geri adım atar, top kapmada uzanır ya da kayar, faulde düşer. Duruş türü değişince eklemler kısa bir geçişle yeni duruşa gelir.
 
+### Yüksek çözünürlüklü varlıklar (`varlik.js`, `varlik/`)
+
+Oyunun büyüyen bölümü burasıdır: 2048 piksellik malzeme taramaları (çim, toprak, parke, asfalt, sıva, tuğla, beton, sac, kiremit, ağaç, kaya) ve 8192 piksellik gökyüzü fotoğrafları. Şu an 123 dosya, 143 MB. Hepsi CC0 lisanslıdır, liste `varlik/KAYNAKLAR.md`.
+
+- **Taşıma:** Dosyalar sayfanın içine gömülmez. Web'de yanındaki klasörden, Android'de uygulama paketinden istendikçe okunur (`Oyun.java`). Üst sınır 200 MB'tır; `hazirla.py`, `derle.sh` ve test bunu denetler.
+- **Seçim:** Malzemeler ilçeye bağlıdır, bir stat hep aynı görünür. Gökyüzü maçın gününe, saatine ve havasına göre seçilir. Bir maçta en çok 12 dosya açılır (15-20 MB).
+- **Kalite:** Düşükte yalnızca gökyüzü (2048), ortada gökyüzü 4096 ve malzemeler 512-1024, yüksekte 8192 ve 1024-2048 piksel. Ekran kartında yaklaşık 2, 30 ve 120 MB yer tutar; ana bellekteki kopyalar sahne kurulunca, geri kalanı maç bitince bırakılır.
+- **Yedek:** Dosya yoksa ya da 1,9 saniyede yetişmezse o parça programla çizilir. Oyun varlık klasörü olmadan da çalışır.
+- **Yeni varlık eklemek:** `varlik/hazirla.py` içindeki listeye satır eklenir, betik çalıştırılır (`YALNIZ=ad` yalnızca eşleşenleri üretir). Yeni bir tür için `varlik.js` içindeki `plan` listesine rol eklenir. Android tarafı ses (mp3) ve video (webm) dosyalarını da verebilir; henüz böyle bir dosya yoktur ve denenmemiştir.
+
 ## Menajerin dünyası (`olay.js`, ekranlar `menajer.js`)
 
 - **Olaylar:** Haftaların yarısından çoğunda bir olay çıkar; iki ya da üç seçeneğin etkisi ve varsa ihtimali önceden yazar. Bazılarının devamı gelir ya da söz verdirir. Karar vermemek ceza getirmez.

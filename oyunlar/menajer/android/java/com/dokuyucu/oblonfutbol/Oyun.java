@@ -45,7 +45,19 @@ public class Oyun extends Activity {
     s.setAllowContentAccess(false);
     web.setWebViewClient(new WebViewClient() {
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
-        if (r.getUrl().toString().equals(KOK)) try { return new WebResourceResponse("text/html", "utf-8", getAssets().open("oyun.html")); } catch (IOException e) { }
+        String u = r.getUrl().toString();
+        try {
+          if (u.equals(KOK)) return new WebResourceResponse("text/html", "utf-8", getAssets().open("oyun.html"));
+          // Büyük varlıklar (dokular, ileride ses ve video) sayfanın içine gömülmez, istendikçe uygulama paketinden akar
+          if (u.startsWith(KOK + "varlik/")) {
+            String ad = u.substring(KOK.length() + 7), uz = ad.substring(ad.lastIndexOf('.') + 1);
+            if (ad.matches("[A-Za-z0-9_-]+\\.(webp|jpg|png|mp3|webm|json)")) {
+              WebResourceResponse y = new WebResourceResponse(uz.equals("mp3") ? "audio/mpeg" : uz.equals("webm") ? "video/webm" : uz.equals("json") ? "application/json" : "image/" + uz.replace("jpg", "jpeg"), null, getAssets().open("varlik/" + ad));
+              y.setResponseHeaders(java.util.Collections.singletonMap("Cache-Control", "no-store")); // zaten telefonda, ikinci kopyası tutulmasın
+              return y;
+            }
+          }
+        } catch (IOException e) { }
         return new WebResourceResponse("text/plain", "utf-8", 404, "Yok", null, new ByteArrayInputStream(new byte[0]));
       }
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return true; }
