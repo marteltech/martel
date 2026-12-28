@@ -80,7 +80,7 @@ function menHafta(M, k, drb) { menHaz(); const O = G.ol, j = G.mj; if (M) { cons
     if (O.plan) { O.plan.n += R > 0 ? 3 : R ? 0 : 1; if (!--O.plan.k) { const iyi = O.plan.n >= 4; G.conf = clamp(G.conf + (iyi ? 20 : -8), 0, 100); news(iyi ? 'Üç maçta ' + O.plan.n + ' puan geldi, yönetim rahat bir nefes aldı.' : 'Üç maçta ' + O.plan.n + ' puan geldi, yönetim daha fazlasını bekliyordu.', !iyi); O.plan = null; } } }
   if (G.week >= HAFTA()) O.idd = 0; olayCek(); }
 // Kupa ve play-off maçları
-function menKupa(win, opp) { menHaz(); xpVer(win ? 12 : 3); tarDegis(win ? 3 : -1); if (win && opp != null && where(opp)[0] <= G.tier - 2) basar('dev'); }
+function menKupa(win, opp, ber) { menHaz(); xpVer(win ? 12 : ber ? 6 : 3); tarDegis(win ? 3 : ber ? 0 : -1); if (win && opp != null && where(opp)[0] <= G.tier - 2) basar('dev'); }
 // Maç sonu basın açıklaması
 const BASIN = { iyi: [['Takımı öv', { mor: 3 }], ['Taraftara teşekkür et', { tar: 3 }], ['“Daha bir şey kazanmadık”', { guv: 2 }]], kotu: [['Sorumluluğu üstlen', { mor: 4, guv: -1 }], ['Daha iyisini iste', { guv: 3, mor: -2 }], ['Taraftardan özür dile', { tar: 4, mor: -1 }]] };
 // Sezon sonu

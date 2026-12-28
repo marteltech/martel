@@ -54,10 +54,12 @@ Maç üç boyutlu çizilir; yayın kamerası topu izler, pozisyonda alçalır, g
 
 ## İlçeler Kupası
 
-- 973 ilçenin hepsi katılır, on tur tek maç eleme oynanır. Beraberlikte penaltılara gidilir.
-- En güçlü 51 ilçe ilk turu bay geçer: 922 ilçe 461 maç oynar, ikinci tura 512 ilçe kalır.
+- 973 ilçenin hepsi katılır. Beş eleme turu, grup aşaması ve dört eleme turu vardır. Elemede tek maç oynanır, beraberlikte penaltılara gidilir.
+- En güçlü 51 ilçe ilk turu bay geçer: 922 ilçe 461 maç oynar, ikinci tura 512, gruplara 32 ilçe kalır.
 - İlk dört turda yakın iller eşleşir, sonra kura serbesttir. Alt ligdeki ilçe ev sahibidir, final tarafsız sahadadır.
-- Turlar 2, 4, 7, 10, 13, 16, 19, 22, 25 ve 28. lig haftalarından sonra oynanır. Her tur para ödülü getirir.
+- **Gruplar:** 32 ilçe güce göre dört torbadan çekilen dörderli sekiz gruba ayrılır. Herkes birbiriyle bir kez oynar, beraberlik geçerlidir. Sıra puan, averaj, atılan gol. İlk ikisi Son 16'ya kalır; grup birincisi başka bir grubun ikincisini kendi sahasında ağırlar.
+- Turlar 2, 4, 7, 10 ve 13., grup maçları 15, 17 ve 19., Son 16'dan finale kadar olanlar 21, 23, 25 ve 28. lig haftalarından sonra oynanır. Her tur, grupta galibiyet, beraberlik ve gruptan çıkma para getirir.
+- Eski kayıtta ilk beş turu bitmemiş kupa yeni düzene geçer (15. haftadan önceyse Son 32 kurası da gruplara çevrilir); daha ilerisi o sezon eski düzende biter (`CUPF[0]`).
 
 ## Transfer
 
