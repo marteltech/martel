@@ -9,12 +9,12 @@ const Ses = (() => {
   const HIZ = 32000, OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, r = Math.random, ar = (a, b) => a + r() * (b - a);
   // --- Kanallar --- v: temel düzey, ay: ayarlardaki kaydırıcı, y: yankıya giden pay
   const KANAL = { amb: { v: .62, ay: 'stad' }, tep: { v: .8, ay: 'sey' }, top: { v: .95, ay: 'sah' }, oyn: { v: .62, ay: 'sah' }, hak: { v: .54, ay: 'hak' }, sta: { v: .7, ay: 'stad' }, ara: { v: .8, ay: 'men' }, muz: { v: .9, ay: 'muz' } };
-  // Biri konuşurken ya da düdük çalarken öbür kanallar yumuşakça kısılır (ducking)
-  const KIS = { spk: { amb: .5, tep: .5, top: .7, oyn: .55, hak: .8, sta: .5 }, hak: { amb: .72, tep: .68, sta: .7, oyn: .8 }, gol: { top: .6, oyn: .7, amb: .5 }, bek: { amb: .85 } };
+  // Düdük çalarken ve golde öbür kanallar yumuşakça kısılır (ducking)
+  const KIS = { hak: { amb: .72, tep: .68, sta: .7, oyn: .8 }, gol: { top: .6, oyn: .7, amb: .5 }, bek: { amb: .85 } };
   // Aynı kümeden iki ses arasındaki en kısa süre (sn) ve perde oynaması. Düdüğün perdesi neredeyse hiç oynamaz
   const ARA = { gol: 3, golk: 3, ooh: .7, aww: 1.2, bek: 2.5, yuh: 2, alk: .9, isl: 1.2, tek: 2, pas: .09, uzn: .12, sut: .25, kaf: .2, zem: .09, eld: .3, yum: .3, dir: .5, ag: .8, adm: .1, kay: .35, tem: .2, bag: 1.2, sev: 3, can: 2, tik: .05, gec: .12, sec: .06, ok: .4, hata: .3, bil: .8, odul: 2 };
   const PERDE = { d: .006, dir: .02, gol: .025, golk: .03, ooh: .035, aww: .03, yuh: .03, alk: .04, can: 0, hey: .02, el: .04, dav: .01, not: 0, tik: .03, gec: .05, sec: .01, ok: 0, hata: 0, bil: 0, odul: 0, sev: .04, bag: .06, tek: .05 };
-  const VAR = { ac: true, ana: .9, stad: .8, sey: .8, sah: .8, hak: .8, spk: .9, men: .6, muz: .35, spkAc: true, cik: 'hop' }, ay = { ...VAR };
+  const VAR = { ac: true, ana: .9, stad: .8, sey: .8, sah: .8, hak: .8, men: .6, muz: .35, cik: 'hop' }, ay = { ...VAR };
   try { const x = JSON.parse(localStorage.getItem('kulube-ses')) || {}; if (x.ana == null) { if (typeof x.t === 'number') ay.stad = ay.sey = x.t; if (typeof x.e === 'number') ay.sah = ay.hak = x.e; } for (const k in VAR) if (typeof x[k] === typeof VAR[k]) ay[k] = x[k]; } catch (e) {} // eski sürümün iki kaydırıcısı yeni kanallara dağıtılır
   const yazAy = () => { try { localStorage.setItem('kulube-ses', JSON.stringify(ay)); } catch (e) {} };
   let C = null, ana, yanki, alcak, macta = 0, dokun = 0, durT = 0, sayac = 0; const K = {}, B = {}, KUME = {}, sonC = {}, sonS = {}, havuz = [], don = {}, kisan = {}, UZUN = new Set(['mir1', 'mir2', 'ugu', 'cos', 'ger', 'muz']);
@@ -74,12 +74,12 @@ const Ses = (() => {
     fanfar() { if (!calar()) return; const t = C.currentTime + .01, nota = (n, x, s, g = .05) => [1, 1.004, .5].forEach((k, i) => { const o = C.createOscillator(), q = kaz(0), f = suz('lowpass', 2600); o.type = 'sawtooth'; o.frequency.value = 262 * 2 ** (n / 12) * k; q.gain.setValueAtTime(0, t + x); q.gain.linearRampToValueAtTime(g * (i > 1 ? .7 : 1), t + x + .03); q.gain.setValueAtTime(g * .8, t + x + s * .7); q.gain.linearRampToValueAtTime(0, t + x + s); o.connect(f); f.connect(q); q.connect(K.sta.g); q.connect(yanki); o.start(t + x); o.stop(t + x + s + .05); });
       for (const [n, x, s] of [[0, 0, .16], [0, .18, .16], [4, .36, .16], [7, .54, .5], [4, 1.08, .16], [9, 1.26, .5], [7, 1.8, .3], [12, 2.14, 1.5]]) { nota(n, x, s); nota(n - 5, x, s, .03); } [4, 7, 16].forEach(n => nota(n, 2.14, 1.5, .035)); [0, .36, .54, 1.26, 1.8, 2.14, 2.3, 2.46].forEach(x => cal('dav', { t: x, zorla: 1, g: 1 })); cal('gol', { t: .1, onc: 9, zorla: 1 }); cal('alk', { t: 2.4 }); },
     // --- Ayarlar ---
-    ac(v) { ay.ac = v; yazAy(); if (!v) { if (C) { yumus(ana.gain, 0, .03); muzik(0); } if (typeof Spiker === 'object') Spiker.sus(); return; } dokun = 1; if (kur()) { yumus(ana.gain, ay.ana ** 1.4, .05); uyanik(); menu(); } },
+    ac(v) { ay.ac = v; yazAy(); if (!v) { if (C) { yumus(ana.gain, 0, .03); muzik(0); } return; } dokun = 1; if (kur()) { yumus(ana.gain, ay.ana ** 1.4, .05); uyanik(); menu(); } },
     duzey(k, v) { ay[k] = v; yazAy(); if (!C) return; if (k === 'ana') yumus(ana.gain, ay.ac ? v ** 1.4 : 0, .03); for (const n in KANAL) if (KANAL[n].ay === k) yumus(K[n].a.gain, v ** 1.6, .03); if (k === 'muz') muzik(!macta && v > 0); },
-    sec(k, v) { ay[k] = v; yazAy(); if (k === 'cik') cikUy(); if (k === 'spkAc' && !v && typeof Spiker === 'object') Spiker.sus(); },
+    sec(k, v) { ay[k] = v; yazAy(); if (k === 'cik') cikUy(); },
     varsay() { const ac = ay.ac; Object.assign(ay, VAR, { ac }); yazAy(); if (C) { for (const k in VAR) if (typeof VAR[k] === 'number') this.duzey(k, VAR[k]); cikUy(); } },
     // Arka plana geçince her şey susar, dönünce kaldığı yerden sürer
-    uyu() { if (typeof Spiker === 'object') Spiker.sus(); if (muz) muz.e.pause(); if (C && C.suspend) C.suspend().catch(() => 0); }, don() { if (!dokun || !ay.ac || !C) return; uyanik(); if (!macta) muzik(1); },
+    uyu() { if (muz) muz.e.pause(); if (C && C.suspend) C.suspend().catch(() => 0); }, don() { if (!dokun || !ay.ac || !C) return; uyanik(); if (!macta) muzik(1); },
     // Ölçüm: aynı anda çalan ses, bellek (MB), başlatılan ses sayısı
     durum: () => ({ C, son: K.son, durum: C ? C.state : 'yok', calan: havuz.filter(h => h.s).length, dongu: Object.keys(don).map(k => [k, +don[k].h.toFixed(2)]), mb: +(Object.values(B).reduce((a, o) => a + (o.b ? o.b.length * o.b.numberOfChannels * 4 : 0), 0) / 1e6).toFixed(1), sayac, kis: Object.keys(kisan), muzik: !!muz && !muz.e.paused, kan: K }) };
 })();

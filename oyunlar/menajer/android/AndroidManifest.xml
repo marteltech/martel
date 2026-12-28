@@ -2,8 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.dokuyucu.oblonfutbol">
   <!-- İnternet izni yok: oyun tümüyle cihazda çalışır -->
   <uses-permission android:name="android.permission.VIBRATE"/>
-  <!-- Spiker için telefonun metin okuma motoru -->
-  <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
   <application android:label="Oblon Futbol" android:icon="@mipmap/simge" android:theme="@style/Oyun" android:allowBackup="true" android:hardwareAccelerated="true" android:supportsRtl="false">
     <activity android:name=".Oyun" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
       android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection">

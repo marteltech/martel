@@ -1,5 +1,5 @@
 // Ayarlar: kariyer kaydından ayrı tutulur, kariyer silinse de kalır
-const SURUM = '1.2';
+const SURUM = '1.3';
 // Maç kameraları; kamera düğmesi bu sırayla gezer
 const KAMERA = { tv: 'Yayın', kenar: 'Saha kenarı', kale: 'Kale arkası', tepe: 'Kuşbakışı', genis: 'Bütün saha' };
 const Ayar = { dil: 'tr', tit: true, hiz: 1, gor: 'oto', an: true, jen: true, kam: 'tv', grf: 'oto', fps: 'oto', ilkTema: document.documentElement.dataset.theme };
@@ -18,17 +18,15 @@ const CARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stro
 const ayarBtn = () => `<button data-a="ayar" class="cark" aria-label="Ayarlar">${CARK}</button>`;
 const cikBtn = () => '<button data-a="cik" class="cark" aria-label="Oyundan çık"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 4H5v16h8M10 12h10M16.500 8l4 4-4 4"/></svg></button>';
 const anahtar = (k, ad, ac, alt = '', kapali) => `<button class="anh" role="switch" aria-checked="${!!ac}" data-a="ayarA" data-v="${k}" ${kapali ? 'disabled' : ''}><span>${ad}${alt ? `<small>${alt}</small>` : ''}</span><i></i></button>`;
-// Ses ayarları: sekiz kaydırıcı, spiker ve dinleme biçimi
-const SES_K = [['ana', 'Ana ses'], ['stad', 'Stadyum atmosferi'], ['sey', 'Seyirci tepkileri'], ['sah', 'Saha içi'], ['hak', 'Hakem'], ['spk', 'Spiker'], ['men', 'Menü sesleri'], ['muz', 'Arka plan müziği']];
-const spkNot = () => { const d = Spiker.durum(), en = Ayar.dil === 'en'; return d > 0 ? 'Maçı cihazının kendi konuşma sesi anlatır.' : d < 0 ? (en ? 'Bu cihazda İngilizce konuşma sesi yok, anlatım yalnızca yazıyla sürer.' : 'Bu cihazda Türkçe konuşma sesi yok, anlatım yalnızca yazıyla sürer. Telefonunun metin okuma ayarından Türkçe ses ekleyebilirsin.') : 'Cihazının konuşma sesi aranıyor.'; };
+// Ses ayarları: yedi kaydırıcı ve dinleme biçimi
+const SES_K = [['ana', 'Ana ses'], ['stad', 'Stadyum atmosferi'], ['sey', 'Seyirci tepkileri'], ['sah', 'Saha içi'], ['hak', 'Hakem'], ['men', 'Menü sesleri'], ['muz', 'Arka plan müziği']];
 function sesDlg() { const y = dlg.querySelector('.ssd') ? dlg.scrollTop : 0, s = Ses.ay; open(`<div class="ayr ssd"><h2>Ses ayarları</h2>${anahtar('ses', 'Bütün sesler', s.ac)}
   <div class="sesk ses8">${SES_K.map(([k, n]) => `<label><span>${n}</span><b>%${Math.round(s[k] * 100)}</b><input type="range" min="0" max="100" value="${Math.round(s[k] * 100)}" data-ses="${k}" ${s.ac ? '' : 'disabled'}></label>`).join('')}</div>
-  ${anahtar('spk', 'Spiker konuşsun', s.spkAc, spkNot(), !s.ac)}<div class="row" style="margin:-4px 0 14px"><button data-a="spkdene" ${s.ac && s.spkAc && Spiker.durum() > 0 ? '' : 'disabled'}>Spikeri dene</button></div>
   <div class="sat"><span>Nereden dinliyorsun?</span><div class="seg">${[['hop', 'Hoparlör'], ['kul', 'Kulaklık']].map(([k, n]) => `<button data-a="cikis" data-v="${k}" aria-pressed="${s.cik === k}">${n}</button>`).join('')}</div><small>Kulaklıkta sahne genişler ve derin baslar açılır. Hoparlörde sesler ortaya toplanır.</small></div>
   <div class="row alt2"><button class="main g" data-a="ayar">Ayarlara dön</button><button data-a="sesvar">Varsayılana dön</button></div></div>`); dlg.scrollTop = y; }
 function ayarDlg() { const y = dlg.querySelector('.ayr') ? dlg.scrollTop : 0, s = Ses.ay, sec = (k, o, ad) => `<div class="sat"><span>${ad}</span>${seg(o, Ayar[k], 'ayarS.' + k + ':').replace(/data-v="([^"]*)\./g, 'data-v="$1')}</div>`;
   open(`<div class="ayr"><h2>Ayarlar</h2>
-  ${anahtar('ses', 'Ses', s.ac)}<div class="sesk ses8"><label><span>Ana ses</span><b>%${Math.round(s.ana * 100)}</b><input type="range" min="0" max="100" value="${Math.round(s.ana * 100)}" data-ses="ana" ${s.ac ? '' : 'disabled'}></label></div><div class="row" style="margin:0 0 18px"><button data-a="sesayar">Ses ayarları: tribün, spiker, müzik</button></div>
+  ${anahtar('ses', 'Ses', s.ac)}<div class="sesk ses8"><label><span>Ana ses</span><b>%${Math.round(s.ana * 100)}</b><input type="range" min="0" max="100" value="${Math.round(s.ana * 100)}" data-ses="ana" ${s.ac ? '' : 'disabled'}></label></div><div class="row" style="margin:0 0 18px"><button data-a="sesayar">Ses ayarları: tribün, saha, müzik</button></div>
   ${anahtar('tit', 'Titreşim', Ayar.tit && TITRER, TITRER ? 'Golde, kartta, karar anında ve bitiş düdüğünde titrer.' : 'Bu cihaz ya da tarayıcı titreşimi desteklemiyor. iPhone’da kullanılamaz.', !TITRER)}
   <div class="sat"><span>Dil</span><div class="seg" data-trok>${[['tr', 'Türkçe'], ['en', 'English']].map(([k, n]) => `<button lang="${k}" data-a="ayarS" data-v="dil:${k}" aria-pressed="${Ayar.dil === k}">${n}</button>`).join('')}</div></div>
   ${sec('gor', { oto: 'Cihaza göre', light: 'Aydınlık', dark: 'Koyu' }, 'Görünüm')}${sec('hiz', { 1: '1x', 2: '2x', 4: '4x' }, 'Maç başlangıç hızı')}
@@ -39,17 +37,17 @@ function ayarDlg() { const y = dlg.querySelector('.ayr') ? dlg.scrollTop : 0, s 
 // Android uygulamasında pencereyi uygulama kapatır; tarayıcı sekmeyi kapatmaya izin vermezse veda ekranı kalır
 const AYAR_A = {
   cik() { ask('Oyundan çıkmak istediğine emin misin?', L ? 'Bu maç yarıda kalır ve kaydedilmez. Döndüğünde maçı baştan oynarsın.' : G ? 'Kariyerin kayıtlı. Döndüğünde kaldığın yerden devam edersin.' : 'Henüz bir kariyer başlatmadın.', 'cik2', 'Oyundan çık'); dlg.firstElementChild.classList.add('cikis'); },
-  cik2() { const kayit = !!G; if (L) { MacSes.bitir(); Spiker.sus(); cancelAnimationFrame(L.raf); $('#live').hidden = true; L = null; Saha3.bitti(); } else if (G) save(); close(); G = null;
+  cik2() { const kayit = !!G; if (L) { MacSes.bitir(); cancelAnimationFrame(L.raf); $('#live').hidden = true; L = null; Saha3.bitti(); } else if (G) save(); close(); G = null;
     if (window.OblonUygulama) return OblonUygulama.cik(); jn = 0;
     $('#app').innerHTML = `<div class="hero veda">${stadium()}<div class="wrap"><h1>Görüşmek üzere</h1><p>${kayit ? 'Kariyerin kayıtlı. ' : ''}Bu sekmeyi kapatabilirsin.</p><button class="main" data-a="geldim">Oyuna dön</button></div></div>`; scrollTo(0, 0); window.close(); },
   geldim() { view = 'ana'; start(); },
-  ayar() { ayarDlg(); }, sesayar() { sesDlg(); if (!Spiker.durum()) setTimeout(() => { if (dlg.open && dlg.querySelector('.ssd')) sesDlg(); }, 2300); }, spkdene() { Spiker.dene(); }, cikis(v) { Ses.sec('cik', v); sesDlg(); }, sesvar() { Ses.varsay(); sesDlg(); },
-  ayarA(k) { if (k === 'spk') { Ses.sec('spkAc', !Ses.ay.spkAc); return sesDlg(); } const ssd = !!dlg.querySelector('.ssd'); if (k === 'ses') { Ses.ac(!Ses.ay.ac); if (L && Ses.ay.ac && !MacSes.aktif()) MacSes.basla(L.M); if (ssd) { if (L) feed(); return sesDlg(); } } else { ayarla(k, !Ayar[k]); if (k === 'tit') titre(80); } if (L) feed(); ayarDlg(); dlg.querySelector(`[data-a=ayarA][data-v=${k}]`)?.focus(); },
+  ayar() { ayarDlg(); }, sesayar() { sesDlg(); }, cikis(v) { Ses.sec('cik', v); sesDlg(); }, sesvar() { Ses.varsay(); sesDlg(); },
+  ayarA(k) { const ssd = !!dlg.querySelector('.ssd'); if (k === 'ses') { Ses.ac(!Ses.ay.ac); if (L && Ses.ay.ac && !MacSes.aktif()) MacSes.basla(L.M); if (ssd) { if (L) feed(); return sesDlg(); } } else { ayarla(k, !Ayar[k]); if (k === 'tit') titre(80); } if (L) feed(); ayarDlg(); dlg.querySelector(`[data-a=ayarA][data-v=${k}]`)?.focus(); },
   ayarS(v) { const [k, x] = v.split(':'); ayarla(k, k === 'hiz' ? +x : x); if (k === 'grf' || k === 'fps') Kalite.ayarDegisti(); if (k === 'dil') dilDegis(); ayarDlg(); dlg.querySelector(`[data-v="${v}"]`)?.focus(); },
   hakkinda() { open(`<div class="hak">${IMZA}<h2>Oblon Futbol</h2><p class="soft">Sürüm ${SURUM}</p><p>İlçelerin futbol ligini anlatan bir menajerlik oyunu. 973 ilçe, on lig, bir kupa.</p><p><b>Yapımcı: Dokuyucu</b></p>
   <h3>Neler gerçek, neler kurgu?</h3><p>İlçe ve il adları gerçektir. Kulüpler, armalar, lakaplar, oyuncular, yüzler ve spikerler kurgusaldır; gerçek kişilerle ilgileri yoktur. Armalar belediyelerin resmî amblemleri değildir.</p>
   <h3>Kaydın ve gizlilik</h3><p>Kariyerin ve ayarların yalnızca bu tarayıcıda durur, oyun bunları başka yere göndermez. Tarayıcı verilerini silersen kariyerin de silinir; saklamak için kayıt kodunu al.</p>
-  <h3>Sesler ve veriler</h3><p>Tribün, top ve oyuncu sesleri kamu malı (CC0) gerçek kayıtlardan kurulmuştur. Hakem düdüğü, müzik ve arayüz sesleri bu oyun için üretilmiştir. Spikeri cihazının kendi konuşma sesi okur.</p><p>İlçe nüfusları yaklaşıktır: Countries States Cities Database (ODbL 1.0).</p><p>Üç boyutlu maç, açık kaynaklı three.js kitaplığıyla çizilir (MIT lisansı).</p>
+  <h3>Sesler ve veriler</h3><p>Tribün, top ve oyuncu sesleri kamu malı (CC0) gerçek kayıtlardan kurulmuştur. Hakem düdüğü, müzik ve arayüz sesleri bu oyun için üretilmiştir.</p><p>İlçe nüfusları yaklaşıktır: Countries States Cities Database (ODbL 1.0).</p><p>Üç boyutlu maç, açık kaynaklı three.js kitaplığıyla çizilir (MIT lisansı).</p>
   <div class="row alt2"><button class="main g" data-a="ayar">Ayarlara dön</button></div></div>`); dlg.scrollTop = 0; } };
 // Dil değişince ekran Türkçe kaynaktan yeniden çizilir, sonra gerekiyorsa çevrilir
 function dilDegis() { Dil.uygula(); if (L) { document.querySelectorAll('#live *').forEach(e => { delete e._h; }); yaz(laf('taktik', { t: CLUBS[L.me.t].ad })); const x = L.an; ctl(); feed(); L.an = x; } if (G) draw(1); else choose(); }

@@ -4,10 +4,6 @@ import android.app.Activity;
 import android.content.pm.ApplicationInfo;
 import android.os.Bundle;
 import android.os.SystemClock;
-import android.media.AudioAttributes;
-import android.speech.tts.TextToSpeech;
-import android.speech.tts.UtteranceProgressListener;
-import android.speech.tts.Voice;
 import android.view.Gravity;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
@@ -20,7 +16,6 @@ import android.webkit.WebViewClient;
 import android.widget.TextView;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.util.Locale;
 
 /** Oyunu tam ekran bir web görünümünde açar. Dosyalar uygulamanın içinden gelir, internet kullanılmaz. */
 public class Oyun extends Activity {
@@ -30,10 +25,6 @@ public class Oyun extends Activity {
   private static final String GERI = "(function(){try{return geriTus()}catch(e){return 0}})()";
   private WebView web;
   private long sonCokme = -60000;
-  // Spiker: telefonun kendi metin okuma motoru. İlk soruluşta açılır
-  private TextToSpeech tts;
-  private volatile int ttsDurum; // 0 açılıyor, 1 hazır, -1 yok
-  private String ttsDil = "";
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
@@ -75,40 +66,6 @@ public class Oyun extends Activity {
   /** Oyunun içindeki çıkış düğmesi */
   private final class Kopru {
     @JavascriptInterface public void cik() { runOnUiThread(() -> finishAndRemoveTask()); }
-    /** 1: bu dilde ses var, 0: motor açılıyor, -1: ses yok */
-    @JavascriptInterface public int konusHazir(String dil) { return dilSec(dil); }
-    @JavascriptInterface public void konus(String metin, String dil, double hiz, double perde, double ses, int no) {
-      if (dilSec(dil) < 1) { bitti(no); return; }
-      tts.setSpeechRate((float) hiz); tts.setPitch((float) perde);
-      Bundle b = new Bundle(); b.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, (float) ses);
-      if (tts.speak(metin, TextToSpeech.QUEUE_FLUSH, b, String.valueOf(no)) != TextToSpeech.SUCCESS) bitti(no);
-    }
-    @JavascriptInterface public void sus() { TextToSpeech t = tts; if (t != null) t.stop(); }
-  }
-
-  private void bitti(int no) { runOnUiThread(() -> { if (web != null) web.evaluateJavascript("Spiker.bitti(" + no + ")", null); }); }
-
-  private synchronized int dilSec(String dil) {
-    if (tts == null) {
-      tts = new TextToSpeech(getApplicationContext(), d -> ttsDurum = d == TextToSpeech.SUCCESS ? 1 : -1);
-      tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
-        @Override public void onStart(String id) { }
-        @Override public void onDone(String id) { son(id); }
-        @Override public void onError(String id) { son(id); }
-        private void son(String id) { try { bitti(Integer.parseInt(id)); } catch (NumberFormatException e) { } }
-      });
-      tts.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
-    }
-    if (ttsDurum < 1) return ttsDurum;
-    if (ttsDil.equals(dil)) return 1;
-    try {
-      if (tts.setLanguage("en".equals(dil) ? Locale.UK : new Locale("tr", "TR")) < TextToSpeech.LANG_AVAILABLE) return -1;
-      // Seçilen ses internet istiyorsa aynı dilde cihazda duran bir sese geçilir
-      Voice v = tts.getVoice();
-      if (v != null && v.isNetworkConnectionRequired()) for (Voice x : tts.getVoices()) if (x.getLocale().getLanguage().equals(v.getLocale().getLanguage()) && !x.isNetworkConnectionRequired() && !x.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) { tts.setVoice(x); break; }
-    } catch (RuntimeException e) { return -1; }
-    ttsDil = dil;
-    return 1;
   }
 
   // Web motoru üst üste çökerse yeniden denemek yerine ne yapılacağını söyler
@@ -121,7 +78,7 @@ public class Oyun extends Activity {
   }
 
   @Override public void onBackPressed() { if (web == null) { finish(); return; } web.evaluateJavascript(GERI, r -> { if (!"1".equals(r)) moveTaskToBack(true); }); }
-  @Override protected void onPause() { if (tts != null) tts.stop(); if (web != null) web.onPause(); super.onPause(); }
+  @Override protected void onPause() { if (web != null) web.onPause(); super.onPause(); }
   @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
-  @Override protected void onDestroy() { if (tts != null) { tts.shutdown(); tts = null; } if (web != null) web.destroy(); super.onDestroy(); }
+  @Override protected void onDestroy() { if (web != null) web.destroy(); super.onDestroy(); }
 }
