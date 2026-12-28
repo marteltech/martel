@@ -1,5 +1,5 @@
 // Ayarlar: kariyer kaydından ayrı tutulur, kariyer silinse de kalır
-const SURUM = '4.5';
+const SURUM = '4.6';
 // Maç kameraları; kamera düğmesi bu sırayla gezer
 const KAMERA = { tv: 'Yayın', kenar: 'Saha kenarı', kale: 'Kale arkası', tepe: 'Kuşbakışı', genis: 'Bütün saha' };
 const Ayar = { dil: 'tr', tit: true, hiz: 1, gor: 'oto', an: true, jen: true, kam: 'tv', ilkTema: document.documentElement.dataset.theme };
@@ -12,6 +12,7 @@ ayarUygula();
 if (!Ayar.jen || !Ayar.an) { const j = document.getElementById('jen'); if (j) j.style.display = 'none'; }
 const CARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" d="M10.300 3h3.400l.5 2.600 1.700.7 2.200-1.500 2.400 2.400-1.500 2.200.7 1.700 2.600.5v3.400l-2.600.5-.7 1.700 1.500 2.200-2.400 2.400-2.200-1.500-1.700.7-.5 2.600h-3.400l-.5-2.600-1.700-.7-2.200 1.500-2.400-2.400 1.500-2.200-.7-1.700L1.700 15v-3.400l2.600-.5.7-1.700-1.500-2.200 2.400-2.400 2.200 1.500 1.700-.7z" transform="translate(1.200 .3) scale(.9)"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.900"/></svg>';
 const ayarBtn = () => `<button data-a="ayar" class="cark" aria-label="Ayarlar">${CARK}</button>`;
+const cikBtn = () => '<button data-a="cik" class="cark" aria-label="Oyundan çık"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 4H5v16h8M10 12h10M16.500 8l4 4-4 4"/></svg></button>';
 const anahtar = (k, ad, ac, alt = '', kapali) => `<button class="anh" role="switch" aria-checked="${!!ac}" data-a="ayarA" data-v="${k}" ${kapali ? 'disabled' : ''}><span>${ad}${alt ? `<small>${alt}</small>` : ''}</span><i></i></button>`;
 function ayarDlg() { const y = dlg.querySelector('.ayr') ? dlg.scrollTop : 0, s = Ses.ay, sec = (k, o, ad) => `<div class="sat"><span>${ad}</span>${seg(o, Ayar[k], 'ayarS.' + k + ':').replace(/data-v="([^"]*)\./g, 'data-v="$1')}</div>`;
   open(`<div class="ayr"><h2>Ayarlar</h2>
@@ -22,8 +23,14 @@ function ayarDlg() { const y = dlg.querySelector('.ayr') ? dlg.scrollTop : 0, s 
   <div class="kamsec">${Saha3.durum() < 0 ? '<div class="sat"><span>Maç kamerası</span><small>Bu cihazda üç boyut açılamadı, maçlar iki boyutlu çiziliyor.</small></div>' : sec('kam', KAMERA, 'Maç kamerası')}</div>
   ${anahtar('an', 'Hareketli geçişler', Ayar.an)}${anahtar('jen', 'Açılış jeneriği', Ayar.jen && Ayar.an, '', !Ayar.an)}
   ${L ? '' : `<h3>Kariyerin</h3><div class="row">${G ? '<button data-a="code">Kayıt kodunu al</button>' : ''}<button data-a="load">Kod yükle</button>${G ? '<button data-a="reset">Yeni kariyer</button>' : ''}</div>`}
-  <div class="row alt2"><button class="main g" data-a="close">Kapat</button><button data-a="hakkinda">Hakkında</button></div></div>`); dlg.scrollTop = y; }
+  <div class="row alt2"><button class="main g" data-a="close">Kapat</button><button data-a="hakkinda">Hakkında</button><button data-a="cik">Oyundan çık</button></div></div>`); dlg.scrollTop = y; }
+// Android uygulamasında pencereyi uygulama kapatır; tarayıcı sekmeyi kapatmaya izin vermezse veda ekranı kalır
 const AYAR_A = {
+  cik() { ask('Oyundan çıkmak istediğine emin misin?', L ? 'Bu maç yarıda kalır ve kaydedilmez. Döndüğünde maçı baştan oynarsın.' : G ? 'Kariyerin kayıtlı. Döndüğünde kaldığın yerden devam edersin.' : 'Henüz bir kariyer başlatmadın.', 'cik2', 'Oyundan çık'); dlg.firstElementChild.classList.add('cikis'); },
+  cik2() { const kayit = !!G; if (L) { Ses.bitir(); cancelAnimationFrame(L.raf); $('#live').hidden = true; L = null; Saha3.bitti(); } else if (G) save(); close(); G = null;
+    if (window.OblonUygulama) return OblonUygulama.cik(); jn = 0;
+    $('#app').innerHTML = `<div class="hero veda">${stadium()}<div class="wrap"><h1>Görüşmek üzere</h1><p>${kayit ? 'Kariyerin kayıtlı. ' : ''}Bu sekmeyi kapatabilirsin.</p><button class="main" data-a="geldim">Oyuna dön</button></div></div>`; scrollTo(0, 0); window.close(); },
+  geldim() { view = 'ana'; start(); },
   ayar() { ayarDlg(); },
   ayarA(k) { if (k === 'ses') { Ses.ac(!Ses.ay.ac); if (L && Ses.ay.ac && !Ses.aktif()) Ses.basla(L.M); } else { ayarla(k, !Ayar[k]); if (k === 'tit') titre(80); } if (L) feed(); ayarDlg(); dlg.querySelector(`[data-a=ayarA][data-v=${k}]`)?.focus(); },
   ayarS(v) { const [k, x] = v.split(':'); ayarla(k, k === 'hiz' ? +x : x); if (k === 'dil') dilDegis(); ayarDlg(); dlg.querySelector(`[data-v="${v}"]`)?.focus(); },
@@ -34,3 +41,5 @@ const AYAR_A = {
   <div class="row alt2"><button class="main g" data-a="ayar">Ayarlara dön</button></div></div>`); dlg.scrollTop = 0; } };
 // Dil değişince ekran Türkçe kaynaktan yeniden çizilir, sonra gerekiyorsa çevrilir
 function dilDegis() { Dil.uygula(); if (L) { document.querySelectorAll('#live *').forEach(e => { delete e._h; }); yaz(laf('taktik', { t: CLUBS[L.me.t].ad })); const x = L.an; ctl(); feed(); L.an = x; } if (G) draw(1); else choose(); }
+// Android geri tuşu: açık pencereyi kapatır, ana sekmeye döner, ana sekmede ya da maçta çıkışı sorar. 0 dönerse uygulama arka plana geçer
+function geriTus() { const k = $('#ktl'), iptal = d => { if (d.dispatchEvent(new Event('cancel', { cancelable: true }))) d.close(); }; if (document.getElementById('jen')) return 0; if (k.open) iptal(k); else if (dlg.open) dlg.querySelector('.cikis') ? close() : iptal(dlg); else if (G && !L && !G.son && view !== 'ana') A.tab('ana'); else if ($('.veda')) return 0; else A.cik(); return 1; }

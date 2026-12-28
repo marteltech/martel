@@ -5,6 +5,7 @@ import android.content.pm.ApplicationInfo;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.Gravity;
+import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -19,10 +20,8 @@ import java.io.IOException;
 public class Oyun extends Activity {
   // Kariyer kaydı bu adrese bağlıdır; değiştirilirse eski kayıtlar görünmez
   private static final String KOK = "https://oyun.oblonfutbol.invalid/";
-  // Geri tuşu: pencere açıksa kapat, başka sekmedeyse ana sekmeye dön, yoksa uygulamadan çık
-  private static final String GERI = "(function(){try{var l=document.getElementById('live');if(document.getElementById('jen')||(l&&!l.hidden))return 0;"
-      + "if(dlg.open){var o=new Event('cancel',{cancelable:true});if(dlg.dispatchEvent(o))dlg.close();return 1}"
-      + "var a=Object.keys(TAB)[0];if(G&&view!==a){A.tab(a);return 1}}catch(e){}return 0})()";
+  // Geri tuşunu oyun yönetir (ayarlar.js, geriTus); oyun hazır değilse uygulama arka plana geçer
+  private static final String GERI = "(function(){try{return geriTus()}catch(e){return 0}})()";
   private WebView web;
   private long sonCokme = -60000;
 
@@ -57,8 +56,14 @@ public class Oyun extends Activity {
         return true;
       }
     });
+    web.addJavascriptInterface(new Kopru(), "OblonUygulama");
     setContentView(web);
     web.loadUrl(KOK);
+  }
+
+  /** Oyunun içindeki çıkış düğmesi */
+  private final class Kopru {
+    @JavascriptInterface public void cik() { runOnUiThread(() -> finishAndRemoveTask()); }
   }
 
   // Web motoru üst üste çökerse yeniden denemek yerine ne yapılacağını söyler

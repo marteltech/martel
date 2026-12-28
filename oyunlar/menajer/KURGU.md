@@ -45,6 +45,7 @@ Maç üç boyutlu çizilir; yayın kamerası topu izler, pozisyonda alçalır, g
 - **Taraftar desteği:** Sonuçlarla ve kararlarla değişir, maça gelen seyirciyi etkiler.
 - **Basın:** Lig maçından sonra isteğe bağlı bir açıklama yapılır.
 - **Kulüp müzesi** (`muze.js`, Kulüp > Müze): vitrinde şampiyonluk, kupa ve yükselmeler; 150 maç ya da 60 gole ulaşan oyuncular efsane olur; maç, seri ve transfer rekorları ile sezon özetleri tutulur. Lig, kupa ve play-off maçları sayılır. Eski kayıtlarda oyuncu sayıları süren sezondan başlar, geçmiş sezonlar ve kupalar kayıttaki geçmişten gelir.
+- **Çıkış:** Üst çubukta ve Ayarlar’da çıkış düğmesi vardır, önce sorar. Maç yarıda bırakılırsa kaydedilmez, baştan oynanır. Android’de uygulama kapanır, tarayıcıda veda ekranı görünür; Android geri tuşu da ana sekmede ve maçta aynı soruyu açar.
 - Oyunda gerçek para, şans kutusu, günlük giriş zorunluluğu ya da oynamayana ceza yoktur.
 
 Üç aşamalı eski kayıtlarda gruplar bozulmadan yeni aşamalara dağıtılır (`motor.js`, `pglBol`).

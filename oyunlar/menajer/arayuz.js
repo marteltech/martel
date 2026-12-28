@@ -34,7 +34,7 @@ const clubList = () => { const q = fold(cq.trim()), l = CLUBS.map((_, i) => i).f
   return (l.slice(0, cn).map(i => card(i, 'pick')).join('') || '<p>Bu aramaya uyan ilçe yok. İlçenin adını yazmayı dene.</p>') + (l.length > cn ? `<button data-a="more" style="display:block;text-align:center">${l.length - cn} ilçe daha göster</button>` : ''); };
 const ZOR = ['Zirveden başla: büyük bütçe, tek hedef şampiyonluk.', 'Süper Lig bir adım ötede.', 'Profesyonel liglerin orta yolu.', 'Dar kadro, uzun sezon.', 'Profesyonelliğin eşiği.', 'Profesyonelliğe Geçiş Ligi’nin zirvesi: bir adım sonra profesyonelsin.', 'Küçük bütçe, büyük umut.', 'Küçük bütçe, sabır isteyen yol.', 'Toprak sahadan çıkış arayanlar.', 'En dipten başla: köy yollarından Süper Lig’e.'];
 function choose() { jn = 0;
-  $('#app').innerHTML = `<div class="hero">${stadium()}<div class="ust">${ayarBtn()}</div><div class="wrap" style="padding-block:40px"><h1>İlçeler Ligi</h1><p style="margin:10px auto 0;font-size:18px">Bu ülkede futbolun kalbi ilçelerde atar. 973 ilçe, on kademe, tek zirve.</p></div></div>
+  $('#app').innerHTML = `<div class="hero">${stadium()}<div class="ust">${ayarBtn()}${cikBtn()}</div><div class="wrap" style="padding-block:40px"><h1>İlçeler Ligi</h1><p style="margin:10px auto 0;font-size:18px">Bu ülkede futbolun kalbi ilçelerde atar. 973 ilçe, on kademe, tek zirve.</p></div></div>
   <section class="wrap"><h2>Nereden başlayacaksın?</h2>${pyramid(ct, 'ct')}<p class="soft" style="text-align:center;margin:10px auto 18px">${ZOR[ct]}</p><div class="row" style="margin-bottom:14px"><label class="f g">İlçeni ara<input type="text" id="cq" autocomplete="off" value="${esc(cq)}"></label><label class="f g">İl<select id="cil" data-c="cil"><option value="">Bütün iller</option>${ILLER.map(x => x.il).sort((a, b) => a.localeCompare(b, 'tr')).map(x => `<option ${x === cil ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div><div class="clubs" id="cl">${clubList()}</div>
   <div class="row" style="margin-top:20px"><button data-a="load">Kayıt koduyla devam et</button></div><p class="soft" style="margin-top:16px">İlçeler gerçek; kulüpler, armalar, lakaplar, renkler ve oyuncular kurgusaldır. Armalar belediyelerin resmî amblemleri değildir. İlçe nüfusları yaklaşıktır: Countries States Cities Database (ODbL 1.0). Kariyerin bu tarayıcıya kaydedilir.</p>${IMZA}</section>`; scrollTo(0, 0); }
 
@@ -53,7 +53,7 @@ function ownStart() { const l = own.l.replace(/[^\p{L}\s-]/gu, '').replace(/\s+/
 const TAB = { ana: 'Maç', kadro: 'Kadro', transfer: 'Transfer', lig: 'Lig', kulup: 'Kulüp' };
 function draw(keep) {
   if (G.son) return oyunSonu(); const y = scrollY; jn = 0;
-  $('#app').innerHTML = `<header class="top"><div class="wrap">${crest(me())}<div class="who"><b>${N(G.me)}</b><small>${kisa(G.tier, G.gi)}, ${G.week < HAFTA() ? G.week + 1 + '. hafta' : G.year + '. sezon sonu'}, <span style="white-space:nowrap">${tar(G.gun).slice(0, -5)}</span></small></div><div class="cash"><small>Kasa</small>${eur(G.cash)}</div>${ayarBtn()}</div></header>
+  $('#app').innerHTML = `<header class="top"><div class="wrap">${crest(me())}<div class="who"><b>${N(G.me)}</b><small>${kisa(G.tier, G.gi)}, ${G.week < HAFTA() ? G.week + 1 + '. hafta' : G.year + '. sezon sonu'}, <span style="white-space:nowrap">${tar(G.gun).slice(0, -5)}</span></small></div><div class="cash"><small>Kasa</small>${eur(G.cash)}</div><div class="ikon">${ayarBtn()}${cikBtn()}</div></div></header>
   <nav aria-label="Bölümler">${Object.entries(TAB).map(([k, n]) => `<button data-a="tab" data-v="${k}" ${k === view ? 'aria-current="page"' : ''}>${n}${k === 'transfer' && G.offers.length ? ' (' + G.offers.length + ')' : ''}</button>`).join('')}</nav><main>${V[view]()}</main>`;
   scrollTo(0, keep ? y : 0); }
 const dots = f => f.length ? f.slice(-5).map(r => `<b class="${r > 0 ? 'ok' : r < 0 ? 'bad' : 'soft'}">${r > 0 ? 'G' : r < 0 ? 'M' : 'B'}</b>`).join(' ') : 'Henüz maç yok';
@@ -302,7 +302,7 @@ document.addEventListener('change', e => { const c = e.target.dataset.c, v = e.t
   const son = e => { if (!q) return; const o = q; let h = null; if (o.g) { if (e.type === 'pointerup') h = bul(e); o.g.remove(); o.b.style.opacity = ''; o.h && o.h.classList.remove('hed'); surT = Date.now(); } q = null;
     if (h) { const a = o.b.dataset.a, v = o.b.dataset.v, w = h.dataset.v; if (a === 'sh') { if (!L || !L.M.need) D.a = D.b = null; } else selId = null; if (!(a === 'sh' && L && L.M.need && v[0] === 's')) A[a](v); A[a](w); } };
   document.addEventListener('pointerup', son); document.addEventListener('pointercancel', son); }
-dlg.addEventListener('cancel', e => { if (L) e.preventDefault(); });
+dlg.addEventListener('cancel', e => { if (L && !dlg.querySelector('.cikis')) e.preventDefault(); });
 
 // --- Canlı maç ---
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), far = (a, b) => Math.hypot(...rgb(a).map((x, i) => x - rgb(b)[i]));
