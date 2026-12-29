@@ -198,6 +198,15 @@ Oyun hızı (1x, 2x, 4x) sahnenin sağında, kamera düğmesinin altındaki sayd
 - Yeni oyun ilk boş yere yazılır. Boş yer yoksa hangisinin yerine geçeceği sorulur; eski kariyer ancak yeni ilçede göreve başlanınca silinir. Kayıt kodu yalnızca boş yere yüklenir.
 - Oyunun içinden menüye Ayarlar'dan ya da çıkış penceresinden dönülür. Maçta onay istenir, yarım maç kaydedilmez. Android geri tuşu alt sayfadan menüye döner, menüde çıkışı sorar.
 
+## Altyapı, hazırlık maçları, kaptan ve gol tekrarı
+
+**Genç kadro (`altyapi.js`):** 12 genç, 15-18 yaş, `G.gnc` içinde durur; A takıma çıkınca ya da kiraya gidince `G.P`'ye geçer. Mevki dağılımı 1 kaleci, 4 defans, 4 orta saha, 3 forvete tamamlanır. Kalitesi ve gelişimi altyapı seviyesine ve altyapı sorumlusuna bağlıdır. Eski kayıtta ilk kullanımda kendiliğinden kurulur.
+**Karar:** *A takıma çıkar* (takım gücüne 9 puandan yakın ve 17 yaşında olan hazırdır; 14 puana kadar "az kaldı" gelişimi 0,8, daha uzağı 0,55 ile çarpar, takıma yaklaşınca ya da 20 yaşında kalkar), *kiralık gönder* (17 yaş, transfer dönemi, en çok 6 oyuncu; üç kulüpten biri: süresi kesin ama yavaş, dengeli, hızlı ama yedek kalabilir), *beklet* (düzenli, orta hızda). 19'una giren hazır ya da hazıra yakınsa A takıma çıkar, değilse ayrılır. Gençler artık kendiliğinden A takıma katılmaz; kadro 13 oynayabilir oyuncunun altına inerse en iyisi acil çıkar. Altyapıdan çıkan 15 hafta satılamaz.
+**Bizim çocuklar:** müzede altyapıdan çıkıp A takımda oynayanlar, efsaneler üstte (`G.mz.P[id][9]`). İşaretleme 1.12 ile başladı, daha önce çıkanlar bilinmez.
+**Hazırlık maçları:** ilk lig maçından önce, bütçe onaylanınca, en çok 3 maç, her biri 3 gün. Güçlü, dengeli ve zayıf üç rakip önerilir. Puan, istatistik, kart, güven, görev ve müze etkilenmez; bilet geliri, oynayanlara moral, 24 yaş altına küçük gelişim ve takım uyumu verir, sakatlık en çok 1 haftadır. Sonuçlar diziliş, plan, xG ve topla oynamayla yan yana listelenir.
+**Kaptan ve duran toplar:** `tac(G.me).gor = { kap, pen, frk, kor }`, Kadro > Taktik. Liderlik soğukkanlılık, yaş ve kulüpteki süreden çıkar; kaptan takım uyumunu −4 ile +5 arasında değiştirir. Penaltıyı, serbest vuruşu ve korneri seçilen oyuncu kullanır; sahada değilse ya da seçim yoksa motor eskisi gibi seçer. Penaltı atışlarına (seri) etkisi yoktur.
+**Gol tekrarı (`saha3.js`):** son üç saniyenin duruşları halka tampona yazılır, sevinçten sonra ağır çekimde üç açıdan biriyle (kale arkası, kenar, vuranın arkası) oynatılır. Yalnız görüntüdür, maç zamanı durur. Dokununca geçilir; 4x hızda, hareketli geçişler kapalıyken ve yedek bedende gösterilmez; Ayarlar'dan kapatılır. Ölçüm `test/tekrar-test.js` içindedir.
+
 ## Milliyet
 
 - Oyuncuların çoğu Türk'tür. Yabancı payı lige göre artar: Süper Lig %45, 1. Lig %32, 2. Lig %16, PGL %3-5 (`uyruk.js`, `YORAN`). Altyapıdan yalnızca yerli oyuncu çıkar; yabancı sınırı kuralı yoktur.

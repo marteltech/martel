@@ -8,7 +8,7 @@ const MacOlay = (() => { const D = [], sonT = {}, G_ = new WeakMap(), kayit = []
     yay(ad, v = {}) { const z = performance.now() / 1000; if (v.e) { let s = G_.get(v.e); if (!s) G_.set(v.e, s = new Set()); if (s.has(ad)) return false; s.add(ad); } if (TEK[ad] && z - (sonT[ad] ?? -99) < TEK[ad]) return false; sonT[ad] = z; if (kayit.length > 900) kayit.splice(0, 300); kayit.push([ad, z, L && L.M ? L.M.min : 0, v.k]); for (const f of D) f(ad, v); return true; } }; })();
 
 // Maçın önemi: tribünün hangi katmanlarla kurulacağını belirler
-function macOnemi(M) { const [a, b] = M.S.map(s => s.t); if (M.cup) return G.cup && !cupGr(G.cup.r) && M.nt ? 'final' : derby(a, b) ? 'derbi' : 'kupa'; if (M.po) return M.nt ? 'final' : 'zirve'; if (derby(a, b)) return 'derbi';
+function macOnemi(M) { const [a, b] = M.S.map(s => s.t); if (M.haz) return 'normal'; if (M.cup) return G.cup && !cupGr(G.cup.r) && M.nt ? 'final' : derby(a, b) ? 'derbi' : 'kupa'; if (M.po) return M.nt ? 'final' : 'zirve'; if (derby(a, b)) return 'derbi';
   const kal = HAFTA() - G.week; if (kal <= 8) { const T = table(), l = LIG[G.tier], n = T.length, yer = [a, b].map(t => T.findIndex(x => x.t === t)), up = l.up || 1; if (yer.some(i => i >= 0 && T[Math.min(n - 1, up - 1)].p - T[i].p <= 5 && i < up + 4)) return 'zirve'; if (yer.some(i => i >= 0 && T[i].p - T[n - l.dn].p <= 5 && i >= n - l.dn - 4)) return 'dusme'; } return 'normal'; }
 
 const MacSes = (() => {

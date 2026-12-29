@@ -39,8 +39,14 @@ const Mac = (() => {
   const ETKI = .34; // farkların tek eyleme payı; yüzlerce eylemde üst üste biner
   function halYeni(M, k) { const s = M.S[k], B = s.bo || { A: 1, M: 1, D: 1 }, n = s.xi.filter(Boolean).length; return s.xi.map((id, i) => { if (!id || !G.P[id]) return null; const p = G.P[id], t = taban(M, id), [f, z] = yorgun(p.c), o = fit(p, s.sl[i].pos) ** .8 * t.gun * (1 + (p.m - 62) / 850) * (1 + clamp((p.fr ?? 6.6) - 6.6, -1.5, 1.5) * .013) * (1 + (s.uy - 75) / 800) * (M.nt || k ? 1 : 1.04) * (1 - (11 - n) * .012) * s.gunT, v = { id, i }, or = t.ort ??= avg(Object.keys(p.pos === 'K' ? OZK : OZ).map(q => t[q]));
     for (const q in t) if (q !== 'gun' && q !== 'ort') v[q] = (SAP[q] ? clamp(t[q] - or, -30, 30) * SAP[q] * ETKI : 0) + 62 + (t[q] * o * (FIZ[q] ? f : z) * (HUC[q] ? B.A : SAV[q] ? B.D : B.M) - 62) * ETKI; return v; }); }
+  // Kaptan ve duran top görevlileri: tac(G.me).gor = { kap, pen, frk, kor } oyuncu kimlikleri. Boşsa ya da oyuncu sahada değilse seçim kendiliğinden olur
+  const lider = p => Math.round(clamp(ozellik(p).d.sog[0] * .45 + (Math.min(34, p.a) - 17) * 2.2 + Math.min(3, p.j != null ? (now() - p.j) / 34 : 3) * 4, 1, 99));
+  const gorId = (s, ad) => { const id = s.t === G.me && (tac(G.me).gor || {})[ad]; return id && s.xi.indexOf(id) > 0 ? id : 0; };
+  function kaptan(s) { return gorId(s, 'kap') || s.xi.filter(id => G.P[id]).sort((a, b) => lider(G.P[b]) - lider(G.P[a]))[0] || 0; }
+  const kapEtki = p => p ? clamp(Math.round((lider(p) - 55) * .15), -4, 5) : 0;
+  const gorevli = (s, ad, i) => { const id = gorId(s, ad); return id ? s.xi.indexOf(id) : i; };
   // Takım uyumu (0-100): birlikte geçen süre, moral, doğru mevki ve bozulmayan kadro
-  function uyum(s) { const T = tac(s.t), son = new Set(T.son || []), l = s.xi.map((id, i) => [G.P[id], s.sl[i]]).filter(([p]) => p); if (!l.length) return 50; const u = l.map(([p, z]) => { const h = p.j != null ? clamp((now() - p.j) / 12, 0, 1) : 1; return 74 - 20 * (1 - h) + (p.m - 62) * .2 - (fit(p, z.pos) < 1 ? 12 : 0) + (son.has(p.id) ? 9 : T.son ? -3 : 3); }); return Math.round(clamp(avg(u), 30, 99)); }
+  function uyum(s) { const T = tac(s.t), son = new Set(T.son || []), l = s.xi.map((id, i) => [G.P[id], s.sl[i]]).filter(([p]) => p); if (!l.length) return 50; const u = l.map(([p, z]) => { const h = p.j != null ? clamp((now() - p.j) / 12, 0, 1) : 1; return 74 - 20 * (1 - h) + (p.m - 62) * .2 - (fit(p, z.pos) < 1 ? 12 : 0) + (son.has(p.id) ? 9 : T.son ? -3 : 3); }); return Math.round(clamp(avg(u) + (s.t === G.me ? kapEtki(G.P[kaptan(s)]) : 0), 30, 99)); }
 
   // --- Bilgisayar takımlarının planı: kadro farkına ve kulübün alışkanlığına göre ---
   const PLAN = {
@@ -87,7 +93,7 @@ const Mac = (() => {
     if (ceza) { M.d.fz = 'pen'; if (ev) return { ev, sn: 40 }; return penalti(M, V); }
     M.d.fz = D.x > 70 && Math.abs(D.y - 34) < 25 ? 'frikik' : 'oyun'; M.d.du = M.d.fz === 'frikik' ? 'frikik' : null; M.d.bos = 0; M.d.gec = 0; return { ev, sn, yan: { tip: 'faul', k: 1 - k, a: a.id } }; }
   function sakatla(M, k, id) { const s = M.S[k]; if (!id || M.sktl > 2) return null; M.sktl = (M.sktl || 0) + 1; G.P[id].inj = 2 + Math.floor(M.r() * 6); const e = { m: M.min, k, tip: 'sakat', a: id }; M.ev.push(e); if (s.t === G.me && !M.oto && s.subs < 5 && s.bench.length) M.need = id; else if (!autoSub(M, k, id)) s.xi[s.xi.indexOf(id)] = null; return e; }
-  function penalti(M, V) { const k = M.d.k, i = biri(M, V[k], (v, i) => i ? Math.exp((v.bit + v.sog) / 14) : 0), id = M.S[k].xi[i]; M.d.i = i; M.d.x = 94; M.d.y = 34; if (M.canli && !M.oto) { M.karar = kararSec(M, k, M.ben, { b: 'pen', a: id }); if (M.karar) return { dur: 1, sn: 60 }; } return { ev: sutCek(M, V, .76, { pt: 1 }), sn: 60, son: 1 }; }
+  function penalti(M, V) { const k = M.d.k, i = gorevli(M.S[k], 'pen', biri(M, V[k], (v, i) => i ? Math.exp((v.bit + v.sog) / 14) : 0)), id = M.S[k].xi[i]; M.d.i = i; M.d.x = 94; M.d.y = 34; if (M.canli && !M.oto) { M.karar = kararSec(M, k, M.ben, { b: 'pen', a: id }); if (M.karar) return { dur: 1, sn: 60 }; } return { ev: sutCek(M, V, .76, { pt: 1 }), sn: 60, son: 1 }; }
 
   // --- Şut ---
   function sutCek(M, V, g, ek = {}) { const D = M.d, k = D.k, s = M.S[k], [sx, sy] = mut(k, D.x, D.y), b = D.son != null && D.son !== D.i ? s.xi[D.son] : null; ekle(M, { t: 'sut' }); const e = vurus(M, k, g, { a: s.xi[D.i], b, V, sx, sy, ...ek }); if (!e) { kaleVurusu(M, 1 - k); return null; }
@@ -110,8 +116,8 @@ const Mac = (() => {
     let cz = 0; B.forEach((p, i) => { if (p && i && p[0] > cz) cz = p[0]; }); cz = Math.max(cz, 52.5);
     const A = H.map((v, i) => { if (!v) return null; if (i === D.i) return [bx, by]; const [x, y] = yer(s, i, bx, by, 1, cz); return [Math.min(x + (r() - .5) * 6, i ? 103 : 40), clamp(y + (r() - .5) * 8, 1.5, 66.5)]; });
     // duran toplar
-    if (D.fz === 'korner') { D.fz = 'oyun'; const i = biri(M, H, (v, i) => i ? Math.exp(v.dur / 7) : 0); D.i = i; if (kararMi(M, k, 'Korner', s.xi[biri(M, H, (v, i) => i ? Math.exp(v.kaf / 10) : 0)])) return { dur: 1, sn: 25 }; if (r() < .16) { D.x = 98; return { sn: 20 }; } const h = havaTopu(M, V, A.map((p, i) => p && i ? [94, 34] : p), B, 'korner', H[i].dur * .7 + H[i].pas * .3); if (!h.vur) return h; return { ev: sutCek(M, V, golB(D.x, D.y, .62, 0, h.kafa), { kafa: h.kafa, oz: h.kafa ? 'kaf' : 'bit' }), sn: 30, son: 1 }; }
-    if (D.fz === 'frikik') { D.fz = 'oyun'; const i = biri(M, H, (v, i) => i ? Math.exp(v.dur / 6) : 0), d = kaleUz(bx, by); D.i = i; D.son = null; if (d < 31 && kararMi(M, k, 'Serbest vuruş', s.xi[i])) return { dur: 1, sn: 40 }; if (d < 29 && Math.abs(by - 34) < 15 && r() < .55) return { ev: sutCek(M, V, clamp(.16 * Math.exp(-(d - 17) / 13), .03, .13), { oz: 'dur', yas: 1, blok: .22 }), sn: 45, son: 1 }; if (bx > 74 && r() < .7) { const h = havaTopu(M, V, A.map((p, i) => p && i ? [94, 34] : p), B, 'korner', H[i].dur * .7 + H[i].pas * .3); if (!h.vur) return { ...h, sn: h.sn + 20 }; return { ev: sutCek(M, V, golB(D.x, D.y, .55, 0, h.kafa), { kafa: h.kafa, oz: h.kafa ? 'kaf' : 'bit' }), sn: 40, son: 1 }; } }
+    if (D.fz === 'korner') { D.fz = 'oyun'; const i = gorevli(s, 'kor', biri(M, H, (v, i) => i ? Math.exp(v.dur / 7) : 0)); D.i = i; if (kararMi(M, k, 'Korner', s.xi[biri(M, H, (v, i) => i ? Math.exp(v.kaf / 10) : 0)])) return { dur: 1, sn: 25 }; if (r() < .16) { D.x = 98; return { sn: 20 }; } const h = havaTopu(M, V, A.map((p, i) => p && i ? [94, 34] : p), B, 'korner', H[i].dur * .7 + H[i].pas * .3); if (!h.vur) return h; return { ev: sutCek(M, V, golB(D.x, D.y, .62, 0, h.kafa), { kafa: h.kafa, oz: h.kafa ? 'kaf' : 'bit' }), sn: 30, son: 1 }; }
+    if (D.fz === 'frikik') { D.fz = 'oyun'; const i = gorevli(s, 'frk', biri(M, H, (v, i) => i ? Math.exp(v.dur / 6) : 0)), d = kaleUz(bx, by); D.i = i; D.son = null; if (d < 31 && kararMi(M, k, 'Serbest vuruş', s.xi[i])) return { dur: 1, sn: 40 }; if (d < 29 && Math.abs(by - 34) < 15 && r() < .55) return { ev: sutCek(M, V, clamp(.16 * Math.exp(-(d - 17) / 13), .03, .13), { oz: 'dur', yas: 1, blok: .22 }), sn: 45, son: 1 }; if (bx > 74 && r() < .7) { const h = havaTopu(M, V, A.map((p, i) => p && i ? [94, 34] : p), B, 'korner', H[i].dur * .7 + H[i].pas * .3); if (!h.vur) return { ...h, sn: h.sn + 20 }; return { ev: sutCek(M, V, golB(D.x, D.y, .55, 0, h.kafa), { kafa: h.kafa, oz: h.kafa ? 'kaf' : 'bit' }), sn: 40, son: 1 }; } }
     if (D.fz === 'pen') return penalti(M, V);
     // baskı: rakibin presi, bloğu ve gücü; topun yeri
     const pw = kar(1, { dusuk: .66, orta: 1, yuksek: 1.38 }[o.pres], bx > 68 ? .5 : 1) * { savunma: bx > 60 ? 1.05 : 1, dengeli: 1, hucum: .97 }[o.stil], bol = bx < 42 ? { derin: .3, orta: .5, on: .72 }[o.blok] : bx < 68 ? { derin: .84, orta: .95, on: 1 }[o.blok] : { derin: 1.22, orta: 1.1, on: .96 }[o.blok], [yk, yd] = enYakin(B, bx, by, 1), din = o.din, PI = pw * bol * din * (1 - nb * .14) * (1 + (o.ruh || 0) * .06), pr = clamp(PI * (.3 + .42 * Math.exp(-yd / 5)) * (yk > 0 ? 1 + (T[yk].ivm * .5 + T[yk].kap * .5 - 62) * .018 : 1) * (1 - D.bos * .9), 0, 1); o.yuk += PI; D.n++;
@@ -183,7 +189,7 @@ const Mac = (() => {
   // Karar anından sonra oyun nasıl sürer
   function devam(M, k, e) { if (!e) kaptir(M, biri(M, hal(M, 1 - k), (v, i) => i ? 1 : 0), 60, 34); else if (e.res === 'gol') santra(M, 1 - k); else if (e.kor) basla(M, k, 1, 104, M.d.y < 34 ? 1 : 67, 'korner'); else kaleVurusu(M, 1 - k); }
 
-  return { sutYer, devam, taban, tohumla, dakika, yer, roller, ROLAD, uyum, PLAN, planSec, planUygula, planAdi, golB, tehdit, hal, yorgun, savHat };
+  return { sutYer, devam, taban, tohumla, dakika, yer, roller, ROLAD, uyum, lider, kaptan, kapEtki, PLAN, planSec, planUygula, planAdi, golB, tehdit, hal, yorgun, savHat };
 })();
 const minute = (M, auto) => Mac.dakika(M, auto);
 

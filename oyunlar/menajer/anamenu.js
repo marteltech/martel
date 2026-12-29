@@ -54,6 +54,7 @@ const ANA_A = {
   <h3>Maçtan önce</h3><p>Kadro sayfasında dizilişini kur, ilk 11’ini ve taktiğini seç. Yorgun ve sakat oyuncuları dinlendir.</p>
   <h3>Maçta</h3><p>Hızı 1x, 2x, 4x düğmeleriyle değiştir. Sayfaları parmağınla kaydırarak taktiğe, istatistiğe ve oyunculara bak; maç sürerken değişiklik yapabilirsin.</p>
   <h3>Kulüp</h3><p>Transferler yalnızca transfer döneminde yapılır. Kasanı, maaşları ve sözleşme bitiş tarihlerini izle; çalışanların işini kolaylaştırır.</p>
+  <h3>Altyapı ve hazırlık</h3><p>Kulüp sayfasındaki Altyapı sekmesinde gençleri A takıma çıkarır, kiralar ya da bekletirsin. Sezon başında en çok üç hazırlık maçı oynayabilirsin. Kaptanı ve duran topları Kadro sayfasında, Taktik sekmesinde seç.</p>
   <h3>Kayıt</h3><p>Kariyerin kendiliğinden kaydedilir. Yarıda bırakılan maç kaydedilmez, baştan oynanır.</p>
   <h3>Oyun ne zaman biter?</h3><p>Kovulmazsın. Kariyer, takımın en alt ligden de düşerse biter.</p>
   <div class="row alt2"><button class="main g" data-a="close">Kapat</button></div></div>`); dlg.scrollTop = 0; } };
