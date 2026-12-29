@@ -158,7 +158,7 @@ Maç motoru olayların tek kaynağıdır. `oynat.js` ve `arayuz.js` gerçekleşe
 
 ## Maç ekranı
 
-Oyun hızı (1x, 2x, 4x) sahnenin sağında, kamera düğmesinin altındaki saydam düğmelerdedir. Anlatım, Taktik, İstatistik, Oyuncular ve Puan sekmeleri dokunarak ya da parmağı yana kaydırarak değişir. Oyun öndeyken ekran kararmaz.
+Oyun hızı (1x, 2x, 4x) sahnenin sağında, kamera düğmesinin altındaki saydam düğmelerdedir. Maç ekranı yan yana altı tam sayfadır: Maç (saha, mini istatistik, anlatım), Anlatım, Taktik, İstatistik, Oyuncular ve Puan (kupa maçında Kupa, play-off maçında Play-off). Sayfalar parmağı yana kaydırarak ya da alttaki adlara dokunarak değişir; skor, duraklatma, ses ve ayarlar hepsinde görünür. Dik tutulan telefonda her sayfa ekrana sığar, yalnızca Anlatım geçmişi kendi içinde kayar. Karar anı hangi sayfada olunursa olunsun üstte açılır, maç bitince Maç sayfasına dönülür. Saha görünmezken çizilmez. Oyun öndeyken ekran kararmaz.
 
 ## Ayarlar ve dil
 
