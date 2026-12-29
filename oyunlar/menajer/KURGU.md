@@ -26,7 +26,7 @@ Simge ilçenin adından, coğrafyasından, bilinen ürününden ya da lakabında
 ## Kovulma yok, oyunun sonu
 
 - Yönetim menajeri kovmaz. Güven düşükse bütçe küçülür ve yönetim bir plan ister; yeni sezon en az 35 güvenle başlar.
-- Oyun yalnızca kulüp PGL 5'te son iki sıraya düşünce biter: bütün liglerden düşülmüştür. Kariyer özeti gösterilir, yeni kariyere başlanır. Uyarı sezon boyunca ana ekranda durur.
+- Oyun yalnızca kulüp PGL 5'te son iki sıraya düşünce biter: bütün liglerden düşülmüştür. Kariyer özeti gösterilir, oradan yeni oyuna ya da ana menüye geçilir. Uyarı sezon boyunca ana ekranda durur.
 - Bilgisayarın yönettiği lig dışı ilçeler yaz elemesiyle geri döner; böylece 973 ilçe hep oyundadır.
 
 ## Puan durumu
@@ -190,6 +190,13 @@ Oyun hızı (1x, 2x, 4x) sahnenin sağında, kamera düğmesinin altındaki sayd
 
 - Dokuyucu imzası, ardından beş saniye boyunca 973 ilçenin arması: kullanıcının kulübü ortada başlar, görüntü uzaklaşıp hepsini gösterir. Dokununca geçilir, Ayarlar'dan kapatılır.
 - Armalar özgün çizimdir (`armalar.js`); belediyelerin gerçek amblemleri marka ve telif nedeniyle kullanılmaz.
+
+## Ana menü ve kayıtlar (`anamenu.js`)
+
+- Açılıştan sonra hep ana menü gelir: Devam et (son oynanan kariyer), Yeni oyun, Kayıtlı oyunlar, Ayarlar, Nasıl oynanır, Hakkında, Oyundan çık. Kariyer kendiliğinden açılmaz.
+- Üç kayıt yeri vardır: `kulube-menajer-1` (eski sürümlerin tek kaydı da budur, adı değiştirilmez), `kulube-menajer-1-2`, `kulube-menajer-1-3`. Son oynanan yer ve kayıt anları `kulube-yuva` içindedir.
+- Yeni oyun ilk boş yere yazılır. Boş yer yoksa hangisinin yerine geçeceği sorulur; eski kariyer ancak yeni ilçede göreve başlanınca silinir. Kayıt kodu yalnızca boş yere yüklenir.
+- Oyunun içinden menüye Ayarlar'dan ya da çıkış penceresinden dönülür. Maçta onay istenir, yarım maç kaydedilmez. Android geri tuşu alt sayfadan menüye döner, menüde çıkışı sorar.
 
 ## Milliyet
 

@@ -28,7 +28,7 @@ const basinSor = r => { const f = G.form[G.form.length - 1]; if (!r.att || f == 
 function oyunSonu() { const H = G.hist, c = CLUBS[G.me], en = Math.min(...H.map(h => h.yon > 0 ? h.tier - 1 : h.tier)), kup = H.filter(h => h.kupa === h.t).length, B = Object.keys(G.bas).length; jn = 0;
   $('#app').innerHTML = `<div class="hero">${stadium()}<div class="ust">${ayarBtn()}${cikBtn()}</div><div class="wrap" style="padding-block:36px"><div style="width:110px;margin:0 auto 12px">${crest(c)}</div><h1>Oyun bitti</h1><p style="margin:10px auto 0;font-size:18px">${c.n} bütün liglerden düştü. Tribünde son bir alkış koptu; o alkış senin.</p></div></div>
   <section class="wrap"><h2>Kariyerin: ${unvan()}, seviye ${G.mj.sv}</h2><div class="bigs"><div><b>${H.length}</b>Oynanan sezon</div><div><b>${G.mj.s[0]}</b>Galibiyet</div><div><b>${H.filter(h => h.yon > 0).length}</b>Yükselme</div><div><b>${H.filter(h => !h.tier && h.pos === 1).length}</b>Süper Lig şampiyonluğu</div><div><b>${kup}</b>Kupa</div><div><b>${B} / ${Object.keys(BAS).length}</b>Başarım</div></div><p>Gördüğün en üst lig: <b>${LIG[en].n}</b></p>
-  <div class="row" style="margin:16px 0 26px"><button class="main" data-a="reset2">Yeni kariyere başla</button><button data-a="load">Kayıt koduyla devam et</button></div>
+  <div class="row" style="margin:16px 0 26px"><button class="main" data-a="yeni">Yeni oyun</button><button data-a="menu">Ana menü</button></div>
   <h2>Sezonların</h2>${H.map(h => `<div class="item"><b>${h.y}. sezon: ${LIG[h.tier || 0].n} ${h.pos}. sıra${h.yon > 0 ? ', <span class="ok">yükseldi</span>' : h.yon < 0 ? ', <span class="bad">düştü</span>' : ''}</b></div>`).join('')}${IMZA}</section>`; scrollTo(0, 0); }
 
 const MEN_A = {
