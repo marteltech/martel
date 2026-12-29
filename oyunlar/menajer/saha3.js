@@ -365,5 +365,5 @@ void main(){ vec3 d=normalize(v); float y=max(d.y,0.); vec3 c=mix(b,a,pow(y,.42)
   // Bir oyuncunun başının üstünün ekrandaki yeri (0-1)
   const yer = a => { const h = K && K.oyn[a]; if (!h) return null; const v = new THREE.Vector3(h.x, 2.35 * h.s, h.z).project(K.kam); return [v.x * .5 + .5, .5 - v.y * .5]; };
   addEventListener('load', () => setTimeout(() => { yukle(); onHesap(); }, 1500));
-  return { hazir, ciz, yer, topYer: (x, z) => { const T = K && durum === 2 && K.tb; return T && uz(T.x - x, T.z - z) < 4 ? { x: T.x, z: T.z } : { x, z }; }, bitti: () => { K?.gz?.disconnect(); kapat(K); K = null; Varlik.birak(); }, vucutHazir: () => !!ince || vucut.filter(Boolean).length === 3, durum: () => durum, ic: () => ({ R, K, durus }) };
+  return { hazir, ciz, yer, topYer: (x, z) => { const T = K && durum === 2 && K.tb; return T && uz(T.x - x, T.z - z) < 4 ? { x: T.x, z: T.z } : { x, z }; }, bitti: () => { K?.gz?.disconnect(); kapat(K); K = null; Varlik.birak(); }, vucutHazir: () => !!ince || vucut.filter(Boolean).length === 3, durum: () => durum, ic: () => ({ R, K, durus, insan, noDoku, hazirla: () => { hazirla(); return [ince, govde, uzak]; } }) };
 })();
