@@ -102,8 +102,8 @@ varying vec3 vR; uniform sampler2D uM,uN; uniform vec3 uA,uB,uS,uC,uV,uK,uT; uni
   const ZEMIN = [[11, .05], [19, .05], [12, .045], [20, .045], [13, .01], [21, .01], [9, .04], [17, .04]];
   // Her karede durus() sonrasında çağrılır. b: kumanda (saha3.js oyuncusu), dt: gerçek süre, hk: oyunun hızı
   function uydur(h, b, dt, hk = 1) { const gd = dt * Math.max(1, hk), yak = (w, hedef, hiz) => w + (hedef - w) * (1 - Math.exp(-gd * hiz)), v = b.v, kos = yum(.3, .9, v), sut = b.sutT > 0 && b.sutT < 4.7, ozel = b.uc || b.mud > 0 || b.dus > 0 || b.kafT > 0 && b.kafT < .36;
-    const bek = b.kaleci && b.hazir_ && !b.elde ? 1 - kos : 0, yan = (1 - yum(.5, .86, b.cr)) * kos, sev = b.sev > .02 ? b.sev : 0, kayit = sev && b.sevT === 2 && !ozel ? 1 - kos : 0, wO = ozel ? 1 : Math.max(bek, yan, b.savun ? (1 - kos) * .8 : 0, sev * (1 - kos) * (1 - kayit));
-    h.wO = ozel && h.kes ? 1 : yak(h.wO, wO, ozel ? 26 : 9); h.wV = yak(h.wV, sut ? 1 : 0, sut ? 24 : 7); h.wE = yak(h.wE, b.elde || b.uc ? 1 : 0, b.uc ? 40 : 10); h.wK = yak(h.wK, sev * (1 - kayit), 6); h.wS = yak(h.wS, kayit, 5); h.t += dt;
+    const bek = b.kaleci && b.hazir_ && !b.elde ? 1 - kos : 0, yan = (1 - yum(.5, .86, b.cr)) * kos, kut = b.kut && !Sevinc.L[b.kut.ad].kos, sev = b.sev > .02 && !kut ? b.sev : 0, kayit = sev && b.sevT === 2 && !ozel ? 1 - kos : 0, wO = ozel || kut ? 1 : Math.max(bek, yan, b.savun ? (1 - kos) * .8 : 0, sev * (1 - kos) * (1 - kayit));
+    h.wO = ozel && h.kes ? 1 : yak(h.wO, wO, ozel ? 26 : kut ? 12 : 9); h.wV = yak(h.wV, sut ? 1 : 0, sut ? 24 : 7); h.wE = yak(h.wE, b.elde || b.uc || kut ? 1 : 0, b.uc ? 40 : 10); h.wK = yak(h.wK, sev * (1 - kayit), 6); h.wS = yak(h.wS, kayit, 5); h.t += dt;
     // evre: bedeni kayıt yürütüyorsa kumanda iskeleti ona, özel harekette kayıt kumanda iskeletine uyar
     const e = b.f / PI2 - .25; if (h.wO > .5 || h.f0 === undefined) h.f = e; h.f0 = 1; const q = h.q, p = h.p; h.vy = h.vy === undefined ? v : h.vy + (v - h.vy) * (1 - Math.exp(-dt * 7)); adimla(h, q, p, h.vy / Math.sqrt(b.s * 1.1), h.wO > .5 ? 0 : Math.min((b.yol ?? v * dt) / b.s, 9 * gd)); if (h.wO <= .5) b.f = (h.f + .25) * PI2;
     if (h.wS > .01) { const ad = b.id % 2 ? 'sevinc3' : 'sevinc4', H = B.H[ad]; h.st = kayit ? h.st + dt : 0; const x = h.st / H.sure % 1; kat(h.qk, h.pk, ad, x, 1, 1); boyla(h.qk); karis(q, p, h.qk, h.pk, h.wS); }
@@ -114,7 +114,9 @@ varying vec3 vR; uniform sampler2D uM,uN; uniform vec3 uA,uB,uS,uC,uV,uK,uT; uni
     // hızlanma ve durma eğimi, üzüntü, topa bakış: kayıtların üstüne eklenir
     const s = 1 - h.wO, uzg = b.uzg || 0, eg = Math.atan((b.ivy || 0) / 9.81) * .5 * s * (1 - h.wV) + uzg * .16 * s, bk = sik(b.bak || 0, -.9, .9) * s * (1 - h.wV * .7); if (Math.abs(eg) > .004) { egil(q, 1, eg * .5, 0); for (const j of [2, 3, 6, 7, 8, 9, 14, 15, 16, 17]) egil(q, j, eg, 0); } egil(q, 4, eg * .6 + uzg * .22 * s, bk * .35); egil(q, 5, eg * .3 + uzg * .42 * s, bk * .85); kemikler(h);
     // hiçbir eklem zeminin altına inmesin: diz, bilek ve ayak ucu kendi kalınlığı kadar yukarıda kalır
-    if (!b.uc) { let a = 0; for (const [j, r] of ZEMIN) a = Math.min(a, h.M[j * 3 + 1] - r); if (a < -.015) { p[1] -= a + .015; kemikler(h); } } }
+    if (!b.uc) { let a = 0; for (const [j, r] of ZEMIN) a = Math.min(a, h.M[j * 3 + 1] - r); if (a < -.015) { p[1] -= a + .015; kemikler(h); } }
+    // diz üstü ve oturan sevinçte beden, zemine en yakın yerinden (diz, bilek, ayak ucu, kalça) çime oturur
+    if (kut && !(b.kut.hava > 0)) { const w = 1 - yum(.55, .7, h.M[1]); if (w > 0) { let a = h.M[1] - .14; for (const [j, r] of ZEMIN) if (j !== 9 && j !== 17) a = Math.min(a, h.M[j * 3 + 1] - r - (h.M[1] < .4 ? .025 : 0)); p[1] -= a * w; kemikler(h); } } }
   const kemik = (h, ad) => { const j = AD.indexOf(ad) * 3; return [h.M[j], h.M[j + 1], h.M[j + 2]]; };
   function renk(h, o) { Object.assign(h.o, o); const m = h.govde.material; h.govde.material = formaGereci(h.o); m.dispose(); }
   const kaldir = h => { h.bitti = 1; h.par.forEach(n => n.parent?.remove(n)); h.govde.material.dispose(); h.bas?.material.dispose(); h.sk.dispose(); };

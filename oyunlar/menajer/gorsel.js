@@ -96,7 +96,7 @@ const Gor = (() => {
   let eski = 0;
   function ciz() { const cv = $('#cv'), W = cv.clientWidth, D = Math.min(2, devicePixelRatio || 1); if (!W) return; const M = L.M, g = L.g, gw = Math.round(W * D); if (cv.width !== gw) { cv.width = gw; cv.height = Math.round(gw * WY / WX); }
     const s0 = cv.width / WX, px = Math.min(16, s0 * 1.5), dt = Math.min(.05, L.clk - (g.clk ?? L.clk)); g.clk = L.clk;
-    if (Saha3.hazir()) { if (g.gol && (g.gol.t += dt) > 4) g.gol = null; if (Saha3.ciz(g, W, W * WY / WX)) return ust3(cv, g, W); }
+    if (Saha3.hazir()) { if (g.gol && (g.gol.t += dt) > 6) g.gol = null; if (Saha3.ciz(g, W, W * WY / WX)) return ust3(cv, g, W); }
     if (!g.bg || Math.abs(g.px - px) > .5 || g.yazi !== eski) { g.px = px; g.yazi = eski; g.bg = zemin(g, px); g.halk = [halk(g, px, 0), halk(g, px, 1)]; }
     const c = cv.getContext('2d'), hareket = Ayar.an, kck = W < 520, U = kck ? 1.32 : 1.05, B = L.ball, cos = cosku(), don = L.run && !L.an && !dlg.open && !M.karar;
     if (g.gol) { g.gol.t += dt; if (g.gol.t > 4) g.gol = null; }
