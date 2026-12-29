@@ -3,7 +3,7 @@
 // Bir dosya yoksa ya da yetişmezse yerini programla çizilen eski görüntü alır; oyun varlık klasörü olmadan da çalışır.
 const Varlik = (() => {
   // En büyük kenar: gökyüzü, geniş zeminler (çim, saha çevresi, arazi), öteki malzemeler. 0: bu kalitede kullanılmaz
-  const BOY = { dusuk: { gok: 2048, zemin: 0, mal: 0 }, orta: { gok: 4096, zemin: 1024, mal: 512 }, yuksek: { gok: 8192, zemin: 2048, mal: 1024 } };
+  const BOY = { dusuk: { gok: 2048, zemin: 0, mal: 0 }, orta: { gok: 4096, zemin: 1024, mal: 512 }, yuksek: { gok: 8192, zemin: 2048, mal: 1024 }, ultra: { gok: 8192, zemin: 2048, mal: 1024 } };
   const YOL = 'varlik/', SURE = 1900; // ms: maç başı jeneriği bitmeden sahne kurulmalı
   const adlar = on => Object.keys(VARLIK).filter(a => a.startsWith(on)), sec = (l, r) => l[Math.floor(r() * l.length)];
   let D = null; // açık maç: { an: anahtar, S: rol -> { bmp }, bek, t0 }

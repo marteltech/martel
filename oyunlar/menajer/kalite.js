@@ -6,8 +6,10 @@ const Kalite = (() => {
   const P = {
     dusuk: { ad: 'Düşük', oran: 1, golge: 1024, gece: 512, ara: 2, halk: 1700, ince: 7, orta: 34, iki: 0, yakin: 0, yap: 0, doku: .5, an: 2, ayak: 0 },
     orta: { ad: 'Orta', oran: 1.5, golge: 1024, gece: 1024, ara: 1, halk: 3400, ince: 14, orta: 78, iki: 1, yakin: 24, yap: 7000, doku: 1, an: 4, ayak: 1 },
-    yuksek: { ad: 'Yüksek', oran: 2, golge: 2048, gece: 1024, ara: 1, halk: 6000, ince: 24, orta: 90, iki: 1, yakin: 42, yap: 15000, doku: 1, an: 8, ayak: 1 } };
-  const SIRA = ['dusuk', 'orta', 'yuksek'], ANH = 'kulube-kalite', oku = () => { try { return JSON.parse(localStorage.getItem(ANH)) || {}; } catch (e) { return {}; } }, yaz_ = o => { try { localStorage.setItem(ANH, JSON.stringify(o)); } catch (e) {} };
+    yuksek: { ad: 'Yüksek', oran: 2, golge: 2048, gece: 1024, ara: 1, halk: 6000, ince: 24, orta: 90, iki: 1, yakin: 42, yap: 15000, doku: 1, an: 8, ayak: 1 },
+    // ultra: ekranın kendi çözünürlüğü (telefonda çoğunlukla 3 kat), iki kat ince gölge; dosyalar yüksekle aynıdır, bellek artmaz
+    ultra: { ad: 'Ultra', oran: 4, golge: 4096, gece: 2048, ara: 1, halk: 6000, ince: 36, orta: 120, iki: 1, yakin: 64, yap: 22000, doku: 1.5, an: 16, ayak: 1 } };
+  const SIRA = ['dusuk', 'orta', 'yuksek', 'ultra'], ANH = 'kulube-kalite', oku = () => { try { return JSON.parse(localStorage.getItem(ANH)) || {}; } catch (e) { return {}; } }, yaz_ = o => { try { localStorage.setItem(ANH, JSON.stringify(o)); } catch (e) {} };
   // İlk maçtan önceki tahmin: bellek ve çekirdek sayısı. Gerçek karar maçta ölçülen kare sürelerinden çıkar ve sonraki maça saklanır
   const tahmin = () => { const b = navigator.deviceMemory || 4, c = navigator.hardwareConcurrency || 4; return b <= 2 || c <= 3 ? 'dusuk' : matchMedia('(pointer:coarse)').matches ? b >= 8 && c >= 8 ? 'yuksek' : 'orta' : c >= 6 ? 'yuksek' : 'orta'; };
   const D = { ad: '', oran: 1, surum: 0, hz: 60, fps: 0, k30: false };
@@ -19,8 +21,9 @@ const Kalite = (() => {
   const enAz = () => Math.min(D.ad === 'dusuk' ? .8 : 1, devicePixelRatio || 1);
   function sakla(bek = 0) { if (Ayar.grf === 'oto') yaz_({ ad: D.ad, k30: D.k30, bek }); } // bek: düşüşten sonra kaç maç yukarısı denenmez
   // Kare süresi bütçeyi aşıyorsa önce çözünürlük, sonra kalite, en son kare hızı iner. Rahatsa bir kez yukarısı denenir
-  function dusur(agir) { if (agir && Ayar.grf === 'oto' && D.ad !== 'dusuk') sec(SIRA[SIRA.indexOf(D.ad) - 1], enAz()); else if (D.oran > enAz() + .05) sec(D.ad, Math.max(enAz(), D.oran - .25)); else if (Ayar.grf === 'oto' && D.ad !== 'dusuk') sec(SIRA[SIRA.indexOf(D.ad) - 1]); else if (Ayar.fps === 'oto' && !D.k30) { D.k30 = true; D.surum++; } else return; deneme++; sakla(5); }
-  function yukselt() { const t = Math.min(P[D.ad].oran, devicePixelRatio || 1); if (D.oran < t - .05) sec(D.ad, Math.min(t, D.oran + .25)); else if (Ayar.grf === 'oto' && D.ad !== 'yuksek') sec(SIRA[SIRA.indexOf(D.ad) + 1]); else return; sakla(); }
+  function dusur(agir) { if (Ayar.grf === 'oto' && D.ad === 'ultra') sec('yuksek'); else if (agir && Ayar.grf === 'oto' && D.ad !== 'dusuk') sec(SIRA[SIRA.indexOf(D.ad) - 1], enAz()); else if (D.oran > enAz() + .05) sec(D.ad, Math.max(enAz(), D.oran - .25)); else if (Ayar.grf === 'oto' && D.ad !== 'dusuk') sec(SIRA[SIRA.indexOf(D.ad) - 1]); else if (Ayar.fps === 'oto' && !D.k30) { D.k30 = true; D.surum++; } else return; deneme++; sakla(5); }
+  function yukselt() { const t = Math.min(P[D.ad].oran, devicePixelRatio || 1); if (D.oran < t - .05) sec(D.ad, Math.min(t, D.oran + .25)); else if (Ayar.grf === 'oto' && (D.ad === 'yuksek' ? (devicePixelRatio || 1) > P.yuksek.oran : D.ad !== 'ultra')) sec(SIRA[SIRA.indexOf(D.ad) + 1]); else return; // ultraya yalnızca ekranı daha keskin olan cihaz çıkar
+    sakla(); }
   // Ekranın yenileme hızı art arda gelen karelerden, hedef kare aralığı ayardan bulunur
   const hedef = () => Ayar.fps === 'k30' || Ayar.fps === 'oto' && D.k30 ? 30 : Ayar.fps === 'en' ? 240 : 60;
   // 56'nın altındaki ölçüm yavaş ekran değil, yetişemeyen cihazdır.
