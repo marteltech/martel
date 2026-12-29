@@ -151,7 +151,8 @@ function activate(tier, gi) { if (G.tier != null) act().forEach(t => { if (squad
   Object.values(G.P).forEach(p => { if (p.t >= 0 && !isAct(p.t)) delete G.P[p.id]; }); G.market = [];
   act().forEach(t => { if (squad(t).length < 11) { squad(t).forEach(p => delete G.P[p.id]); fillSquad(t); } }); }
 
-function newGame(me, own, tier) {
+// Yeni kariyer hangi kulüple olursa olsun en alt kademede başlar; tier yalnızca testler için verilir
+function newGame(me, own, tier = LIG.length - 1) {
   applyOwn(own);
   G = { sc: 1, watch: [], fav: [], debt: [], pay: [], bol: -1, v: 5, P: {}, nid: 0, me, own, year: 1, week: 0, T: {}, tier: null, s: BASE.map(c => c.s), fix: [], res: [], news: [], offers: [], market: [], cash: 0, conf: 60, ant: 'dengeli', cap: 0, acad: 1, log: [], hist: [], form: [] };
   G.L = firstLeagues(me, tier); [G.tier, G.gi] = where(me); act().forEach(fillSquad); takeOver(me); startSeason(); act().forEach(autoXI); menHaz(); return G; }
