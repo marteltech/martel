@@ -1,10 +1,10 @@
-# Oyuncu denemesinin kaynakları
+# Oyuncuların kaynakları
 
 Hepsi ticari kullanıma açıktır.
 
 ## Gövde, yüzler, yürüme, koşma, bekleme ve sevinç hareketleri
 
-[Microsoft Rocketbox Avatar Library](https://github.com/microsoft/microsoft-rocketbox), MIT lisansı. Kullanılanlar: Sports_Male_01, 02, 03, 04; m_walk_neutral, m_walk_fast_01, m_run_slow_01, m_run_neutral, m_run_fast_01, m_idle_breathe_01, m_cheer_01, 03, 04, 05. Formadaki uydurma reklam, yazı, numara ve arma silindi. Lisans metni, dosyalarla birlikte dağıtılmak zorundadır:
+[Microsoft Rocketbox Avatar Library](https://github.com/microsoft/microsoft-rocketbox), MIT lisansı. Kullanılanlar: Sports_Male_02'nin gövdesi; yüzler için Sports_Male_01-04, Male_Adult_01, 02, 04, 06, 07, 08, 10, 11, 12, 13, 16, 20, Business_Male_02-06, Medical_Male_01, Police_Male_06, 07; m_walk_neutral, m_run_slow_01, m_run_neutral, m_run_fast_01, m_idle_breathe_01, m_cheer_04, 05. Formadaki uydurma reklam, yazı, numara ve arma silindi. Lisans metni, dosyalarla birlikte dağıtılmak zorundadır:
 
 ```
 MIT License
@@ -35,7 +35,3 @@ SOFTWARE.
 [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu), 11_01 ve 10_06 (futbol topuna vuruş), Bruce Hahne'nin BVH çevirisinden. Kaynağın kullanım koşulu: "This data is free for use in research and commercial projects worldwide." İstenen teşekkür metni:
 
 > The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
-
-## Çim ve gökyüzü
-
-`cim.webp` ve `gok.webp`, `../varlik/` içindeki `cim2` ve `gok_kloofendal_48d_partly_cloudy` dosyalarının küçültülmüşüdür (CC0, `../varlik/KAYNAKLAR.md`).

@@ -1927,6 +1927,7 @@ Hakkında=About
 Golde, kartta, karar anında ve bitiş düdüğünde titrer.=Vibrates for goals, cards, decision moments and the final whistle.
 Bu cihaz ya da tarayıcı titreşimi desteklemiyor. iPhone’da kullanılamaz.=This device or browser does not support vibration. It is not available on iPhone.
 Sürüm #=Version {1}
+Oyuncu modelleri: Microsoft Rocketbox (MIT). Hareket kayıtları: Rocketbox ve mocap.cs.cmu.edu (NSF EIA-#).=Player models: Microsoft Rocketbox (MIT). Motion capture: Rocketbox and mocap.cs.cmu.edu (NSF EIA-#).
 İlçelerin futbol ligini anlatan bir menajerlik oyunu. 973 ilçe, on lig, bir kupa.=A football manager game about a league of towns. 973 towns, ten leagues, one cup.
 Yapımcı: Dokuyucu=Made by Dokuyucu
 Neler gerçek, neler kurgu?=What is real, what is fiction?

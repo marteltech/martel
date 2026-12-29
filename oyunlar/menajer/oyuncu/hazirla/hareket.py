@@ -1,7 +1,7 @@
 import sys,numpy as np; sys.path.insert(0,sys.argv[3])
 from govde import *
 A=f'{R}/Animations/all_animations_max_motextr_'
-g=np.load(f'{O}/g02.npz'); REST=g['rest']; KP=g['kem']
+g=np.load(f'{O}/g_Sports_Male_02.npz'); REST=g['rest']; KP=g['kem']
 def oku(f):
     s=ac(f'{A}{f}.max.fbx'); a=arm(s); act=a.animation_data.action.frame_range; Q=[];P=[]
     for i in range(int(act[0]),int(act[1])+1):

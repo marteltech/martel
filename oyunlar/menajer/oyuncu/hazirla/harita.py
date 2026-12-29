@@ -13,7 +13,7 @@ def raster(g,mat,lv=0,N=N):
         pos[Y[m],X[m]]=l0[m][:,None]*P[t[0]]+l1[m][:,None]*P[t[1]]+l2[m][:,None]*P[t[2]]; kem[Y[m],X[m]]=W[t[0]]
     return pos,kem
 if __name__=='__main__':
-    g=np.load(f'{O}/g02.npz'); pos,kem=raster(g,0); np.savez(f'{O}/ras02.npz',pos=pos,kem=kem)
+    g=np.load(f'{O}/g_Sports_Male_02.npz'); pos,kem=raster(g,0); np.savez(f'{O}/ras02.npz',pos=pos,kem=kem)
     a=Image.open(T).convert('RGB').resize((N,N)); d=ImageDraw.Draw(a)
     for y in range(0,N,102): d.line([(0,y),(N,y)],fill=(0,255,0)); d.text((2,y),f'{y/N:.2f}',fill=(255,255,0)); d.line([(y,0),(y,N)],fill=(0,255,0))
     b=np.nan_to_num(pos); c=np.zeros((N,N,3),np.uint8); c[...,0]=np.clip(b[...,1]/1.8*255,0,255); c[...,1]=np.where(np.isnan(pos[...,0]),0,(kem+2)*10); c[...,2]=((b[...,1]*20).astype(int)%2)*120

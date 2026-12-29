@@ -1,6 +1,6 @@
 # Rocketbox gövdeleri -> npz (three ekseni: x sol, y yukarı, z öne)
 import bpy,sys,numpy as np,math
-R,O=sys.argv[1:3]
+R,O=sys.argv[1:3]; SEC=sys.argv[3:]
 KEM=['Pelvis','Spine','Spine1','Spine2','Neck','Head']+[f'{s} {b}' for s in 'LR' for b in ('Clavicle','UpperArm','Forearm','Hand','Thigh','Calf','Foot','Toe0')]
 UST=[-1,0,1,2,3,4]+[x for s in (0,1) for x in (4,6+8*s,7+8*s,8+8*s,1,10+8*s,11+8*s,12+8*s)]
 EK=np.array([[1,0,0],[0,0,1],[0,-1,0]],float)
@@ -12,8 +12,10 @@ def poz(a):
     W=a.matrix_world; return {b.name[6:]:(EK@rot(W@b.matrix),EK@np.array((W@b.matrix).translation)) for b in a.pose.bones}
 if __name__=='__main__':
     s=ac(f'{R}/Animations/all_animations_max_motextr_static/m_idle_breathe_01.max.fbx'); s.frame_set(10); BEK=poz(arm(s))
-    for n in ('01','02','03','04'):
-        s=ac(f'{R}/Avatars/Professions/Sports_Male_{n}/Export/Sports_Male_{n}.fbx'); a=arm(s); D=dinlenme(a); ob=[o for o in s.objects if o.type=='MESH'][0]; me=ob.data
+    for n in SEC: # ör. Professions/Sports_Male_02
+        ad=n.split('/')[1]; s=ac(f'{R}/Avatars/{n}/Export/{ad}.fbx'); a=arm(s); D=dinlenme(a); ob=[o for o in s.objects if o.type=='MESH'][0]; me=ob.data
+        if ad!='Sports_Male_02': # yalnız baş ve saç gerekir, gövde ortak
+            import bmesh; bm=bmesh.new(); bm.from_mesh(me); kf={i for i,m in enumerate(me.materials) if 'body' in m.name}; bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.material_index in kf],context='FACES'); bm.to_mesh(me); bm.free()
         ust={b.name[6:]:(b.parent.name[6:] if b.parent else None) for b in a.data.bones}
         # parmaklar bekleme duruşundaki gibi gevşek kıvrılır, sonra ele bağlanır
         def el(b): 
@@ -62,7 +64,5 @@ if __name__=='__main__':
                 T[t.material_index].append(r)
             out|={f'P{lv}':np.array(P),f'N{lv}':np.array(N),f'U{lv}':np.array(U),f'SI{lv}':np.array(SI),f'SW{lv}':np.array(SW)}
             for i,x in enumerate(T): out[f'T{lv}_{i}']=np.array(x)
-            print(n,lv,len(P),[len(x) for x in T],np.array(P).min(0).round(2),np.array(P).max(0).round(2)); e.to_mesh_clear(); ob.modifiers.remove(m)
-        np.savez(f'{O}/g{n}.npz',**out); print({k:D[k][1].round(3).tolist() for k in KEM[:14]})
-        if n!='01': print('iskelet farkı', max(np.abs(D[k][0]-ESK[k][0]).max() for k in KEM), max(np.abs(D[k][1]-ESK[k][1]).max() for k in KEM))
-        ESK=D
+            print(ad,lv,len(P),[len(x) for x in T],); e.to_mesh_clear(); ob.modifiers.remove(m)
+        np.savez(f'{O}/g_{ad}.npz',**out)

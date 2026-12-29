@@ -27,23 +27,30 @@ bilgi={'ten':{'govde':ten.tolist()},'geo':{},'har':{}}; parca=[]; bas=0
 def ekle(a):
     global bas
     a=np.ascontiguousarray(a); d=a.tobytes(); d+=b'\0'*(-len(d)%4); o=bas; parca.append(d); bas+=len(d); return [o,int(a.size),a.dtype.str[1:]]
-BASK={'1':('01','m021'),'2':('02','m301'),'3':('03','m300'),'4':('04','m026')}
+# baş no: model, ten (yuzler.js TEN sırası 0 açık - 7 koyu), saç (0 siyah, 1 kahve, 2 kumral, 3 sarı, 4 kızıl), kellik, sakal, uzun saç
+YUZ=[('Professions/Sports_Male_01',2,2,0,1,0),('Professions/Sports_Male_02',2,1,0,0,0),('Professions/Sports_Male_03',5,0,0,0,1),('Professions/Sports_Male_04',3,0,0,0,0),('Adults/Male_Adult_01',1,1,0,0,0),('Adults/Male_Adult_02',1,0,0,0,0),('Adults/Male_Adult_04',5,0,0,1,1),('Adults/Male_Adult_06',1,2,0,0,0),('Adults/Male_Adult_07',3,0,0,0,0),('Adults/Male_Adult_08',2,1,0,0,0),('Adults/Male_Adult_10',3,0,0,0,0),('Adults/Male_Adult_11',0,4,0,0,0),('Adults/Male_Adult_12',7,0,0,0,0),('Adults/Male_Adult_13',2,2,1,0,0),('Adults/Male_Adult_16',0,3,0,0,0),('Adults/Male_Adult_20',1,1,0,0,0),('Professions/Business_Male_02',1,0,0,0,0),('Professions/Business_Male_03',0,0,0,0,0),('Professions/Business_Male_04',2,1,1,0,0),('Professions/Business_Male_05',4,0,0,0,0),('Professions/Business_Male_06',2,0,0,0,0),('Professions/Medical_Male_01',2,1,0,1,0),('Professions/Police_Male_06',1,1,0,0,0),('Professions/Police_Male_07',1,0,0,1,0)]
+def boyun(F,P,NO,U,SI,SW): # ince boyunlu başlarda yakanın içi boş görünmesin: gövdenin boyun kenarından içeri, boynun altına giren ten rengi halka
+    yer=np.round(P,4); _,w=np.unique(yer,axis=0,return_inverse=True); w=w.ravel(); f=w[F]; e=np.sort(np.concatenate([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),1); q,c=np.unique(e,axis=0,return_counts=True); k=[int(np.where(w==i)[0][0]) for i in np.unique(q[c==1])]; k=np.array([i for i in k if abs(P[i,0])<.2 and P[i,1]>1.4])
+    o=P[k].mean(0); k=k[np.argsort(np.arctan2(P[k,2]-o[2],P[k,0]-o[0]))]; n=len(k); ten=int(np.argmin(np.abs(P[:,0]-.42)+np.abs(NO[:,2]-1)*.1)); dis=P[k].copy(); dis[:,1]-=.006; ic=o+(P[k]-o)*[.45,1,.45]; ic[:,1]-=.008
+    t=np.array([x for i in range(n) for x in ((i,n+i,(i+1)%n),((i+1)%n,n+i,n+(i+1)%n))])+len(P); V=np.concatenate([P,dis,ic]); 
+    if np.cross(V[t[0,1]]-V[t[0,0]],V[t[0,2]]-V[t[0,0]])[1]<0: t=t[:,::-1]
+    r=(P[k]-o)*[1,0,1]; r/=np.linalg.norm(r,axis=1)[:,None]; r=r*.95+[0,.3,0]; return np.concatenate([F,t]),V,np.concatenate([NO,r,r]),np.concatenate([U,np.repeat(U[[ten]],2*n,0)]),np.concatenate([SI,SI[k],SI[k]]),np.concatenate([SW,SW[k],SW[k]])
 def geo(ad,g,lv,mat):
-    F=g[f'T{lv}_{mat}']; F=F[g[f'P{lv}'][F][:,:,1].max(1)>1.5] if ad[:3]=='bas' else F; u,inv=np.unique(F,return_inverse=True); F=inv.reshape(F.shape); P=g[f'P{lv}'][u]; print(ad,lv,len(u),len(F),'y',P[:,1].min().round(2),P[:,1].max().round(2)); W=g[f'SW{lv}'][u]; w=np.round(W*255); w[:,0]+=255-w.sum(1); U=g[f'U{lv}'][u]
-    bilgi['geo'].setdefault(ad,[]).append({'P':ekle(np.round(P*16000).astype('<i2')),'N':ekle(np.round(g[f'N{lv}'][u]*127).astype('i1')),'U':ekle(np.round(np.clip(U,0,1)*65535).astype('<u2')),'si':ekle(g[f'SI{lv}'][u].astype('u1')),'sw':ekle(w.astype('u1')),'F':ekle(F.astype('<u2'))})
-for k,(n,m) in BASK.items():
-    g=np.load(f'{O}/g{n}.npz'); T=A+f'{n}/Textures/{m}_'; mats=list(g['mat']); print(n,mats)
+    F=g[f'T{lv}_{mat}']; F=F[g[f'P{lv}'][F][:,:,1].max(1)>1.5] if ad[:3]=='bas' else F; u,inv=np.unique(F,return_inverse=True); F=inv.reshape(F.shape); P,NO,U,SI,SW=(g[f'{x}{lv}'][u] for x in ('P','N','U','SI','SW')); F,P,NO,U,SI,SW=boyun(F,P,NO,U,SI,SW) if ad=='govde' else (F,P,NO,U,SI,SW); print(ad,lv,len(u),len(F),'y',P[:,1].min().round(2),P[:,1].max().round(2)); w=np.round(SW*255); w[:,0]+=255-w.sum(1)
+    bilgi['geo'].setdefault(ad,[]).append({'P':ekle(np.round(P*16000).astype('<i2')),'N':ekle(np.round(NO*127).astype('i1')),'U':ekle(np.round(np.clip(U,0,1)*65535).astype('<u2')),'si':ekle(SI.astype('u1')),'sw':ekle(w.astype('u1')),'F':ekle(F.astype('<u2'))})
+import glob; bilgi['yuz']={}
+for k,(m,*oz) in enumerate(YUZ,1):
+    g=np.load(f"{O}/g_{m.split('/')[1]}.npz"); mats=list(g['mat']); T=glob.glob(f'{R}/Avatars/{m}/Textures/*_head_color.tga')[0][:-14]; bul=lambda s:next((i for i,q in enumerate(mats) if s in q),None); sac=bul('opac'); bilgi['yuz'][k]=[*oz,int(sac is not None)]
     for lv in range(3):
-        if n=='02': geo('govde',g,lv,[i for i,q in enumerate(mats) if 'body' in q][0])
-        geo('bas'+k,g,lv,[i for i,q in enumerate(mats) if 'head' in q][0])
-        if n=='03': geo('sac3',g,lv,[i for i,q in enumerate(mats) if 'opac' in q][0])
-    c=ac(T+'head_color.tga'); yaz(c,f'bas{k}_renk'); yaz(ac(T+'head_normal.tga',512),f'bas{k}_kivrim',86); q=c[int(.70*N):int(.74*N),int(.42*N):int(.58*N)].reshape(-1,3); bilgi['ten'][k]=np.median(q,0).tolist(); print('yüz teni',bilgi['ten'][k])
-    if n=='03': im=Image.open(T+'opacity_color.tga'); print('saç',im.mode,im.size); im.convert('RGBA').resize((512,512),Image.LANCZOS).save(f'{C}/sac3.webp',quality=86,method=6)
-g=np.load(f'{O}/g02.npz'); bilgi['kem']=g['kem'].round(4).tolist(); bilgi['ust']=g['ust'].tolist()
+        if k==2: geo('govde',g,lv,bul('body'))
+        geo(f'bas{k}',g,lv,bul('head'))
+        if sac is not None: geo(f'sac{k}',g,lv,sac)
+    c=ac(T+'head_color.tga'); yaz(c,f'bas{k}_renk',84); yaz(ac(T+'head_normal.tga',512),f'bas{k}_kivrim',82); or_=lambda a,b: np.median(c[int(a*N):int(b*N),int(.42*N):int(.58*N)].reshape(-1,3),0); t=or_(.70,.74); bilgi['ten'][k]=(t if t.sum()>200 else or_(.55,.59)).tolist() # boyun dibi; doku orada bitiyorsa boynun ortası
+    if sac is not None: Image.open(T+'opacity_color.tga').convert('RGBA').resize((512,512),Image.LANCZOS).save(f'{C}/sac{k}.webp',quality=84,method=6)
+g=np.load(f'{O}/g_Sports_Male_02.npz'); bilgi['kem']=g['kem'].round(4).tolist(); bilgi['ust']=g['ust'].tolist()
 H=np.load(f'{O}/hareket.npz')
 for a in sorted({k[:-2] for k in H.files}):
-    if a.startswith('sut') and a not in ('sut11_01','sut10_06'): continue
+    if a.startswith('sut') and a not in ('sut11_01','sut10_06') or a in ('sevinc1','sevinc2','yuru2'): continue # oyunda kullanılmayanlar
     bilgi['har'][{'sut11_01':'sut','sut10_06':'pas'}.get(a,a)]={'n':len(H[a+'_q']),'q':ekle(np.round(H[a+'_q']*32767).astype('<i2')),'p':ekle(np.round(H[a+'_p']*10000).astype('<i2')),'m':H[a+'_m'].round(4).tolist()}
-j=json.dumps(bilgi,separators=(',',':')).encode(); j+=b' '*(-len(j)%4); open(f'{C}/oyuncu.bin','wb').write(struct.pack('<I',len(j))+j+b''.join(parca))
+import base64; bilgi['veri']=base64.b64encode(b''.join(parca)).decode(); open(f'{C}/oyuncu.json','w').write(json.dumps(bilgi,separators=(',',':')))
 
-for a,b,w,h in (('cim2','cim',1024,1024),('gok_kloofendal_48d_partly_cloudy','gok',4096,512)): Image.open(f'{C}/../varlik/{a}.webp').convert('RGB').resize((w,h),Image.LANCZOS).save(f'{C}/{b}.webp',quality=84,method=6)

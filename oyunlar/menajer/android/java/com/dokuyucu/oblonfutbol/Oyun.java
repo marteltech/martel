@@ -49,10 +49,10 @@ public class Oyun extends Activity {
         try {
           if (u.equals(KOK)) return new WebResourceResponse("text/html", "utf-8", getAssets().open("oyun.html"));
           // Büyük varlıklar (dokular, ileride ses ve video) sayfanın içine gömülmez, istendikçe uygulama paketinden akar
-          if (u.startsWith(KOK + "varlik/")) {
-            String ad = u.substring(KOK.length() + 7), uz = ad.substring(ad.lastIndexOf('.') + 1);
+          if (u.startsWith(KOK + "varlik/") || u.startsWith(KOK + "oyuncu/")) {
+            String yol = u.substring(KOK.length(), KOK.length() + 7), ad = u.substring(KOK.length() + 7), uz = ad.substring(ad.lastIndexOf('.') + 1);
             if (ad.matches("[A-Za-z0-9_-]+\\.(webp|jpg|png|mp3|webm|json)")) {
-              WebResourceResponse y = new WebResourceResponse(uz.equals("mp3") ? "audio/mpeg" : uz.equals("webm") ? "video/webm" : uz.equals("json") ? "application/json" : "image/" + uz.replace("jpg", "jpeg"), null, getAssets().open("varlik/" + ad));
+              WebResourceResponse y = new WebResourceResponse(uz.equals("mp3") ? "audio/mpeg" : uz.equals("webm") ? "video/webm" : uz.equals("json") ? "application/json" : "image/" + uz.replace("jpg", "jpeg"), null, getAssets().open(yol + ad));
               y.setResponseHeaders(java.util.Collections.singletonMap("Cache-Control", "no-store")); // zaten telefonda, ikinci kopyası tutulmasın
               return y;
             }

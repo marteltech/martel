@@ -1,5 +1,5 @@
 // Ayarlar: kariyer kaydından ayrı tutulur, kariyer silinse de kalır
-const SURUM = '1.7';
+const SURUM = '1.8';
 // Maç kameraları; kamera düğmesi bu sırayla gezer
 const KAMERA = { tv: 'Yayın', kenar: 'Saha kenarı', kale: 'Kale arkası', tepe: 'Kuşbakışı', genis: 'Bütün saha' };
 const Ayar = { dil: 'tr', tit: true, hiz: 1, gor: 'oto', an: true, jen: true, kam: 'tv', grf: 'oto', fps: 'oto', ilkTema: document.documentElement.dataset.theme };
@@ -44,7 +44,7 @@ const AYAR_A = {
   ayar() { ayarDlg(); }, sesayar() { sesDlg(); }, cikis(v) { Ses.sec('cik', v); sesDlg(); }, sesvar() { Ses.varsay(); sesDlg(); },
   ayarA(k) { const ssd = !!dlg.querySelector('.ssd'); if (k === 'ses') { Ses.ac(!Ses.ay.ac); if (L && Ses.ay.ac && !MacSes.aktif()) MacSes.basla(L.M); if (ssd) { if (L) feed(); return sesDlg(); } } else { ayarla(k, !Ayar[k]); if (k === 'tit') titre(80); } if (L) feed(); ayarDlg(); dlg.querySelector(`[data-a=ayarA][data-v=${k}]`)?.focus(); },
   ayarS(v) { const [k, x] = v.split(':'); ayarla(k, k === 'hiz' ? +x : x); if (k === 'grf' || k === 'fps') Kalite.ayarDegisti(); if (k === 'dil') dilDegis(); ayarDlg(); dlg.querySelector(`[data-v="${v}"]`)?.focus(); },
-  hakkinda() { open(`<div class="hak">${IMZA}<h2>Oblon Futbol</h2><p class="soft">Sürüm ${SURUM}</p><p>İlçelerin futbol ligini anlatan bir menajerlik oyunu. 973 ilçe, on lig, bir kupa.</p><p><b>Yapımcı: Dokuyucu</b></p>
+  hakkinda() { open(`<div class="hak">${IMZA}<h2>Oblon Futbol</h2><p class="soft">Sürüm ${SURUM}</p><p>İlçelerin futbol ligini anlatan bir menajerlik oyunu. 973 ilçe, on lig, bir kupa.</p><p><b>Yapımcı: Dokuyucu</b></p><p class="soft">Oyuncu modelleri: Microsoft Rocketbox (MIT). Hareket kayıtları: Rocketbox ve mocap.cs.cmu.edu (NSF EIA-0196217).</p>
   <h3>Neler gerçek, neler kurgu?</h3><p>İlçe ve il adları gerçektir. Kulüpler, armalar, lakaplar, oyuncular, yüzler ve spikerler kurgusaldır; gerçek kişilerle ilgileri yoktur. Armalar belediyelerin resmî amblemleri değildir.</p>
   <h3>Kaydın ve gizlilik</h3><p>Kariyerin ve ayarların yalnızca bu tarayıcıda durur, oyun bunları başka yere göndermez. Tarayıcı verilerini silersen kariyerin de silinir; saklamak için kayıt kodunu al.</p>
   <h3>Sesler ve veriler</h3><p>Tribün, top ve oyuncu sesleri kamu malı (CC0) gerçek kayıtlardan kurulmuştur. Hakem düdüğü, müzik ve arayüz sesleri bu oyun için üretilmiştir.</p><p>İlçe nüfusları yaklaşıktır: Countries States Cities Database (ODbL 1.0).</p><p>Üç boyutlu maç, açık kaynaklı three.js kitaplığıyla çizilir (MIT lisansı).</p>
